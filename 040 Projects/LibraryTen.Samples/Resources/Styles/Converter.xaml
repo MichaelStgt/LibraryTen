@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    x:Class="LibraryTen.Samples.Resources.Converter"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen">
+
+    <FontImageSource
+        x:Key="SelectIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.SelectAll}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                  Dark={x:StaticResource Primary}}" />
+    <FontImageSource
+        x:Key="RevertSelectionIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.SelectOff}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                  Dark={x:StaticResource OffWhite}}" />
+    <converter:BoolToObjectConverter
+        x:Key="SelectionTextConverter"
+        FalseObject="It's False!"
+        TrueObject="It's True!" />
+    <converter:BoolToObjectConverter
+        x:Key="SelectionTextConverter2"
+        FalseObject="IsToggled = false!"
+        TrueObject="IsToggled = true!" />
+    <converter:BoolToObjectConverter
+        x:Key="SelectionIconConverter"
+        FalseObject="{x:StaticResource RevertSelectionIcon}"
+        TrueObject="{x:StaticResource SelectIcon}" />
+    <converter:BoolToObjectConverter
+        x:Key="ButtonBackgroundConverter"
+        FalseObject="{x:StaticResource Green}"
+        TrueObject="{x:StaticResource ErrorColor}" />
+
+</ResourceDictionary>

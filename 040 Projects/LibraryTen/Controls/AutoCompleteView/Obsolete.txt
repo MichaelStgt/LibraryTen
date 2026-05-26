@@ -1,0 +1,4 @@
+﻿Use the Syncfusion Picker controls, either that one from the 
+Syncfusion® Essential Studio® 
+or the
+Syncfusion Toolkit 

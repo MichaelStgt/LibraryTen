@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LibraryTen.Samples.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:sys="clr-namespace:System;assembly=netstandard"
+    x:Name="shell"
+    Title="LibraryTen.Samples"
+    x:DataType="AppShell"
+    CurrentItem="{x:Reference ProductsPageSample}"
+    FlyoutBehavior="Flyout"
+    FlyoutIsPresented="False">
+    <!--  CurrentItem="{x:Reference HTMLEditView}"  -->
+    <Shell.Triggers>
+        <Trigger TargetType="Shell" Property="FlyoutIsPresented" Value="True">
+            <Setter Property="Shell.ForegroundColor" Value="{x:AppThemeBinding Light={x:StaticResource ErrorColor}, Dark={x:StaticResource ErrorColor}}" />
+            <!--  Multiple Setter elements are allowed  -->
+        </Trigger>
+    </Shell.Triggers>
+
+    <Shell.Resources>
+        <FontImageSource
+            x:Key="AccountConvertIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.AccountConvertOutline}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+
+        <FontImageSource
+            x:Key="HomeAccountIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.HomeAccount}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <!--<FontImageSource
+            x:Key="TabIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.Tab}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />-->
+        <FontImageSource
+            x:Key="HomeIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.Home}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <FontImageSource
+            x:Key="PaletteIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.Palette}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <FontImageSource
+            x:Key="InvoiceListIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.InvoiceList}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <FontImageSource
+            x:Key="TextBoxIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.TextBox}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <FontImageSource
+            x:Key="FunctionIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.Function}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+
+        <FontImageSource
+            x:Key="ToolboxOutlineIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.ToolboxOutline}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <FontImageSource
+            x:Key="ControllerIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.Controller}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <FontImageSource
+            x:Key="CalendarIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.Calendar}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+        <FontImageSource
+            x:Key="CalculatorIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.Calculator}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+
+        <FontImageSource
+            x:Key="PaletteOutlineIcon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.PaletteOutline}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+
+        <FontImageSource
+            x:Key="LanguageHtml5Icon"
+            FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+            Glyph="{x:Static MaterialDesignIcons.LanguageHtml5}"
+            Size="{x:StaticResource LargeFontSize}"
+            Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                      Dark={x:StaticResource OffWhite}}" />
+
+    </Shell.Resources>
+    <Shell.FlyoutHeader>
+        <Border
+            Margin="4"
+            Stroke="Transparent">
+            <Grid ColumnDefinitions="Auto,1*">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{x:Binding ViewModel.SwitchThemeCommand}" />
+                </Grid.GestureRecognizers>
+
+                <Image
+                    Grid.ColumnSpan="2"
+                    Aspect="Fill"
+                    HeightRequest="100"
+                    Source="background.jpg" />
+                <Label
+                    Grid.ColumnSpan="2"
+                    FontAttributes="Bold"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    Text="Switch Theme"
+                    TextColor="Red"
+                    VerticalOptions="Center" />
+            </Grid>
+        </Border>
+    </Shell.FlyoutHeader>
+    <Shell.FlyoutFooter>
+        <Border
+            Margin="4"
+            Stroke="Transparent">
+            <Grid
+                BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray050},
+                                                    Dark={x:StaticResource Gray950}}"
+                ColumnDefinitions="Auto,1*"
+                RowDefinitions="Auto, Auto"
+                VerticalOptions="Center">
+                <Label
+                    Grid.ColumnSpan="2"
+                    Margin="12,0,12,0"
+                    FontAttributes="Bold"
+                    FontSize="10"
+                    HorizontalOptions="Start"
+                    Text="Library Samples"
+                    TextColor="GhostWhite"
+                    VerticalOptions="Center"
+                    VerticalTextAlignment="Center" />
+                <Label
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Margin="12,0,12,12"
+                    x:DataType="sys:DateTime"
+                    FontSize="8"
+                    HorizontalOptions="Start"
+                    Text="{x:Binding Source={x:Static sys:DateTime.Now},
+                                     StringFormat='{0:MMMM dd, yyyy}'}"
+                    TextColor="GhostWhite"
+                    VerticalOptions="Center"
+                    VerticalTextAlignment="Center" />
+
+            </Grid>
+        </Border>
+    </Shell.FlyoutFooter>
+    <!--  Define a custom FlyoutContent to use CollectionView for better performance and customization  -->
+    <!--  this does not really work, as all the build in stuff doesn't work like selection etc. So we need to handle that ourselves  -->
+    <!--<Shell.FlyoutContent>
+        <CollectionView
+            x:Name="ShellContentCollectionView"
+            IsGrouped="True"
+            ItemSizingStrategy="MeasureAllItems"
+            ItemsSource="{x:Binding FlyoutItems}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="BaseShellItem">
+                    <Grid
+                        x:Name="FlyoutItemLayout"
+                        ColumnSpacing="{x:OnPlatform WinUI=0}"
+                        MinimumHeightRequest="{x:OnPlatform 44,
+                                                            Android=50}"
+                        RowDefinitions="Auto"
+                        RowSpacing="{x:OnPlatform WinUI=0}"
+                        VerticalOptions="Start">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{x:Binding Source={x:Reference ShellContentCollectionView},
+                                                    Path=BindingContext.NavigateCommand}"
+                                CommandParameter="{x:Binding .}" />
+                        </Grid.GestureRecognizers>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{x:OnPlatform Android=54, iOS=50, WinUI=Auto}" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Image
+                            x:Name="FlyoutItemImage"
+                            HeightRequest="{x:OnPlatform Android=24,
+                                                         iOS=22,
+                                                         WinUI=20}"
+                            HorizontalOptions="{x:OnPlatform Default=Center,
+                                                             WinUI=Start}"
+                            Source="{Binding FlyoutIcon}"
+                            VerticalOptions="Center"
+                            WidthRequest="{x:OnPlatform Android=24,
+                                                        iOS=22,
+                                                        WinUI=20}">
+                            <Image.Margin>
+                                <OnPlatform x:TypeArguments="Thickness">
+                                    <OnPlatform.Platforms>
+                                        <On
+                                            Platform="WinUI"
+                                            Value="12,0,12,0" />
+                                    </OnPlatform.Platforms>
+                                </OnPlatform>
+                            </Image.Margin>
+                        </Image>
+                        <Label
+                            x:Name="FlyoutItemLabel"
+                            Grid.Column="1"
+                            FontAttributes="{x:OnPlatform iOS=Bold}"
+                            FontSize="{x:OnPlatform Android=14,
+                                                    iOS=14}"
+                            HorizontalOptions="{x:OnPlatform WinUI=Start}"
+                            HorizontalTextAlignment="{x:OnPlatform WinUI=Start}"
+                            LineBreakMode="WordWrap"
+                            MaxLines="2"
+                            Text="{Binding Title}"
+                            VerticalTextAlignment="Center">
+                            <Label.TextColor>
+                                <OnPlatform x:TypeArguments="Color">
+                                    <OnPlatform.Platforms>
+                                        <On
+                                            Platform="Android"
+                                            Value="{AppThemeBinding Light=Black,
+                                                                    Dark=White}" />
+                                    </OnPlatform.Platforms>
+                                </OnPlatform>
+                            </Label.TextColor>
+                            <Label.Margin>
+                                <OnPlatform x:TypeArguments="Thickness">
+                                    <OnPlatform.Platforms>
+                                        <On
+                                            Platform="Android"
+                                            Value="20, 0, 0, 0" />
+                                        <On
+                                            Platform="WinUI"
+                                            Value="0, 4, 0, 4" />
+                                    </OnPlatform.Platforms>
+                                </OnPlatform>
+                            </Label.Margin>
+                            <Label.FontFamily>
+                                <OnPlatform x:TypeArguments="x:String">
+                                    <OnPlatform.Platforms>
+                                        <On
+                                            Platform="Android"
+                                            Value="sans-serif-medium" />
+                                    </OnPlatform.Platforms>
+                                </OnPlatform>
+                            </Label.FontFamily>
+                        </Label>
+                        <Label Grid.Column="2" Text="0"></Label>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="Transparent" />
+                                            <Setter TargetName="FlyoutItemLabel" Property="Label.Opacity" Value="0.85" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource OffWhite}}" />
+                                            <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                            <Setter TargetName="FlyoutItemLabel" Property="Label.Opacity" Value="1" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Shell.FlyoutContent>-->
+    <Shell.MenuItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Label Text="{x:Binding Title}" />
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid
+                x:Name="FlyoutItemLayout"
+                ColumnSpacing="{x:OnPlatform WinUI=0}"
+                MinimumHeightRequest="{x:OnPlatform 44,
+                                                    Android=50}"
+                RowSpacing="{x:OnPlatform WinUI=0}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{x:OnPlatform Android=54, iOS=50, WinUI=Auto}" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image
+                    x:Name="FlyoutItemImage"
+                    HeightRequest="{x:OnPlatform Android=24,
+                                                 iOS=22,
+                                                 WinUI=20}"
+                    HorizontalOptions="{x:OnPlatform Default=Center,
+                                                     WinUI=Start}"
+                    Source="{Binding FlyoutIcon}"
+                    VerticalOptions="Center"
+                    WidthRequest="{x:OnPlatform Android=24,
+                                                iOS=22,
+                                                WinUI=20}">
+                    <Image.Margin>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <OnPlatform.Platforms>
+                                <On
+                                    Platform="WinUI"
+                                    Value="12,0,12,0" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Image.Margin>
+                </Image>
+                <Label
+                    x:Name="FlyoutItemLabel"
+                    Grid.Column="1"
+                    FontAttributes="{x:OnPlatform iOS=Bold}"
+                    FontSize="{x:OnPlatform Android=14,
+                                            iOS=14}"
+                    HorizontalOptions="{x:OnPlatform WinUI=Start}"
+                    HorizontalTextAlignment="{x:OnPlatform WinUI=Start}"
+                    MaxLines="1"
+                    Text="{Binding Title}"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffWhite}}"
+                    VerticalOptions="Center"
+                    VerticalTextAlignment="Center">
+                    <!--<Label.TextColor>
+                        <OnPlatform x:TypeArguments="Color">
+                            <OnPlatform.Platforms>
+                                <On
+                                    Platform="Android"
+                                    Value="{AppThemeBinding Light=Black,
+                                                            Dark=White}" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Label.TextColor>-->
+                    <Label.Margin>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <OnPlatform.Platforms>
+                                <On
+                                    Platform="Android"
+                                    Value="20, 0, 0, 0" />
+                                <On
+                                    Platform="WinUI"
+                                    Value="0, 0, 0, 0" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Label.Margin>
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String">
+                            <OnPlatform.Platforms>
+                                <On
+                                    Platform="Android"
+                                    Value="sans-serif-medium" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Label.FontFamily>
+                </Label>
+                <!--<Label
+                    x:Name="FlyoutItemSubLabel"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    FontAttributes="{x:OnPlatform iOS=Bold}"
+                    FontSize="{x:OnPlatform Android=14,
+                                            iOS=14}"
+                    HorizontalOptions="{x:OnPlatform WinUI=Start}"
+                    HorizontalTextAlignment="{x:OnPlatform WinUI=Start}"
+                    IsVisible="{x:Binding SubTitle,
+                                          Converter={x:StaticResource StringEmptyConverter}}"
+                    MaxLines="1"
+                    Text="{Binding SubTitle}"
+                    VerticalTextAlignment="Center">
+                    <Label.TextColor>
+                        <OnPlatform x:TypeArguments="Color">
+                            <OnPlatform.Platforms>
+                                <On
+                                    Platform="Android"
+                                    Value="{AppThemeBinding Light=Black,
+                                                            Dark=White}" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Label.TextColor>
+                    <Label.Margin>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <OnPlatform.Platforms>
+                                <On
+                                    Platform="Android"
+                                    Value="20, 0, 0, 0" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Label.Margin>
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String">
+                            <OnPlatform.Platforms>
+                                <On
+                                    Platform="Android"
+                                    Value="sans-serif-medium" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Label.FontFamily>
+                -->
+                <!--<Label.Triggers>
+                        <DataTrigger
+                            Binding="{x:Binding SubTitle}"
+                            TargetType="Label"
+                            Value="{x:Null}">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                        <DataTrigger
+                            Binding="{x:Binding Source={x:Reference FlyoutItemSubLabel},
+                                                Path=Text}"
+                            TargetType="Label"
+                            Value="">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Label.Triggers>-->
+                <!--
+                </Label>-->
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.Opacity" Value="0.85" />
+                                    <!--<Setter TargetName="FlyoutItemSubLabel" Property="Label.Opacity" Value="0.85" />-->
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.Opacity" Value="1" />
+                                    <!--<Setter TargetName="FlyoutItemSubLabel" Property="Label.Opacity" Value="0.9" />-->
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </DataTemplate>
+
+    </Shell.ItemTemplate>
+
+    <ExtendedShellContent
+        x:Name="ProductsPageSample"
+        Title="Database Context Sample"
+        ContentTemplate="{x:DataTemplate ProductsPage}"
+        Icon="{x:OnPlatform Default='planet.png',
+                            MacCatalyst={x:Null}}"
+        Route="ProductsPage" />
+
+    <!--<FlyoutItem
+        >-->
+    <ExtendedShellContent
+        x:Name="HTMLEditView"
+        Title="HTML Edit Sample"
+        ContentTemplate="{x:DataTemplate HTMLEditSampleView}"
+        Icon="{x:StaticResource LanguageHtml5Icon}"
+        Route="HTMLEditSampleView" />
+    <!--</FlyoutItem>-->
+    <!--    -->
+    <FlyoutItem
+        Title="HTML Edit Local Sample"
+        Icon="{x:StaticResource LanguageHtml5Icon}"
+        Route="HTMLEditLocalSample">
+        <ExtendedShellContent ContentTemplate="{x:DataTemplate HTMLEditLocalSample}" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        x:Name="DefaultShellContent3"
+        Title="Binding to Func"
+        Icon="{x:StaticResource FunctionIcon}"
+        Route="FuncToBindingPage">
+        <ExtendedShellContent ContentTemplate="{x:DataTemplate FuncToBindingPage}" />
+    </FlyoutItem>
+    <!--<FlyoutItem
+        Title="Solid Color Brushes"
+        Icon="{x:StaticResource FunctionIcon}"
+        Route="SolidColorBrushesDemo">
+        <ExtendedShellContent ContentTemplate="{x:DataTemplate SolidColorBrushesDemo}" />
+    </FlyoutItem>-->
+
+    <ExtendedShellContent
+        Title="Color Samples Gallery"
+        ContentTemplate="{x:DataTemplate ColorSamplesGalleryPage}"
+        Icon="{x:StaticResource PaletteOutlineIcon}"
+        Route="ColorSamplesGalleryPage" />
+
+    <ExtendedShellContent
+        x:Name="DefaultShellContent2"
+        Title="Controls Gallery"
+        ContentTemplate="{x:DataTemplate ControlsGalleryPage}"
+        Icon="{x:StaticResource ControllerIcon}"
+        Route="ControlsGalleryPage"
+        SubTitle="This is our fist SubTitle we try to display" />
+    <ExtendedShellContent
+        Title="Behavior Gallery"
+        ContentTemplate="{x:DataTemplate BehaviorGalleryPage}"
+        Icon="{x:StaticResource AccountConvertIcon}"
+        Route="BehaviorGalleryPage" />
+    <FlyoutItem
+        Title="Converters"
+        Icon="{x:OnPlatform Default='converter2.png'}"
+        Route="ConvertersGalleryPage">
+        <ExtendedShellContent
+            x:Name="DefaultShellContent"
+            ContentTemplate="{x:DataTemplate ConvertersGalleryPage}" />
+    </FlyoutItem>
+    <ExtendedShellContent
+        Title="Clock Sample"
+        ContentTemplate="{x:DataTemplate ClockSamplePage}"
+        Icon="{x:StaticResource PaletteIcon}"
+        Route="ClockSamplePage" />
+    <ExtendedShellContent
+        Title="Currency Collection Sample"
+        ContentTemplate="{x:DataTemplate CurrencyCollectionView}"
+        Icon="{x:StaticResource PaletteIcon}"
+        Route="CurrencyCollectionSample" />
+    <ExtendedShellContent
+        Title="Dynamic Resources Sample"
+        ContentTemplate="{x:DataTemplate DynamicResourcesSample}"
+        Icon="{x:StaticResource PaletteIcon}"
+        Route="DynamicResourcesSample" />
+
+
+
+
+
+    <!--<ExtendedShellContent
+        Title="Bottom Sheet Sample"
+        ContentTemplate="{x:DataTemplate BottomSheetSample}"
+        Route="BottomSheetSample" />-->
+
+    <!--<ExtendedShellContent
+        Title="Main"
+        ContentTemplate="{x:DataTemplate MainPage}"
+        Icon="{x:OnPlatform Default='planet.png',
+                            MacCatalyst={x:Null}}"
+        Route="MainPage" />-->
+
+    <ExtendedShellContent
+        Title="Format Date Utility"
+        ContentTemplate="{x:DataTemplate FormatDateUtilityPage}"
+        Icon="{x:StaticResource CalendarIcon}"
+        Route="FormatDateUtilityPage" />
+    <ExtendedShellContent
+        Title="Format Number Utility"
+        ContentTemplate="{x:DataTemplate FormatNumberUtilityPage}"
+        Icon="{x:StaticResource CalculatorIcon}"
+        Route="FormatNumberUtilityPage" />
+    <!--<ExtendedShellContent
+        Title="Tab View Sample 1"
+        ContentTemplate="{x:DataTemplate TabViewSample1}"
+        Icon="{x:StaticResource TabIcon}"
+        Route="TabViewSample1" />-->
+    <!--<ExtendedShellContent
+        Title="Tab View Sample 2"
+        ContentTemplate="{x:DataTemplate TabViewSample2}"
+        Icon="{x:StaticResource TabIcon}"
+        Route="TabViewSample2" />-->
+    <ExtendedShellContent
+        Title="Orientation Samples"
+        ContentTemplate="{x:DataTemplate OrientationGalleryPage}"
+        Icon="{x:OnPlatform Default='planet.png',
+                            MacCatalyst={x:Null}}"
+        Route="OrientationGalleryPage" />
+
+    <ExtendedShellContent
+        Title="Shell Samples"
+        ContentTemplate="{x:DataTemplate ShellSamples}"
+        Icon="{x:OnPlatform Default='shell.png',
+                            MacCatalyst={x:Null}}"
+        Route="ShellSamples" />
+    <!--<ExtendedShellContent
+        Title="Security Sample Page"
+        ContentTemplate="{x:DataTemplate SecureEntryPage}"
+        Icon="{x:StaticResource ToolboxOutlineIcon}"
+        Route="SecureEntryPage" />-->
+
+    <ExtendedShellContent
+        Title="Toolkit Gallery"
+        ContentTemplate="{x:DataTemplate ToolkitGalleryPage}"
+        Icon="{x:OnPlatform Default='syncfusion.png'}"
+        Route="ToolkitGalleryPage" />
+    <!--<ExtendedShellContent
+        Title="Collection View Sample"
+        ContentTemplate="{x:DataTemplate CollectionViewSample}"
+        Icon="{x:StaticResource InvoiceListIcon}"
+        Route="CollectionViewSample" />-->
+
+
+
+
+
+    <!--<ExtendedShellContent
+        Title="Expander Sample"
+        ContentTemplate="{x:DataTemplate ExpanderSample}"
+        Icon="{x:StaticResource InvoiceListIcon}"
+        Route="ExpanderSample" />-->
+
+    <!--<ExtendedShellContent
+        Title="Input Elements Sample"
+        ContentTemplate="{x:DataTemplate ExtendedInputElementsSample}"
+        Icon="{x:StaticResource TextBoxIcon}"
+        Route="ExtendedInputElementsSample" />-->
+
+    <ExtendedShellContent
+        Title="WinUI Resources Test"
+        ContentTemplate="{x:DataTemplate WinUIResourcesTest}"
+        Icon="{x:OnPlatform Default='winui.png'}"
+        IsVisible="{x:OnPlatform WinUI=true,
+                                 Default=false}"
+        Route="WinUIResourcesTest" />
+    <!--<ExtendedShellContent
+        Title="z:Bind Sample 1"
+        ContentTemplate="{x:DataTemplate zBindSample1}"
+        Route="zBindSample1" />-->
+    <!--<ExtendedShellContent
+        Title="z:Bind Sample 2"
+        ContentTemplate="{x:DataTemplate zBindSample2}"
+        Route="zBindSample2" />-->
+
+    <ExtendedMenuItem
+        Command="{x:Binding ViewModel.CloseCommand}"
+        Text="Close Application" />
+    <ExtendedMenuItem
+        x:Name="SwitchFlyoutBehavior"
+        Clicked="SwitchFlyoutBehavior_Clicked"
+        Text="Change Flyout behavior" />
+
+</Shell>

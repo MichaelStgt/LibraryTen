@@ -1,0 +1,44 @@
+﻿===AUTO-GENERATED FONT MANAGEMENT SETUP GUIDE===
+
+This project uses a custom Roslyn Source Generator to automaticallyhandle Font Registration and create type-safe 
+accessors (x:Static).
+This eliminates the need for "Magic Strings" when referencing fonts in XAML or C#.
+HOW IT WORKS
+You drop a .ttf or .otf file into "Resources\Fonts".
+The Generator sees the file via the "LibraryTen.Maui.Generators.targets" bridge.
+It creates a static class FontDefinitions with properties like:FontDefinitions.DefaultBoldFontFamilyIt creates an extension method ConfigureAutoFonts() that registersthem in MauiProgram.cs.SETUP INSTRUCTIONS (For New Projects or Refactoring)STEP 1: REFERENCE THE GENERATORAdd the project reference to the Generator project. Crucially, setOutputItemType="Analyzer" and ReferenceOutputAssembly="false" so itruns during build but isn't included as a runtime DLL.<ItemGroup>
+    <ProjectReference Include="..\..\..\LibraryTen\040 Projects\LibraryTen.Maui.Generators\LibraryTen.Maui.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"/>
+</ItemGroup>
+STEP 2: INCLUDE FONTS AS MAUIFONTSUse wildcards to include your fonts.IMPORTANT: Visual Studio often tries to add specific <MauiFont Include="X.ttf" />entries when you drag-and-drop. REMOVE those specific entries and relyon the wildcard to keep the project file clean.<ItemGroup>
+    <MauiFont Include="Resources\Fonts\*" />
+    <MauiFont Include="Resources\Fonts\MaterialSymbols\*" />
+</ItemGroup>
+STEP 3: IMPORT THE BRIDGE TARGETSThis line is the "magic" that connects Step 2 to the Generator. Ittells the compiler: "Take all MauiFonts and show them to the Generator."Without this, the generator sees nothing.<Import Project="..\..\..\LibraryTen\040 Projects\LibraryTen.Maui.Generators\build\LibraryTen.Maui.Generators.targets" />
+STEP 4: CONFIGURE GENERATION BEHAVIORCustomize how the C# properties are named.<PropertyGroup>
+    <!-- Replaces "Roboto" with "Default" in the property name -->
+    <FontDefaultName>Roboto</FontDefaultName>
+
+    <!-- Adds a suffix to the namespace: YourApp.Resources.Generated -->
+    <FontGenSuffix>Resources</FontGenSuffix>
+
+    <!-- Only generate code for files containing these words -->
+    <FontGenFilter>Bold,Regular,Medium,Thin,Icons</FontGenFilter>
+
+    <!-- Removes these words from the property name for cleaner code -->
+    <!-- Example: "Roboto-Regular" becomes "Roboto" (removed "Regular" and "-") -->
+    <FontGenStripWords>Regular,-</FontGenStripWords>
+</PropertyGroup>
+STEP 5: EXPOSE PROPERTIES TO COMPILERYou must explicitly tell MSBuild to pass the variables from Step 4to the Roslyn Generator.<ItemGroup>
+    <CompilerVisibleProperty Include="FontDefaultName" />
+    <CompilerVisibleProperty Include="RootNamespace" />
+    <CompilerVisibleProperty Include="FontGenSuffix" />
+    <CompilerVisibleProperty Include="FontGenFilter" />
+    <CompilerVisibleProperty Include="FontGenStripWords" />
+</ItemGroup>
+STEP 6: CLEANUP (CRITICAL)Visual Studio might try to add <AdditionalFiles> entries when you changebuild actions. Ensure there are NO explicit <AdditionalFiles> entriespointing to fonts in the .csproj file. The <Import> in Step 3 handles thisautomatically. If you see them, delete them.USAGE IN CODEIn MauiProgram.cs:builder.ConfigureAutoFonts();
+In XAML:xmlns:res="clr-namespace:Syncfusion.Maui.ControlsGallery.Resources.Generated"
+...
+FontFamily="{x:Static res:FontDefinitions.DefaultBoldFontFamily}"
+TROUBLESHOOTINGIf code is not generating: Close VS, delete /bin and /obj folders,rebuild the Generator project, then rebuild this project.If properties are missing: Check the <FontGenFilter> in Step 4.

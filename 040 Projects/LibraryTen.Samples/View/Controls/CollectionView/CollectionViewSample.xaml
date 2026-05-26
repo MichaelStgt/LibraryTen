@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.CollectionViewSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:Name="this"
+    x:DataType="vm:PersonalInformationViewModel">
+
+    <ContentPage.Resources>
+        <converter:FuncValueToBoolConverter x:Key="FuncValueToBoolConverter" />
+        <converter:DoubleToColorConverter
+            x:Key="DoubleToColorConverter"
+            NegativeColor="Brown"
+            NeutralColor="Lime"
+            PositiveColor="Yellow" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label Style="{x:StaticResource TitleLabelStyle}" Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <Grid
+        Padding="8"
+        ColumnDefinitions="1*"
+        RowDefinitions="Auto, Auto, *, Auto, Auto, Auto"
+        RowSpacing="0">
+        <Label Text="{x:Binding Description}" />
+        <Border
+            Grid.Row="1"
+            Margin="{x:StaticResource DefaultElementMargin}"
+            Padding="0"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                Dark={x:StaticResource Primary}}">
+            <Grid ColumnDefinitions="3*, Auto, *" RowDefinitions="Auto">
+                <Label
+                    Padding="2"
+                    FontSize="10"
+                    Text="Name"
+                    TextColor="WhiteSmoke" />
+                <Label
+                    Grid.Column="1"
+                    Padding="2"
+                    FontSize="10"
+                    HorizontalOptions="End"
+                    HorizontalTextAlignment="End"
+                    MaxLines="2"
+                    Text="Counter"
+                    TextColor="WhiteSmoke" />
+                <Label
+                    Grid.Column="2"
+                    Padding="2"
+                    FontSize="10"
+                    HorizontalOptions="End"
+                    HorizontalTextAlignment="End"
+                    MaxLines="2"
+                    Text="Double Value colorized"
+                    TextColor="WhiteSmoke" />
+            </Grid>
+        </Border>
+        <cc:CustomCollectionView
+            Grid.Row="2"
+            Margin="{x:StaticResource DefaultElementMargin}"
+            ItemLongPressCommand="{x:Binding LongPressedCommand,
+                                             Mode=Default}"
+            ItemsSource="{x:Binding ItemCollection}"
+            LongPressDuration="750"
+            SelectedItem="{x:Binding SelectedItem,
+                                     Mode=TwoWay}"
+            SelectedItems="{x:Binding SelectedItems}"
+            SelectionChangedCommand="{x:Binding SelectionChangedCommand}"
+            SelectionChangedCommandParameter="{x:Binding SelectedItem}"
+            SelectionMode="Multiple">
+            <cc:CustomCollectionView.ItemsLayout>
+                <LinearItemsLayout ItemSpacing="4" Orientation="Vertical" />
+            </cc:CustomCollectionView.ItemsLayout>
+            <!--<CollectionView.Header>
+
+            </CollectionView.Header>-->
+            <cc:CustomCollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:BindingItem">
+                    <Border Padding="0">
+                        <cc:Expander Command="{x:Binding Source={x:Reference this}, Path=ViewModel.ExpanderTappedCommand}" CommandParameter="{x:Binding Source={x:Reference this}, Path=ViewModel.SelectedItem}">
+                            <cc:Expander.Header>
+                                <Grid
+                                    x:Name="ExpanderHeader"
+                                    ColumnDefinitions="3*, Auto, *"
+                                    RowDefinitions="Auto">
+                                    <HorizontalStackLayout Grid.Row="0" Grid.Column="0">
+                                        <CheckBox x:Name="SelectionIndicator" />
+                                        <Label
+                                            x:Name="NameLabel"
+                                            Grid.Column="0"
+                                            Text="{x:Binding Name}" />
+                                    </HorizontalStackLayout>
+
+
+                                    <Label
+                                        x:Name="CountLabel"
+                                        Grid.Column="1"
+                                        HorizontalOptions="End"
+                                        HorizontalTextAlignment="End"
+                                        Text="{x:Binding Count}" />
+                                    <Label
+                                        Grid.Column="2"
+                                        Padding="2"
+                                        HorizontalOptions="End"
+                                        HorizontalTextAlignment="End"
+                                        Text="{x:Binding DoubleValue}"
+                                        TextColor="{x:Binding DoubleValue,
+                                                              Mode=OneWay,
+                                                              Converter={x:StaticResource DoubleToColorConverter}}" />
+                                    <Grid.Triggers>
+                                        <DataTrigger TargetType="Grid" Value="True">
+                                            <DataTrigger.Binding>
+                                                <MultiBinding Converter="{x:StaticResource FuncValueToBoolConverter}">
+                                                    <Binding Path="IsEvenOrOddFunc" Source="{RelativeSource AncestorType={x:Type vm:PersonalInformationViewModel}}" />
+                                                    <Binding Path="Count" />
+                                                </MultiBinding>
+                                            </DataTrigger.Binding>
+                                            <DataTrigger.Setters>
+                                                <Setter Property="BackgroundColor" Value="{x:StaticResource Gray900}" />
+                                                <Setter TargetName="ExpanderHeader" Property="Grid.BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray050}, Dark={x:StaticResource Gray950}}" />
+                                                <Setter TargetName="NameLabel" Property="Label.TextColor" Value="{x:StaticResource ErrorColor}" />
+                                                <Setter TargetName="CountLabel" Property="Label.TextColor" Value="{x:StaticResource ErrorColor}" />
+                                            </DataTrigger.Setters>
+                                        </DataTrigger>
+                                    </Grid.Triggers>
+                                </Grid>
+                            </cc:Expander.Header>
+                            <Grid
+                                Margin="0"
+                                ColumnDefinitions="*, Auto, 100"
+                                RowDefinitions="Auto, Auto">
+
+                                <Label
+                                    x:Name="AgeHeaderLabel"
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    FontFamily="{x:Static resources:FontDefinitions.DefaultBlackFontFamily}"
+                                    FontSize="{x:StaticResource SmallFontSize}"
+                                    Text="Age" />
+                                <Label
+                                    x:Name="CountryHeaderLabel"
+                                    Grid.Row="0"
+                                    Grid.Column="2"
+                                    FontFamily="{x:Static resources:FontDefinitions.DefaultBlackFontFamily}"
+                                    FontSize="{x:StaticResource SmallFontSize}"
+                                    Text="Country" />
+                                <Label
+                                    x:Name="AgeLabel"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Text="{x:Binding Age}" />
+                                <Label
+                                    x:Name="CountryLabel"
+                                    Grid.Row="1"
+                                    Grid.Column="2"
+                                    Text="{x:Binding Country}" />
+                            </Grid>
+                        </cc:Expander>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                        <Setter TargetName="SelectionIndicator" Property="CheckBox.IsChecked" Value="False" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray100}, Dark={x:StaticResource Primary}}" />
+                                        <Setter TargetName="SelectionIndicator" Property="CheckBox.IsChecked" Value="True" />
+                                        <!--<Setter TargetName="SelectionIndicator" Property="CheckBox.Color" Value="{x:AppThemeBinding Light={x:StaticResource Primary}, Dark={x:StaticResource OffBlack}}" />-->
+                                        <Setter TargetName="NameLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                        <Setter TargetName="ExpanderHeader" Property="Grid.BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray050}, Dark={x:StaticResource Primary}}" />
+                                        <Setter TargetName="AgeLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                        <Setter TargetName="CountryLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                        <Setter TargetName="AgeHeaderLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                        <Setter TargetName="CountryHeaderLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+                </DataTemplate>
+            </cc:CustomCollectionView.ItemTemplate>
+        </cc:CustomCollectionView>
+
+        <Border
+            x:Name="SelectedItemBorder"
+            Grid.Row="3"
+            Margin="12"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                Dark={x:StaticResource Primary}}"
+            Stroke="{x:Binding SelectedItemBorder}"
+            VerticalOptions="Center">
+
+            <Grid
+                ColumnDefinitions="*, Auto, 100"
+                RowDefinitions="Auto, Auto"
+                VerticalOptions="Center">
+                <Label Grid.Row="0" Text="Selected: " />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="{x:Binding SelectedItem.Name}" />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Text="{x:Binding SelectedItem.Age}" />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Text="{x:Binding SelectedItem.Country}" />
+            </Grid>
+        </Border>
+        <Button
+            Grid.Row="4"
+            Margin="12"
+            Clicked="Button_Clicked"
+            HorizontalOptions="Center"
+            Text="Reset Selected Item" />
+    </Grid>
+</ContentPage>

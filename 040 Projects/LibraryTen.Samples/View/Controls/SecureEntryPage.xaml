@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.SecureEntryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:controls="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:SecureEntryViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <VerticalStackLayout
+        Padding="8"
+        Spacing="8">
+        <Label
+            Text="{x:Binding Description}"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                          Dark={x:StaticResource OffWhite}}" />
+        <!--<Label Text="Enter Secret (Encrypted on background thread):" />-->
+        <cc:LabeledContentView
+            x:Name="EnterSecretContentView"
+            Title="Enter Secret (Encrypted on background thread):">
+            <Entry
+                Placeholder="Type here..."
+                Text="{x:Binding PlainText}" />
+        </cc:LabeledContentView>
+        <Label
+            Margin="0,10,0,0"
+            FontAttributes="Bold"
+            Text="Resulting Encrypted String:" />
+        <cc:LabeledContentView Title="Resulting Encrypted String">
+            <Label
+                Padding="8"
+                FontSize="Caption"
+                LineBreakMode="CharacterWrap"
+                Text="{x:Binding EncryptedResult}"
+                TextColor="Gray" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Using the SecureEntry Element:"
+            ContentBackground="Transparent"
+            Stroke="Transparent">
+            <controls:SecureEntry
+                BackgroundColor="Transparent"
+                EncryptedValue="{x:Binding MyDatabaseProperty}"
+                EncryptionKey="UserSpecificSalt123" />
+        </cc:LabeledContentView>
+        <!--<Label Text="{x:Binding MyDatabaseProperty}" />-->
+        <Label
+            FontAttributes="Bold"
+            Text="What will be saved to the data store" />
+        <Border
+            Padding="10"
+            Stroke="Gray">
+            <Label
+                FontSize="12"
+                LineBreakMode="CharacterWrap"
+                Text="{x:Binding MyDatabaseProperty}" />
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>

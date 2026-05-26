@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.HTMLEditSampleView"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False">
+    <Grid
+        Margin="8"
+        ColumnDefinitions="1*"
+        RowDefinitions="Auto,1*, Auto, Auto, Auto, Auto">
+        <PagePlatformHeader
+            Margin="4,0,8,12"
+            FontSize="{x:StaticResource SmallFontSize}"
+            InfoName="Page:"
+            IsVisible="{x:DynamicResource DisplayPageHeader}"
+            SymbolFontSize="20"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                          Dark={x:StaticResource OffWhite}}"
+            Value="Desktop.HTMLEditSampleView" />
+        <HTMLEdit
+            x:Name="htmlEditor"
+            Grid.Row="1"
+            Margin="0"
+            BackgroundColor="{x:StaticResource OffWhite}"
+            HTMLText="{x:Binding Text,
+                                 Mode=TwoWay}" />
+        <!--  Set the FontFamily to something thats not a Single Weight Font  -->
+        <Label
+            x:Name="TextOutputLabel"
+            Grid.Row="2"
+            FontAttributes="None"
+            FontFamily=""
+            FontSize="9"
+            Text="Formated Label"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                          Dark={x:StaticResource OffWhite}}"
+            TextType="Text" />
+        <Label
+            x:Name="TextOutput"
+            Grid.Row="3"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                                Dark={x:StaticResource OffBlack}}"
+            FontAttributes="None"
+            FontFamily=""
+            FontSize="20"
+            Text="{x:Binding Text,
+                             Mode=TwoWay}"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                          Dark={x:StaticResource OffWhite}}"
+            TextType="Html" />
+        <Label
+            x:Name="RawTextLabel"
+            Grid.Row="4"
+            FontAttributes="None"
+            FontFamily=""
+            FontSize="9"
+            Text="Raw Text"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                          Dark={x:StaticResource OffWhite}}"
+            TextType="Text" />
+        <Label
+            x:Name="RawText"
+            Grid.Row="5"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                                Dark={x:StaticResource OffBlack}}"
+            FontAttributes="None"
+            FontFamily=""
+            FontSize="20"
+            Text="{x:Binding Text,
+                             Mode=TwoWay}"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                          Dark={x:StaticResource OffWhite}}"
+            TextType="Text" />
+    </Grid>
+</ContentPage>

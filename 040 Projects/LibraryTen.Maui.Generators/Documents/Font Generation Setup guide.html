@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAUI Automatic Font Management Guide</title>
+    <style>
+        :root {
+            --primary-color: #BB86FC; /* Light Purple for Dark Mode */
+            --text-color: #E0E0E0;
+            --bg-color: #121212;
+            --container-bg: #1E1E1E;
+            --code-bg: #2D2D2D;
+            --code-text: #f8f8f2;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #90CAF9; /* Light Blue */
+            margin-top: 40px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        h3 {
+            color: #B0B0B0;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .note {
+            background-color: #162636; /* Dark Blue tint */
+            border-left: 4px solid #64B5F6;
+            padding: 15px;
+            margin: 20px 0;
+            color: #E3F2FD;
+        }
+
+        .warning {
+            background-color: #3e2e05; /* Dark Yellow tint */
+            border-left: 4px solid #FFD54F;
+            padding: 15px;
+            margin: 20px 0;
+            color: #FFF8E1;
+        }
+
+        code {
+            background-color: #333;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #FF80AB; /* Pinkish accent */
+        }
+
+        pre {
+            background-color: #000;
+            color: var(--code-text);
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+            /* Syntax Highlighting Simulation for XML/C# */
+            pre .tag {
+                color: #569CD6;
+            }
+
+            pre .attr {
+                color: #9CDCFE;
+            }
+
+            pre .val {
+                color: #CE9178;
+            }
+
+            pre .comment {
+                color: #6A9955;
+            }
+
+        ul {
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #121212;
+            font-weight: bold;
+            border-radius: 3px;
+            padding: 2px 8px;
+            margin-right: 8px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>MAUI Automatic Font Management Guide</h1>
+        <p>This project uses a custom Roslyn Source Generator to automatically handle <strong>Font Registration</strong> and create <strong>type-safe accessors</strong> (<code>x:Static</code>).</p>
+        <p>This eliminates the need for "Magic Strings" when referencing fonts in XAML or C#.</p>
+
+        <div class="note">
+            <strong>How It Works</strong>
+            <ol>
+                <li>You drop a <code>.ttf</code> or <code>.otf</code> file into <code>Resources\Fonts</code>.</li>
+                <li>The Generator sees the file via the <code>LibraryTen.Maui.Generators.targets</code> bridge.</li>
+                <li>It creates a static class <code>FontDefinitions</code> with properties like <code>FontDefinitions.DefaultBoldFontFamily</code>.</li>
+                <li>It creates an extension method <code>ConfigureAutoFonts()</code> that registers them in <code>MauiProgram.cs</code>.</li>
+            </ol>
+        </div>
+
+        <h2>Setup Instructions (New Projects or Refactoring)</h2>
+
+        <h3><span class="step-number">Step 1</span> Reference the Generator</h3>
+        <p>Add the project reference to the Generator project. Crucially, set <code>OutputItemType="Analyzer"</code> and <code>ReferenceOutputAssembly="false"</code> so it runs during the build but isn't included as a runtime DLL.</p>
+        <pre>&lt;<span class="tag">ItemGroup</span>&gt;
+    &lt;<span class="tag">ProjectReference</span> <span class="attr">Include</span>=<span class="val">"..\..\..\LibraryTen\040 Projects\LibraryTen.Maui.Generators\LibraryTen.Maui.Generators.csproj"</span>
+                      <span class="attr">OutputItemType</span>=<span class="val">"Analyzer"</span>
+                      <span class="attr">ReferenceOutputAssembly</span>=<span class="val">"false"</span>/&gt;
+&lt;/<span class="tag">ItemGroup</span>&gt;</pre>
+
+        <h3><span class="step-number">Step 2</span> Include Fonts as MauiFonts</h3>
+        <p>Use wildcards to include your fonts.</p>
+        <div class="warning">
+            <strong>Important:</strong> Visual Studio often tries to add specific <code>&lt;MauiFont Include="X.ttf" /&gt;</code> entries when you drag-and-drop files. <strong>Remove</strong> those specific entries and rely on the wildcard to keep the project file clean.
+        </div>
+        <pre>&lt;<span class="tag">ItemGroup</span>&gt;
+    &lt;<span class="tag">MauiFont</span> <span class="attr">Include</span>=<span class="val">"Resources\Fonts\*"</span> /&gt;
+    &lt;<span class="tag">MauiFont</span> <span class="attr">Include</span>=<span class="val">"Resources\Fonts\MaterialSymbols\*"</span> /&gt;
+&lt;/<span class="tag">ItemGroup</span>&gt;</pre>
+
+        <h3><span class="step-number">Step 3</span> Import the Bridge Targets</h3>
+        <p>This line is the "magic" that connects Step 2 to the Generator. It tells the compiler: <em>"Take all MauiFonts and show them to the Generator."</em> Without this, the generator sees nothing.</p>
+        <pre>&lt;<span class="tag">Import</span> <span class="attr">Project</span>=<span class="val">"..\..\..\LibraryTen\040 Projects\LibraryTen.Maui.Generators\build\LibraryTen.Maui.Generators.targets"</span> /&gt;</pre>
+
+        <h3><span class="step-number">Step 4</span> Configure Generation Behavior</h3>
+        <p>Customize how the C# properties are named via MSBuild properties.</p>
+        <pre>&lt;<span class="tag">PropertyGroup</span>&gt;
+    <span class="comment">&lt;!-- Replaces "Roboto" with "Default" in the property name --&gt;</span>
+    &lt;<span class="tag">FontDefaultName</span>&gt;Roboto&lt;/<span class="tag">FontDefaultName</span>&gt;
+
+    <span class="comment">&lt;!-- Adds a suffix to the namespace: YourApp.Resources.Generated --&gt;</span>
+    &lt;<span class="tag">FontGenSuffix</span>&gt;Resources&lt;/<span class="tag">FontGenSuffix</span>&gt;
+
+    <span class="comment">&lt;!-- Only generate code for files containing these words --&gt;</span>
+    &lt;<span class="tag">FontGenFilter</span>&gt;Bold,Regular,Medium,Thin,Icons&lt;/<span class="tag">FontGenFilter</span>&gt;
+
+    <span class="comment">&lt;!-- Removes these words from the property name for cleaner code --&gt;</span>
+    <span class="comment">&lt;!-- Example: "Roboto-Regular" becomes "Roboto" (removed "Regular" and "-") --&gt;</span>
+    &lt;<span class="tag">FontGenStripWords</span>&gt;Regular,-&lt;/<span class="tag">FontGenStripWords</span>&gt;
+&lt;/<span class="tag">PropertyGroup</span>&gt;</pre>
+
+        <h3><span class="step-number">Step 5</span> Expose Properties to Compiler</h3>
+        <p>You must explicitly tell MSBuild to pass the variables from Step 4 to the Roslyn Generator.</p>
+        <pre>&lt;<span class="tag">ItemGroup</span>&gt;
+    &lt;<span class="tag">CompilerVisibleProperty</span> <span class="attr">Include</span>=<span class="val">"FontDefaultName"</span> /&gt;
+    &lt;<span class="tag">CompilerVisibleProperty</span> <span class="attr">Include</span>=<span class="val">"RootNamespace"</span> /&gt;
+    &lt;<span class="tag">CompilerVisibleProperty</span> <span class="attr">Include</span>=<span class="val">"FontGenSuffix"</span> /&gt;
+    &lt;<span class="tag">CompilerVisibleProperty</span> <span class="attr">Include</span>=<span class="val">"FontGenFilter"</span> /&gt;
+    &lt;<span class="tag">CompilerVisibleProperty</span> <span class="attr">Include</span>=<span class="val">"FontGenStripWords"</span> /&gt;
+&lt;/<span class="tag">ItemGroup</span>&gt;</pre>
+
+        <h3><span class="step-number">Step 6</span> Cleanup (Critical)</h3>
+        <p>Visual Studio might try to add <code>&lt;AdditionalFiles&gt;</code> entries when you change build actions via the UI.</p>
+        <p>Ensure there are <strong>NO</strong> explicit <code>&lt;AdditionalFiles&gt;</code> entries pointing to fonts in the <code>.csproj</code> file. The <code>&lt;Import&gt;</code> in Step 3 handles this automatically. If you see them, delete them.</p>
+
+        <h2>Usage in Code</h2>
+
+        <h3>1. In MauiProgram.cs</h3>
+        <pre>builder.ConfigureAutoFonts();</pre>
+
+        <h3>2. In XAML</h3>
+        <pre>xmlns:res="clr-namespace:Syncfusion.Maui.ControlsGallery.Resources.Generated"
+...
+FontFamily="{x:Static res:FontDefinitions.DefaultBoldFontFamily}"</pre>
+
+        <h2>Troubleshooting</h2>
+        <ul>
+            <li><strong>Code not generating:</strong> Close Visual Studio, delete <code>/bin</code> and <code>/obj</code> folders, rebuild the Generator project, then rebuild this project.</li>
+            <li><strong>Properties missing:</strong> Check the <code>&lt;FontGenFilter&gt;</code> in Step 4 to ensure your font filenames match the filter.</li>
+        </ul>
+
+    </div>
+
+</body>
+</html>

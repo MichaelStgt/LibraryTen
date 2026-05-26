@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<MVVMBaseView:BasePage
+    x:Class="LibraryTen.Samples.View.CurrencyCollectionView"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:MVVMBaseView="clr-namespace:MVVMBase.View;assembly=MVVMBaseTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:viewmodel="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:Name="this"
+    Title="CurrencyCollectionView"
+    x:DataType="viewmodel:CurrencyCollectionViewModel"
+    StatusBarColor="{x:AppThemeBinding Light=White,
+                                       Dark=Black}">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource ShellTitleView}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+
+    <MVVMBaseView:BasePage.Resources>
+        <DataTemplate
+            x:Key="ItemDataTemplate"
+            x:DataType="model:CurrencyModel">
+            <Grid
+                Padding="{x:OnPlatform WinUI='12,1,12,1',
+                                       Android='0,2',
+                                       Default='0'}"
+                ColumnDefinitions="1*"
+                RowDefinitions="Auto">
+                <Border>
+                    <Grid
+                        Padding="1"
+                        ColumnDefinitions="0.2*, 0.4*,2*,1*,1*,0.5*,0.5*,1*,0.5*"
+                        ColumnSpacing="2">
+                        <Grid.Resources>
+                            <Style TargetType="Label">
+                                <Setter Property="LineBreakMode" Value="WordWrap" />
+                                <Setter Property="Margin" Value="4,2,4,2" />
+                            </Style>
+                        </Grid.Resources>
+                        <!--  ColumnDefinitions="*,*,Auto,Auto,Auto,Auto,Auto,Auto"  -->
+                        <Label
+                            Grid.Column="0"
+                            FontSize="{x:StaticResource SmallFontSize}"
+                            Text="{x:Binding ItemOrder}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            FontSize="{x:StaticResource SmallFontSize}"
+                            Text="{x:Binding Priority}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="2"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="1"
+                            Text="{x:Binding Entity}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="3"
+                            Text="{x:Binding Name}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="4"
+                            Text="{x:Binding AlphabeticCode}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="5"
+                            HorizontalOptions="End"
+                            Text="{x:Binding NumericCode}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="6"
+                            Text="{x:Binding Symbol}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="7"
+                            Text="{x:Binding MinorUnit}"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Grid.Column="8"
+                            HorizontalOptions="End"
+                            Text="{x:Binding NumberToBasic}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </DataTemplate>
+    </MVVMBaseView:BasePage.Resources>
+
+    <RefreshView
+        Grid.Row="0"
+        Command="{x:Binding RefreshCommand}"
+        IsRefreshing="{x:Binding IsBusy,
+                                 Mode=Default}"
+        IsVisible="True">
+        <CollectionView
+            x:Name="CollectionListView"
+            ItemSizingStrategy="MeasureAllItems"
+            ItemTemplate="{x:StaticResource ItemDataTemplate}"
+            ItemsSource="{x:Binding ItemCollection,
+                                    Mode=Default}"
+            SelectedItem="{x:Binding SelectedItem,
+                                     Mode=Default}"
+            SelectionChangedCommand="{x:Binding SelectionChangedCommand,
+                                                Mode=Default}"
+            SelectionChangedCommandParameter="{x:Binding SelectedItem,
+                                                         Mode=Default}"
+            SelectionMode="Single">
+            <CollectionView.Header>
+                <Grid
+                    Padding="{x:OnPlatform WinUI='12,1,12,1',
+                                           Android='0,2',
+                                           Default='0'}"
+                    BackgroundColor="Transparent"
+                    ColumnDefinitions="1*"
+                    RowDefinitions="Auto">
+                    <Border>
+                        <Grid
+                            Padding="1"
+                            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                                Dark={x:StaticResource Gray900}}"
+                            ColumnDefinitions="0.2*, 0.4*,2*,1*,1*,0.5*,0.5*,1*,0.5*"
+                            ColumnSpacing="2">
+                            <Grid.Resources>
+                                <Style TargetType="Label">
+                                    <Setter Property="LineBreakMode" Value="TailTruncation" />
+                                    <Setter Property="Margin" Value="4,2,4,2" />
+                                </Style>
+                            </Grid.Resources>
+                            <Label
+                                Grid.Column="1"
+                                Text="Priority"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="2"
+                                MaxLines="1"
+                                Text="Entity"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="3"
+                                Text="Name"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="4"
+                                Text="Alphabetic Code"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="5"
+                                HorizontalOptions="End"
+                                Text="Numeric Code"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="6"
+                                Text="Symbol"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="7"
+                                Text="Minor Unit"
+                                VerticalOptions="Center" />
+
+                            <Label
+                                Grid.Column="8"
+                                HorizontalOptions="End"
+                                Text="Number to Basic"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout
+                    ItemSpacing="4"
+                    Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+        </CollectionView>
+    </RefreshView>
+
+    <!--  x  -->
+</MVVMBaseView:BasePage>

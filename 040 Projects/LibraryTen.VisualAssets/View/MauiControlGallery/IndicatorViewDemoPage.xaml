@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.IndicatorViewDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:LibraryTen.VisualAssets.Model"
+    xmlns:views="clr-namespace:LibraryTen.VisualAssets.View"
+    Title="IndicatorView Demo"
+    x:DataType="MauiControlSamplesViewModel">
+    <!--  x:DataType="views:IndicatorViewDemoPage"  -->
+    <!--<StackLayout Margin="20">-->
+    <Grid
+        Margin="24"
+        ColumnDefinitions="1*"
+        RowDefinitions="1*, Auto">
+        <CarouselView
+            IndicatorView="indicatorView"
+            ItemsSource="{x:Binding Monkeys}">
+            <CarouselView.ItemTemplate>
+                <DataTemplate x:DataType="models:Monkey">
+                    <!--<StackLayout>-->
+                    <Grid
+                        ColumnDefinitions="1*"
+                        RowDefinitions="1*"
+                        VerticalOptions="Fill">
+
+
+                        <Border
+                            Margin="20"
+                            Padding="20"
+                            HorizontalOptions="Center"
+                            Stroke="DarkGray"
+                            StrokeShape="RoundRectangle 8"
+                            VerticalOptions="Fill">
+                            <StackLayout>
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="{x:StaticResource LargeFontSize}"
+                                    HorizontalOptions="Center"
+                                    Text="{x:Binding Name}"
+                                    VerticalOptions="Center" />
+                                <Image
+                                    Aspect="AspectFill"
+                                    HeightRequest="250"
+                                    HorizontalOptions="Center"
+                                    Source="{x:Binding ImageUrl}"
+                                    WidthRequest="250" />
+                                <Label
+                                    HorizontalOptions="Center"
+                                    Text="{x:Binding Location}" />
+                                <Label
+                                    FontAttributes="Italic"
+                                    HorizontalOptions="Center"
+                                    LineBreakMode="TailTruncation"
+                                    MaxLines="5"
+                                    MaximumWidthRequest="{x:OnIdiom Desktop=800,
+                                                                    Default=300}"
+                                    Text="{x:Binding Details}" />
+                            </StackLayout>
+                        </Border>
+                    </Grid>
+                    <!--</StackLayout>-->
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+        <IndicatorView
+            x:Name="indicatorView"
+            Grid.Row="1"
+            Margin="0,12,0,48"
+            HorizontalOptions="Center"
+            IndicatorColor="LightGray"
+            SelectedIndicatorColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                       Dark={x:StaticResource PrimaryAccentColor}}" />
+    </Grid>
+    <!--</StackLayout>-->
+</ContentPage>

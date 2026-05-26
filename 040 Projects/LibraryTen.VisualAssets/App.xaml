@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="LibraryTen.VisualAssets.App"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LibraryTen.VisualAssets">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--<CreditCardColors />-->
+                <ApplicationColors />
+                <!--<ApplicationStyles />-->
+
+                <!--<ResourceDictionary Source="Resources/Styles/ApplicationColors.xaml" />-->
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

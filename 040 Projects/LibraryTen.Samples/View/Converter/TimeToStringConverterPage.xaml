@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.TimeToStringConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:strings="clr-namespace:LibraryTen.Samples.Resources.Strings"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:Name="this"
+    x:DataType="vm:ConverterSampleViewModel">
+    <ContentPage.Resources>
+        <converter:TimeToStringConverter x:Key="TimeToStringConverter" />
+        <converter:TimeToStringConverter
+            x:Key="TimeToStringConverter2"
+            DefaultConvertReturnValue="XXX"
+            TimePatternFormat="LongTimePattern" />
+        <converter:TimeToStringConverter
+            x:Key="TimeToStringConverter3"
+            DefaultConvertReturnValue="XXX"
+            TimeFormat="{x:Static strings:AppResources.ShortTimePattern}"
+            TimePatternFormat="LongTimePattern" />
+        <converter:TimeToStringConverter x:Key="TimeToStringConverter4" TimeFormat="{}{0:hh\\:mm}" />
+        <converter:TimeToStringConverter x:Key="TimeToStringConverter5" TimeFormat="{}{0:hh\:mm}" />
+        <converter:TimeToStringConverter x:Key="TimeToStringConverter6" TimeFormat="HH:mm" />
+        <converter:TimeToStringConverter
+            x:Key="TimeToStringConverter7"
+            DefaultConvertReturnValue="Invalid Time or error formatting it"
+            TimeFormat="XXH:mm" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+
+    <Grid
+        Padding="12"
+        ColumnDefinitions="*"
+        ColumnSpacing="0"
+        HorizontalOptions="Fill"
+        RowDefinitions="Auto, *, Auto, *"
+        RowSpacing="0">
+        <Label Grid.ColumnSpan="1" Text="{x:Binding Description}" />
+
+        <CollectionView
+            Grid.Row="1"
+            Grid.ColumnSpan="1"
+            ItemsSource="{x:Binding ItemCollection}"
+            SelectionMode="Single">
+            <CollectionView.Header>
+                <Border Padding="0" BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}">
+                    <Grid ColumnDefinitions="*,2*, *, *, *, *, *, *, *" RowDefinitions="Auto">
+                        <Grid.Resources>
+                            <Style TargetType="Label">
+                                <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffBlack}}" />
+                                <Setter Property="FontSize" Value="10" />
+                                <Setter Property="Margin" Value="8,4,8,4" />
+                                <Setter Property="HorizontalOptions" Value="End" />
+                                <Setter Property="HorizontalTextAlignment" Value="End" />
+                            </Style>
+                        </Grid.Resources>
+                        <Label
+                            Padding="2"
+                            HorizontalOptions="Start"
+                            HorizontalTextAlignment="Start"
+                            Text="Name" />
+                        <Label
+                            Grid.Column="1"
+                            MaxLines="2"
+                            Text="Without converter" />
+                        <Label Grid.Column="2" Text="With converter" />
+                        <Label Grid.Column="3" Text="AppResources. ShortTimePattern" />
+                        <Label Grid.Column="4" Text="{}{0:hh\\:mm}" />
+                        <Label Grid.Column="5" Text="{}{0:hh\:mm}" />
+                        <Label Grid.Column="6" Text="HH:mm" />
+                        <Label Grid.Column="7" Text="AA:mm" />
+                    </Grid>
+                </Border>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:BindingItem">
+                    <Border Padding="0">
+                        <Grid ColumnDefinitions="*,2*, *, *, *, *, *, *, *" RowDefinitions="Auto, Auto">
+                            <Grid.Resources>
+                                <Style TargetType="Label">
+                                    <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="Margin" Value="8,4,8,4" />
+                                    <Setter Property="HorizontalOptions" Value="End" />
+                                    <Setter Property="HorizontalTextAlignment" Value="End" />
+                                </Style>
+                            </Grid.Resources>
+                            <Label
+                                HorizontalOptions="Start"
+                                HorizontalTextAlignment="Start"
+                                Text="{x:Binding Name}" />
+                            <Label Grid.Column="1" Text="{x:Binding ComeToWorldTime}" />
+                            <Label Grid.Column="2" Text="{Binding ComeToWorldTime, Mode=OneWay, Converter={StaticResource TimeToStringConverter}}" />
+
+                            <Label Grid.Column="3" Text="{Binding ComeToWorldTime, Mode=OneWay, Converter={StaticResource TimeToStringConverter3}}" />
+                            <Label Grid.Column="4" Text="{Binding ComeToWorldTime, Mode=OneWay, Converter={StaticResource TimeToStringConverter4}}" />
+                            <Label Grid.Column="5" Text="{Binding ComeToWorldTime, Mode=OneWay, Converter={StaticResource TimeToStringConverter5}}" />
+                            <Label Grid.Column="6" Text="{Binding ComeToWorldTime, Mode=OneWay, Converter={StaticResource TimeToStringConverter6}}" />
+                            <Label
+                                Grid.Column="7"
+                                MaxLines="1"
+                                Text="{Binding ComeToWorldTime, Mode=OneWay, Converter={StaticResource TimeToStringConverter7}}" />
+                            <Label Grid.Column="8" Text="{Binding ComeToWorldTime, Mode=OneWay, Converter={StaticResource TimeToStringConverter2}}" />
+                        </Grid>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="2" Text="Using StringFormat instead of a converter:" />
+        <CollectionView
+            Grid.Row="3"
+            Grid.ColumnSpan="1"
+            ItemsSource="{x:Binding ItemCollection}"
+            SelectionMode="Single">
+            <CollectionView.Header>
+                <Border Padding="0" BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}">
+                    <Grid ColumnDefinitions="*, *, *, *" RowDefinitions="Auto">
+                        <Grid.Resources>
+                            <Style TargetType="Label">
+                                <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffBlack}}" />
+                                <Setter Property="FontSize" Value="10" />
+                                <Setter Property="Margin" Value="8,4,8,4" />
+                                <Setter Property="HorizontalOptions" Value="End" />
+                                <Setter Property="HorizontalTextAlignment" Value="End" />
+                            </Style>
+                        </Grid.Resources>
+                        <Label
+                            Padding="2"
+                            HorizontalOptions="Start"
+                            HorizontalTextAlignment="Start"
+                            Text="Name" />
+
+                        <Label Grid.Column="1" Text="AppResources.ShortTimePattern" />
+                        <Label Grid.Column="2" Text="AppResources.LongTimePattern" />
+                        <Label Grid.Column="3" Text="Wrong string format" />
+                    </Grid>
+                </Border>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:BindingItem">
+                    <Border Padding="0">
+                        <Grid ColumnDefinitions="*, *, *, *" RowDefinitions="Auto, Auto">
+                            <Grid.Resources>
+                                <Style TargetType="Label">
+                                    <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="Margin" Value="8,4,8,4" />
+                                    <Setter Property="HorizontalOptions" Value="End" />
+                                    <Setter Property="HorizontalTextAlignment" Value="End" />
+                                </Style>
+                            </Grid.Resources>
+                            <Label
+                                HorizontalOptions="Start"
+                                HorizontalTextAlignment="Start"
+                                Text="{x:Binding Name}" />
+                            <Label Grid.Column="1" Text="{Binding ComeToWorldTime, Mode=OneWay, StringFormat={x:Static strings:AppResources.ShortTimePattern}}" />
+                            <Label Grid.Column="2" Text="{Binding ComeToWorldTime, Mode=OneWay, StringFormat={x:Static strings:AppResources.LongTimePattern}}" />
+                            <Label Grid.Column="3" Text="{Binding ComeToWorldTime, Mode=OneWay, StringFormat='{0:hh:mm}'}" />
+                        </Grid>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.ContentPageDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ContentPage Demo"
+    Padding="12,0">
+    <StackLayout
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+        <Label
+            FontSize="{x:StaticResource LargeFontSize}"
+            Text="ContentPage is the simplest type of page." />
+
+        <Label
+            FontSize="{x:StaticResource DefaultFontSize}"
+            Text="The content of a ContentPage is generally a layout of some sort that can then be a parent to multiple children." />
+
+        <Label
+            FontSize="{x:StaticResource DefaultFontSize}"
+            Text="This ContentPage contains a StackLayout, which in turn contains three Label views (including the large one on the top)." />
+    </StackLayout>
+</ContentPage>

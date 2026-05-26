@@ -1,0 +1,11 @@
+﻿Culture: en-US - English (United States)
+FullDateTimePattern: dddd, MMMM d, yyyy h:mm:ss tt
+LongDatePattern: dddd, MMMM d, yyyy
+LongTimePattern: h:mm:ss tt
+MonthDayPattern: MMMM d
+RFC1123Pattern: ddd, dd MMM yyyy HH':'mm':'ss 'GMT'
+ShortDatePattern: M/d/yyyy
+ShortTimePattern: h:mm tt
+SortableDateTimePattern: yyyy'-'MM'-'dd'T'HH':'mm':'ss
+UniversalSortableDateTimePattern: yyyy'-'MM'-'dd HH':'mm':'ss'Z'
+YearMonthPattern: MMMM yyyy

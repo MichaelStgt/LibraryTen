@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.zBindSample1"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    xmlns:z="clr-namespace:FunctionZero.Maui.zBind.z;assembly=FunctionZero.Maui.zBind"
+    Title="zBindSample1"
+    x:DataType="vm:ConverterSampleViewModel">
+    <!--
+        See this Page for a demo of FunctionZero.Maui.zBind
+        https://github.com/Keflon/FunctionZero.Maui.zBind
+    -->
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="BoolToObjectConverter Sample"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.Behaviors>
+        <!--<z:EdgeTrigger
+            Condition="{z:Bind '(Value LT 0.5)',
+                               Source={x:Reference TheSlider}}"
+            Falling="{z:Function 'RotationY = 0.01',
+                                 Source={x:Reference TheImage}}"
+            Rising="{z:Function 'RotationY = 180',
+                                Source={x:Reference TheImage}}" />-->
+        <!--This is the same as above, but using explicit XML escape codes for <, >
+            to demonstrate that this also works in XAML files.-->
+        <z:EdgeTrigger
+            Condition="{z:Bind '(Value &lt; 0.5)',
+                               Source={x:Reference TheSlider}}"
+            Falling="{z:Function 'RotationY = 0.01',
+                                 Source={x:Reference TheImage}}"
+            Rising="{z:Function 'RotationY = 180',
+                                Source={x:Reference TheImage}}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        <Label
+            Grid.Row="0"
+            FontSize="18"
+            HorizontalOptions="Center"
+            SemanticProperties.Description="Welcome to Maui dot zed Bind!"
+            SemanticProperties.HeadingLevel="Level2"
+            Text="Welcome to Maui.zBind!" />
+
+        <Grid
+            Grid.Row="0"
+            Padding="20"
+            ColumnDefinitions="Auto,*,Auto"
+            ZIndex="1">
+            <Button
+                Grid.Column="0"
+                Text="-">
+                <Button.Behaviors>
+                    <z:TapTrigger TapAction="{z:Function 'Value = Value - 0.1', Source={x:Reference TheSlider}}" />
+                </Button.Behaviors>
+            </Button>
+
+            <Slider
+                x:Name="TheSlider"
+                Grid.Column="1"
+                HorizontalOptions="Fill"
+                Maximum="1"
+                Minimum="0"
+                Value="0.5" />
+
+            <Button
+                Grid.Column="2"
+                Text="+">
+                <Button.Behaviors>
+                    <z:TapTrigger TapAction="{z:Function 'Value = Value + 0.1', Source={x:Reference TheSlider}}" />
+                </Button.Behaviors>
+            </Button>
+        </Grid>
+
+
+        <Label
+            Grid.Row="1"
+            FontSize="18"
+            HorizontalOptions="Center"
+            IsVisible="{z:Bind '(Count BAND 112) != 0'}"
+            Text="IsVisible={z:Bind '(Count &amp; 112) != 0'}"
+            ZIndex="1" />
+
+        <Image
+            x:Name="TheImage"
+            Grid.Row="1"
+            HorizontalOptions="Center"
+            Rotation="{z:Bind Sin(Count / 5.0) * 20}"
+            Scale="{z:Bind Value * 3 + 0.1,
+                           Source={x:Reference TheSlider}}"
+            SemanticProperties.Description="Cute dot net bot waving hi to you!"
+            Source="dotnet_bot9.png"
+            TranslationX="{z:Bind Sin(Count / 25.0) * 100}"
+            TranslationY="{z:Bind Cos(Count / 15.0) * 100}" />
+
+        <Label
+            Grid.Row="1"
+            FontSize="22"
+            HorizontalOptions="Fill"
+            HorizontalTextAlignment="Center"
+            Scale="{z:Bind Sin(Count/100.0) /5 + 1}"
+            VerticalOptions="Center"
+            ZIndex="3">
+            The ViewModel exposes and increments a 'Count' property
+            Everything else is standard Xaml plus 3 markup extensions:
+            z:Bind
+            z:EdgeTrigger
+            z:TapTrigger
+        </Label>
+
+
+        <Label
+            Grid.Row="2"
+            HorizontalTextAlignment="Center"
+            Text="{z:Bind '\'Count : \'+Count'}" />
+        <Label
+            Grid.Row="2"
+            HorizontalTextAlignment="End"
+            Text="{z:MultiBind '4,6'}" />
+
+        <!--<Button Grid.Row="3"
+            Text="Reset 'Count' using a TapTrigger"
+            SemanticProperties.Hint="Resets the Count variable"
+            HorizontalOptions="CenterAndExpand" >
+        <Button.Behaviors>
+            <z:TapTrigger TapAction="{z:Function 'Count = 0'}"/>
+        </Button.Behaviors>
+    </Button>-->
+        <Label
+            Grid.Row="3"
+            HorizontalOptions="Center"
+            SemanticProperties.Hint="Resets the Count variable"
+            Text="Reset 'Count' using a TapTrigger">
+            <Label.Behaviors>
+                <z:TapTrigger TapAction="{z:Function 'Count = 0'}" />
+            </Label.Behaviors>
+        </Label>
+    </Grid>
+
+</ContentPage>

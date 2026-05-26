@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    x:Class="LibraryTen.LicenseTestApplication.View.LicenseDetailsPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:viewmodel="clr-namespace:LibraryTen.LicenseTestApplication.ViewModel"
+    Margin="0"
+    Padding="0"
+    x:DataType="viewmodel:LicenseDetailsViewModel"
+    BackgroundColor="{AppThemeBinding Light=#fff,
+                                      Dark=#111}"
+    CanBeDismissedByTappingOutsideOfPopup="True"
+    HeightRequest="320"
+    IsClippedToBounds="True"
+    WidthRequest="380">
+    <ContentView.Resources>
+        <Style TargetType="Label">
+            <Setter Property="Margin" Value="12,1" />
+        </Style>
+    </ContentView.Resources>
+    <Grid
+        Padding="0"
+        ColumnDefinitions="1*,12,1*"
+        RowDefinitions="Auto, Auto, Auto,Auto, Auto, Auto, Auto, *"
+        VerticalOptions="Fill">
+
+        <Border
+            Grid.Row="0"
+            Grid.ColumnSpan="3"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                Dark={x:StaticResource Primary}}"
+            Stroke="Transparent">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8,8,0,0" />
+            </Border.StrokeShape>
+            <Label
+                Grid.Row="0"
+                Grid.ColumnSpan="3"
+                FontAttributes="Bold"
+                FontSize="20"
+                HorizontalOptions="Center"
+                Text="License Details"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                              Dark={x:StaticResource OffBlack}}" />
+        </Border>
+
+        <Label
+            Grid.Row="1"
+            Grid.Column="0"
+            Text="Customer Name:"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                          Dark={x:StaticResource Gray300}}" />
+        <Label
+            Grid.Row="1"
+            Grid.Column="2"
+            FontAttributes="Bold"
+            Text="{x:Binding CustomerName}" />
+
+        <Label
+            Grid.Row="2"
+            Grid.Column="0"
+            Text="Expires On:"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                          Dark={x:StaticResource Gray300}}" />
+        <Label
+            Grid.Row="2"
+            Grid.Column="2"
+            FontAttributes="Bold"
+            Text="{x:Binding ExpiryDate}" />
+
+        <Label
+            Grid.Row="3"
+            Grid.Column="0"
+            Text="Days Remaining:"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                          Dark={x:StaticResource Gray300}}" />
+        <Label
+            Grid.Row="3"
+            Grid.Column="2"
+            FontAttributes="Bold"
+            Text="{x:Binding DaysLeft}" />
+
+        <Label
+            Grid.Row="4"
+            Grid.Column="0"
+            Text="Status:"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                          Dark={x:StaticResource Gray300}}" />
+        <Label
+            Grid.Row="4"
+            Grid.Column="2"
+            FontAttributes="Bold"
+            Text="{x:Binding StatusText}"
+            TextColor="{x:Binding StatusColor}" />
+
+
+        <Label
+            Grid.Row="5"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            FontAttributes="Bold"
+            Text="License File:"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                          Dark={x:StaticResource Gray300}}" />
+        <Label
+            Grid.Row="6"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Margin="12,8"
+            FontSize="8"
+            LineBreakMode="WordWrap"
+            Text="{x:Binding FilePath}" />
+
+        <Button
+            Grid.Row="7"
+            Grid.Column="0"
+            Margin="12,1,4,12"
+            Command="{x:Binding ReplaceLicenseCommand}"
+            Text="Replace License"
+            VerticalOptions="End" />
+
+        <Button
+            Grid.Row="7"
+            Grid.Column="2"
+            Margin="4,1,12,12"
+            BackgroundColor="{x:AppThemeBinding Light=DarkGray,
+                                                Dark={x:StaticResource Gray900}}"
+            Command="{x:Binding CloseCommand}"
+            Text="Close"
+            TextColor="White"
+            VerticalOptions="End" />
+
+        <VerticalStackLayout
+            Grid.Row="8"
+            Grid.ColumnSpan="3"
+            HorizontalOptions="Fill"
+            IsVisible="False"
+            Spacing="0"
+            VerticalOptions="Fill">
+            <!--  MaximumHeightRequest="500"  -->
+            <!--  WidthRequest="350"  -->
+            <!--<Label
+                FontAttributes="Bold"
+                FontSize="20"
+                HorizontalOptions="Center"
+                Text="License Details" />-->
+
+            <!--<Label
+                FontAttributes="Bold"
+                Text="Customer Name:" />
+            <Label Text="{x:Binding CustomerName}" />-->
+
+            <!--<Label
+                FontAttributes="Bold"
+                Text="Expires On:" />
+            <Label Text="{x:Binding ExpiryDate}" />-->
+
+            <!--<Label
+                FontAttributes="Bold"
+                Text="Days Remaining:" />
+            <Label Text="{x:Binding DaysLeft}" />-->
+
+            <!--<Label
+                FontAttributes="Bold"
+                Text="Status:" />
+            <Label
+                Text="{x:Binding StatusText}"
+                TextColor="{x:Binding StatusColor}" />-->
+
+            <!--<Label
+                FontAttributes="Bold"
+                Text="License File:" />
+            <Label
+                LineBreakMode="WordWrap"
+                Text="{x:Binding FilePath}" />-->
+
+            <Button
+                Margin="12,4"
+                Command="{x:Binding ReplaceLicenseCommand}"
+                Text="Replace License"
+                TextColor="White" />
+
+            <Button
+                Margin="12,4"
+                BackgroundColor="{x:AppThemeBinding Light=DarkGray,
+                                                    Dark={x:StaticResource Gray900}}"
+                Command="{x:Binding CloseCommand}"
+                Text="Close"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+    </Grid>
+</toolkit:Popup>

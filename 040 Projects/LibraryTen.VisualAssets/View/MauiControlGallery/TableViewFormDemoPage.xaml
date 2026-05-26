@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.TableViewFormDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="TableView Form Demo">
+    <StackLayout>
+        <Label
+            FontAttributes="Bold"
+            FontSize="30"
+            HorizontalOptions="Center"
+            Text="TableView for a form" />
+
+        <TableView
+            Margin="12,0"
+            Intent="Form">
+            <TableRoot Title="TableView Title">
+                <TableSection Title="Table Section">
+                    <TextCell
+                        Detail="With Detail Text"
+                        Text="Text Cell" />
+
+                    <ImageCell
+                        Detail="With Detail Text"
+                        Text="Image Cell">
+                        <ImageCell.ImageSource>
+                            <OnPlatform x:TypeArguments="ImageSource">
+                                <On
+                                    Platform="iOS"
+                                    Value="Icon-Small-40.png" />
+                                <On
+                                    Platform="Android"
+                                    Value="icon.png" />
+                                <On
+                                    Platform="WinUI"
+                                    Value="Assets/Icon.png" />
+                            </OnPlatform>
+                        </ImageCell.ImageSource>
+                    </ImageCell>
+
+                    <SwitchCell Text="Switch Cell" />
+
+                    <EntryCell
+                        Label="Entry Cell"
+                        Placeholder="Type text here" />
+
+                    <ViewCell>
+                        <Label Text="A View Cell can be anything you want!" />
+                    </ViewCell>
+                </TableSection>
+            </TableRoot>
+        </TableView>
+    </StackLayout>
+</ContentPage>

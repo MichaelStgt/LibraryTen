@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.BindToFuncConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="BoolToObjectConverter Sample"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <ContentPage.Resources>
+        <converter:FuncValueToBoolConverter x:Key="FuncValueToBoolConverter" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="BindToFuncConverter Sample"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <Grid
+        ColumnDefinitions="*,*"
+        RowDefinitions="Auto, *, Auto"
+        RowSpacing="8">
+        <Label Text="This sample demonstrates the use of the FuncValueToBoolConverter. The converter is used at the binding of the CollectionView.DataTemplate and sets the Background of the Item to a different color, if the 'Count' Property is a prime number" />
+        <CollectionView
+            Grid.Row="1"
+            Grid.ColumnSpan="2"
+            ItemsSource="{x:Binding ItemCollection}">
+            <CollectionView.ItemTemplate>
+                <!--  redefining the DataType here  -->
+                <DataTemplate x:DataType="model:BindingItem">
+                    <Grid Padding="8" ColumnDefinitions="*,*">
+                        <Label
+                            Grid.Column="0"
+                            HorizontalOptions="Start"
+                            Text="{x:Binding Name}"
+                            VerticalTextAlignment="Center" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="Red"
+                            Command="{x:Binding RemoveItemCommand,
+                                                Source={RelativeSource AncestorType={x:Type vm:ConverterSampleViewModel}}}"
+                            CommandParameter="{x:Binding .}"
+                            HeightRequest="40"
+                            HorizontalOptions="End"
+                            Text="Remove"
+                            VerticalOptions="Center"
+                            WidthRequest="100" />
+                        <Grid.Triggers>
+                            <DataTrigger TargetType="Grid" Value="True">
+                                <DataTrigger.Binding>
+                                    <MultiBinding Converter="{x:StaticResource FuncValueToBoolConverter}">
+                                        <Binding Path="IsPrimeFunc" Source="{RelativeSource AncestorType={x:Type vm:ConverterSampleViewModel}}" />
+                                        <Binding Path="Count" />
+                                    </MultiBinding>
+                                </DataTrigger.Binding>
+                                <DataTrigger.Setters>
+                                    <Setter Property="BackgroundColor" Value="{x:StaticResource Gray800}" />
+                                </DataTrigger.Setters>
+                            </DataTrigger>
+                        </Grid.Triggers>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button
+            Grid.Row="2"
+            Grid.Column="0"
+            Command="{x:Binding AddItemCommand}"
+            HorizontalOptions="Center"
+            Text="Add Item"
+            VerticalOptions="End" />
+        <Button
+            Grid.Row="2"
+            Grid.Column="1"
+            Command="{x:Binding RemoveItemCommand}"
+            HorizontalOptions="Center"
+            Text="Remove Last"
+            VerticalOptions="End" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,11 @@
+﻿Culture: ja-JP - Japanese (Japan)
+FullDateTimePattern: yyyy年M月d日dddd H:mm:ss
+LongDatePattern: yyyy年M月d日dddd
+LongTimePattern: H:mm:ss
+MonthDayPattern: M月d日
+RFC1123Pattern: ddd, dd MMM yyyy HH':'mm':'ss 'GMT'
+ShortDatePattern: yyyy/MM/dd
+ShortTimePattern: H:mm
+SortableDateTimePattern: yyyy'-'MM'-'dd'T'HH':'mm':'ss
+UniversalSortableDateTimePattern: yyyy'-'MM'-'dd HH':'mm':'ss'Z'
+YearMonthPattern: yyyy年M月

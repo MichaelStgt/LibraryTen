@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:SampleBaseShell
+    x:Class="LibraryTen.Samples.View.ShellLockedSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View"
+    xmlns:viewmodel="clr-namespace:LibraryTen.Samples.ViewModel"
+    xmlns:views="clr-namespace:LibraryTen.Samples.View"
+    Title="Shell Flyout behavior Sample"
+    x:DataType="viewmodel:ShellSampleViewModel"
+    FlyoutHeaderBehavior="CollapseOnScroll"
+    Shell.FlyoutBehavior="{x:Binding FlyoutBehavior}">
+    <view:SampleBaseShell.FlyoutHeader>
+        <view:FlyoutHeader />
+    </view:SampleBaseShell.FlyoutHeader>
+    <view:SampleBaseShell.FlyoutFooter>
+        <view:FlyoutFooter />
+    </view:SampleBaseShell.FlyoutFooter>
+    <!--<ShellContent
+        Title="TabView Sample 1"
+        ContentTemplate="{x:DataTemplate view:TabViewSample1}"
+        Icon="{x:StaticResource HomeIcon}"
+        Route="TabViewSample1Version2">
+        <Label
+            Text="Whats this???"
+            TextColor="Blue" />
+    </ShellContent>-->
+    <!--<ShellContent
+        Title="TabView Sample 2"
+        ContentTemplate="{x:DataTemplate view:TabViewSample2}"
+        Icon="{x:StaticResource ControlGalleryIcon}"
+        Route="TabViewSample2Version2" />-->
+    <FlyoutItem
+        x:Name="FormattingUtilitiesMultiple"
+        Title="Formating Utilities"
+        FlyoutDisplayOptions="AsMultipleItems"
+        IsVisible="True"
+        Shell.TabBarIsVisible="True">
+        <cc:ExtendedShellContent
+            Title="Format Date Utility"
+            ContentTemplate="{x:DataTemplate view:FormatDateUtilityPage}"
+            Icon="{x:StaticResource FormatColorHighlightIcon}"
+            Route="FormatDateUtilityPage"
+            TextColor="Yellow" />
+
+        <cc:ExtendedShellContent
+            Title="Format Number Utility"
+            ContentTemplate="{x:DataTemplate view:FormatNumberUtilityPage}"
+            Icon="{x:StaticResource FormatListBulletedTypeIcon}"
+            Route="FormatNumberUtilityPage"
+            TextColor="Yellow" />
+    </FlyoutItem>
+    <cc:ExtendedMenuItem
+        Command="{Binding BackCommand}"
+        IconImageSource="{x:StaticResource ArrowLeftIcon}"
+        Text="Back" />
+    <!--<cc:ExtendedMenuItem
+        Command="{Binding InformationCommand}"
+        IconImageSource="{x:StaticResource InformationIcon}"
+        Text="Info" />-->
+    <cc:ExtendedMenuItem
+        Command="{x:Binding SwitchShellFlyoutBehaviorCommand}"
+        IconImageSource="{x:StaticResource HamburgerOffIcon}"
+        Text="Change Flyout Behavior" />
+</view:SampleBaseShell>

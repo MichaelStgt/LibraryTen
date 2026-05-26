@@ -1,0 +1,47 @@
+<Project>
+	<!--
+    IconFont.Maui.SourceGenerator buildTransitive targets.
+    This file is packed into the NuGet and imported automatically by consumers.
+    It wires up IconFontDefinition items as AdditionalFiles for the Roslyn generator
+    and generates IconFontConfig.g.cs, IconFontExtensions.g.cs, and the editorconfig.
+
+    Consumers must define IconFontDefinition items (typically via an imported .props file):
+
+      <IconFontDefinition Include="Resources/Fonts/MyFont.ttf"> (supports .ttf or .otf)
+        <FontAlias>MyFont</FontAlias>
+        <FontClass>MyFont</FontClass>
+        <FontNamespace>MyCompany.Icons</FontNamespace>
+      </IconFontDefinition>
+  -->
+	<!-- Wire up font files as AdditionalFiles for the Roslyn source generator -->
+	<ItemGroup>
+		<_IconFontAdditional Include="@(IconFontDefinition)">
+			<Link>%(FileName)%(Extension)</Link>
+		</_IconFontAdditional>
+	</ItemGroup>
+
+	<ItemGroup>
+		<AdditionalFiles Include="@(_IconFontAdditional)" Link="%(_IconFontAdditional.Link)" />
+	</ItemGroup>
+
+	<!-- Generate only editorconfig at build time -->
+	<Target Name="IconFontGenerateConfig" BeforeTargets="BeforeCompile" Condition="'@(IconFontDefinition)' != ''">
+		<PropertyGroup>
+			<_IconFontEditorConfigPath>$(IntermediateOutputPath)IconFont.props.editorconfig</_IconFontEditorConfigPath>
+		</PropertyGroup>
+
+		<ItemGroup>
+			<!-- Editorconfig for passing metadata to the Roslyn generator -->
+			<_IconFontEditorConfigLines Include="is_global = true" />
+			<_IconFontEditorConfigLines Include="#" />
+			<_IconFontEditorConfigLines Include="[/**/%(IconFontDefinition.FileName)%(IconFontDefinition.Extension)]&#x0A;build_metadata.AdditionalFiles.IconFontFile = %(IconFontDefinition.FileName)%(IconFontDefinition.Extension)&#x0A;build_metadata.AdditionalFiles.IconFontAlias = %(IconFontDefinition.FontAlias)&#x0A;build_metadata.AdditionalFiles.IconFontClass = %(IconFontDefinition.FontClass)&#x0A;build_metadata.AdditionalFiles.IconFontNamespace = %(IconFontDefinition.FontNamespace)" />
+		</ItemGroup>
+
+		<WriteLinesToFile File="$(_IconFontEditorConfigPath)" Lines="@(_IconFontEditorConfigLines)" Overwrite="true" />
+
+		<ItemGroup>
+			<AnalyzerConfigFiles Include="$(_IconFontEditorConfigPath)" />
+		</ItemGroup>
+	</Target>
+
+</Project>

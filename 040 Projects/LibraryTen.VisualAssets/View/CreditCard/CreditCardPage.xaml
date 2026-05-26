@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.CreditCardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:view="clr-namespace:LibraryTen.VisualAssets.View"
+    Title="Credit Card Page">
+    <ScrollView>
+        <VerticalStackLayout>
+            <view:CreditCardView
+                CardNumber="371449635398431"
+                CardValidationCode="123"
+                ExpirationDate="2024-12-01" />
+            <view:CreditCardView
+                CardNumber="38520000023237"
+                CardValidationCode="456"
+                ExpirationDate="2025-12-01" />
+            <view:CreditCardView
+                CardNumber="6011000990139424"
+                CardValidationCode="789"
+                ExpirationDate="2026-12-01" />
+            <view:CreditCardView
+                CardNumber="3566002020360505"
+                CardValidationCode="321"
+                ExpirationDate="2027-12-01" />
+            <view:CreditCardView
+                CardNumber="5555555555554444"
+                CardValidationCode="654"
+                ExpirationDate="2028-12-01" />
+            <view:CreditCardView
+                CardNumber="4012888888881881"
+                CardValidationCode="987"
+                ExpirationDate="2028-12-01" />
+            <view:CreditCardView />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

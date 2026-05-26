@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="LibraryTen.Samples.View.MainWindow"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LibraryTen.Samples.View"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:MainWindowViewModel">
+    <Window.BindingContext>
+        <vm:MainWindowViewModel />
+    </Window.BindingContext>
+    <Window.TitleBar>
+        <TitleBar
+            x:Name="titleBar"
+            Title="{x:Binding Title}"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource BackgroundColorLight},
+                                                Dark={x:StaticResource BackgroundColorDark}}"
+            IsVisible="{x:Binding ShowTitleBar}">
+            <!--<TitleBar.Content>
+                <SearchBar
+                    HorizontalOptions="Fill"
+                    MaximumWidthRequest="300"
+                    Placeholder="Search"
+                    PlaceholderColor="White"
+                    VerticalOptions="Center" />
+            </TitleBar.Content>-->
+        </TitleBar>
+    </Window.TitleBar>
+</Window>

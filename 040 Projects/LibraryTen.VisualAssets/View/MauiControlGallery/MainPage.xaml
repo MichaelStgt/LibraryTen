@@ -1,0 +1,601 @@
+<ContentPage
+    x:Class="ControlGallery.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ControlGallery"
+    xmlns:views="clr-namespace:LibraryTen.VisualAssets.View"
+    x:DataType="local:MainPage"
+    NavigationPage.HasNavigationBar="False">
+    <!--  Title="Controls Gallery"  -->
+    <ScrollView>
+        <StackLayout Padding="10">
+            <!--  XAML Section  -->
+            <!--<Label
+                Margin="0,0,0,10"
+                FontAttributes="Bold"
+                FontSize="Medium"
+                Text="XAML" />-->
+
+            <!--  AbsoluteLayout  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="AbsoluteLayout - Arrange children by coordinate positions" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:AbsoluteLayoutDemoPage}"
+                    Text="AbsoluteLayout" />
+            </StackLayout>
+
+            <!--  ActivityIndicator  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="ActivityIndicator - Show that the app is busy" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ActivityIndicatorDemoPage}"
+                    Text="ActivityIndicator" />
+            </StackLayout>
+
+            <!--  BlazorWebView  -->
+            <!--<StackLayout Padding="4,8">
+                <Label FontSize="14" Text="BlazorWebView - Host a Blazor web app in your app" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:BlazorWebViewDemoPage}"
+                    Text="BlazorWebView" />
+            </StackLayout>-->
+
+            <!--  Border  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Border - Draw a border or background around a control" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:BorderDemoPage}"
+                    Text="Border" />
+            </StackLayout>
+
+            <!--  BoxView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="BoxView - Display a colored rectangle" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:BoxViewDemoPage}"
+                    Text="BoxView" />
+            </StackLayout>
+
+            <!--  Button  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Button - Initiate a command" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ButtonDemoPage}"
+                    Text="Button" />
+            </StackLayout>
+
+            <!--  CarouselView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="CarouselView - Present data in a carousel layout" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:CarouselViewDemoPage}"
+                    Text="CarouselView" />
+            </StackLayout>
+
+            <!--  CheckBox  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="CheckBox (bool) - Select a Boolean value" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:CheckBoxPage}"
+                    Text="CheckBox (bool)" />
+            </StackLayout>
+
+            <!--  CollectionView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="CollectionView - Select from a list of data items" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:CollectionViewDemoPage}"
+                    Text="CollectionView" />
+            </StackLayout>
+
+            <!--  ContentPage  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="ContentPage - Present a normal page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ContentPageDemoPage}"
+                    Text="ContentPage" />
+            </StackLayout>
+
+            <!--  ContentView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="ContentView - Host a single child" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ContentViewDemoPage}"
+                    Text="ContentView" />
+            </StackLayout>
+
+            <!--  DatePicker  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="DatePicker - Select a date" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:DatePickerDemoPage}"
+                    Text="DatePicker" />
+            </StackLayout>
+
+            <!--  Editor  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="Editor (multiple lines) - Edit a body of text" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:EditorDemoPage}"
+                    Text="Editor (multiple lines)" />
+            </StackLayout>
+
+            <!--  Ellipse  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="Ellipse - Display an ellipse or circle" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:EllipseDemoPage}"
+                    Text="Ellipse" />
+            </StackLayout>
+
+            <!--  Entry  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="Entry (single line) - Edit a single line of text" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:EntryDemoPage}"
+                    Text="Entry (single line)" />
+            </StackLayout>
+
+            <!--  EntryCell  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="EntryCell - Display an Entry in a ListView or TableView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:EntryCellDemoPage}"
+                    Text="EntryCell" />
+            </StackLayout>
+
+            <!--  FlexLayout  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="FlexLayout - Arrange children in a stack or a wrapped stack" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:FlexLayoutDemoPage}"
+                    Text="FlexLayout" />
+            </StackLayout>
+
+            <!--  FlyoutPage  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="FlyoutPage - Present two pages with a list and an item" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:FlyoutPageDemoPage}"
+                    Text="FlyoutPage" />
+            </StackLayout>
+
+            <!--  GraphicsView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="GraphicsView - Draw 2D graphics on a canvas" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:GraphicsViewDemoPage}"
+                    Text="GraphicsView" />
+            </StackLayout>
+
+            <!--  Grid  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Grid - Arrange children in a grid" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:GridDemoPage}"
+                    Text="Grid" />
+            </StackLayout>
+
+            <!--  HorizontalStackLayout  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="HorizontalStackLayout - Arrange children in a horizontal stack" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:HorizontalStackLayoutDemoPage}"
+                    Text="HorizontalStackLayout" />
+            </StackLayout>
+
+            <!--  ImageButton  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="ImageButton - Initiate a command" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ImageButtonDemoPage}"
+                    Text="ImageButton" />
+            </StackLayout>
+
+            <!--  ImageCell  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="ImageCell - Display a bitmap in a ListView or TableView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ImageCellDemoPage}"
+                    Text="ImageCell" />
+            </StackLayout>
+
+            <!--  Image  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Image - Display a bitmap" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ImageDemoPage}"
+                    Text="Image" />
+            </StackLayout>
+
+            <!--  IndicatorView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="IndicatorView - Display indicators for each item in a CarouselView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:IndicatorViewDemoPage}"
+                    Text="IndicatorView" />
+            </StackLayout>
+
+            <!--  Label  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Label - Display a text string" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:LabelDemoPage}"
+                    Text="Label" />
+            </StackLayout>
+
+            <!--  Line  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Line - Display a line" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:LineDemoPage}"
+                    Text="Line" />
+            </StackLayout>
+
+            <!--  ListView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="ListView - Select from a list of data items" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ListViewDemoPage}"
+                    Text="ListView" />
+            </StackLayout>
+
+            <!--  NavigationPage  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="NavigationPage - Present a navigatable page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:NavigationPageDemoPage}"
+                    Text="NavigationPage" />
+            </StackLayout>
+
+            <!--  Path  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Path - Display curves and complex shapes" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:PathDemoPage}"
+                    Text="Path" />
+            </StackLayout>
+
+            <!--  Picker  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Picker - Select from a list of text items" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:PickerDemoPage}"
+                    Text="Picker" />
+            </StackLayout>
+
+            <!--  Polygon  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="Medium"
+                    Text="Polygon - Display a polygon" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:PolygonDemoPage}"
+                    Text="Polygon" />
+            </StackLayout>
+
+            <!--  Polyline  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Polyline - Display a series of connected straight lines" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:PolylineDemoPage}"
+                    Text="Polyline" />
+            </StackLayout>
+
+            <!--  ProgressBar  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="ProgressBar - Show the progress of a program task" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ProgressBarDemoPage}"
+                    Text="ProgressBar" />
+            </StackLayout>
+
+            <!--  RadioButton  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="RadioButton - Initiate a command" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:RadioButtonDemoPage}"
+                    Text="RadioButton" />
+            </StackLayout>
+
+            <!--  Rectangle  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Rectangle - Display a rectangle or square" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:RectangleDemoPage}"
+                    Text="Rectangle" />
+            </StackLayout>
+
+            <!--  RefreshView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="RefreshView - Initiate a command" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:RefreshViewDemoPage}"
+                    Text="RefreshView" />
+            </StackLayout>
+
+            <!--  RelativeLayout  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="RelativeLayout - Arrange children relative to each other" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:RelativeLayoutDemoPage}"
+                    Text="RelativeLayout" />
+            </StackLayout>
+
+            <!--  ScrollView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="ScrollView - Scroll an item too large for the page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:ScrollViewDemoPage}"
+                    Text="ScrollView" />
+            </StackLayout>
+
+            <!--  SearchBar  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="SearchBar - Initiate a search" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:SearchBarDemoPage}"
+                    Text="SearchBar" />
+            </StackLayout>
+
+            <!--  Slider  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Slider (double) - Select a number from a continuous range" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:SliderDemoPage}"
+                    Text="Slider (double)" />
+            </StackLayout>
+
+            <!--  StackLayout  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="StackLayout - Arrange children in a stack" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:StackLayoutDemoPage}"
+                    Text="StackLayout" />
+            </StackLayout>
+
+            <!--  Stepper  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Stepper (double) - Select a number from discrete increments" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:StepperDemoPage}"
+                    Text="Stepper (double)" />
+            </StackLayout>
+
+            <!--  SwipeView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="SwipeView - Initiate a command" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:SwipeViewDemoPage}"
+                    Text="SwipeView" />
+            </StackLayout>
+
+            <!--  SwitchCell  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="SwitchCell - Display a Switch in a ListView or TableView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:SwitchCellDemoPage}"
+                    Text="SwitchCell" />
+            </StackLayout>
+
+            <!--  Switch  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="Switch (bool) - Select a Boolean value" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:SwitchDemoPage}"
+                    Text="Switch (bool)" />
+            </StackLayout>
+
+            <!--  TabbedPage  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="TabbedPage - Present a page with tabs" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:TabbedPageDemoPage}"
+                    Text="TabbedPage" />
+            </StackLayout>
+
+            <!--  TableView for a form  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="TableView for a form - Show a table suitable for a form" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:TableViewFormDemoPage}"
+                    Text="TableView for a form" />
+            </StackLayout>
+
+            <!--  TableView for a menu  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="TableView for a menu - Show a table suitable for a menu" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:TableViewMenuDemoPage}"
+                    Text="TableView for a menu" />
+            </StackLayout>
+
+            <!--  TextCell  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="TextCell - Display text in a ListView or TableView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:TextCellDemoPage}"
+                    Text="TextCell" />
+            </StackLayout>
+
+            <!--  TimePicker  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="TimePicker - Select a time" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:TimePickerDemoPage}"
+                    Text="TimePicker" />
+            </StackLayout>
+
+            <!--  VerticalStackLayout  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="VerticalStackLayout - Arrange children in a vertical stack" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:VerticalStackLayoutDemoPage}"
+                    Text="VerticalStackLayout" />
+            </StackLayout>
+
+            <!--  WebView  -->
+            <StackLayout Padding="4,8">
+                <Label
+                    FontSize="14"
+                    Text="WebView - Display a Web page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type views:WebViewDemoPage}"
+                    Text="WebView" />
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

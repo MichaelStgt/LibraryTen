@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.TemplatedContentViewPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:datatemplate="clr-namespace:LibraryTen.Samples.DataTemplates"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ControlsSampleViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <ContentPage.Resources>
+        <DataTemplate x:Key="DefaultItemPaymentStateTemplate">
+            <StackLayout
+                Margin="12"
+                Background="Red"
+                Orientation="Horizontal"
+                Spacing="6">
+                <Label
+                    FontSize="20"
+                    Text="💰" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="This item is the default one (PaymentState == open)"
+                    VerticalOptions="Center" />
+            </StackLayout>
+        </DataTemplate>
+        <DataTemplate x:Key="PendingItemPaymentStateTemplate">
+            <StackLayout
+                Margin="12"
+                Background="Blue"
+                Orientation="Horizontal"
+                Spacing="6">
+                <Label
+                    FontSize="20"
+                    Text="💰" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="This item is pending (PaymentState == Pending)"
+                    VerticalOptions="Center" />
+            </StackLayout>
+        </DataTemplate>
+        <DataTemplate x:Key="PaidItemPaymentStateTemplate">
+            <StackLayout
+                Margin="12"
+                Background="Green"
+                Orientation="Horizontal"
+                Spacing="6">
+                <Label
+                    FontSize="20"
+                    Text="💰" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="This item is paid (PaymentState == Paid)"
+                    VerticalOptions="Center" />
+            </StackLayout>
+        </DataTemplate>
+
+        <datatemplate:PaymentStateDataTemplateSelector
+            x:Key="PaymentStateDataTemplateSelector"
+            DefaultTemplate="{x:StaticResource DefaultItemPaymentStateTemplate}"
+            PaidTemplate="{x:StaticResource PaidItemPaymentStateTemplate}"
+            PendingTemplate="{x:StaticResource PendingItemPaymentStateTemplate}" />
+    </ContentPage.Resources>
+    <Grid
+        Margin="12"
+        Padding="12"
+        ColumnDefinitions="1*"
+        RowDefinitions="Auto, Auto, Auto">
+        <Button
+            Grid.Row="0"
+            Clicked="Button_Clicked"
+            Text="Switch State" />
+        <cc:LabeledContentView
+            Title="Test the Templated Content View with a TriggerPropertyName set"
+            Grid.Row="1"
+            Grid.Column="4"
+            Grid.ColumnSpan="4"
+            IsVisible="True"
+            ResetContentMargin="True">
+            <cc:TemplatedContentView
+                BindingContext="{x:Binding .}"
+                DataTemplateSelector="{x:StaticResource PaymentStateDataTemplateSelector}"
+                TriggerPropertyName="SelectedPaymentState" />
+            <!--
+                BindingContext="{x:Binding Item,
+                Mode=Default}"
+            -->
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Test the Templated Content View with the TriggerValue set"
+            Grid.Row="2"
+            Grid.Column="4"
+            Grid.ColumnSpan="4"
+            IsVisible="True"
+            ResetContentMargin="True">
+            <cc:TemplatedContentView
+                DataTemplateSelector="{x:StaticResource PaymentStateDataTemplateSelector}"
+                TriggerValue="{x:Binding SelectedPaymentState,
+                                         Mode=Default}">
+                <!--
+                    BindingContext="{x:Binding .,
+                    Mode=Default}"
+                -->
+                <!--  TriggerValue="{x:Binding PaymentState, Mode=TwoWay}"  -->
+            </cc:TemplatedContentView>
+        </cc:LabeledContentView>
+    </Grid>
+</ContentPage>

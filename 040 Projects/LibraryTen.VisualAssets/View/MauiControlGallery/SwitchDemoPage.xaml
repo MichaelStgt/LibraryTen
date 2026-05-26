@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.SwitchDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Switch Demo">
+    <StackLayout>
+        <!--<Label Text="Switch"
+               FontSize="50"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />-->
+
+        <Switch
+            x:Name="switch"
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand" />
+
+        <Label
+            FontSize="20"
+            HorizontalOptions="Center"
+            Text="Switch is now False"
+            VerticalOptions="CenterAndExpand">
+            <Label.Triggers>
+                <DataTrigger
+                    x:DataType="Switch"
+                    Binding="{x:Binding Source={x:Reference switch},
+                                        Path=IsToggled}"
+                    TargetType="Label"
+                    Value="True">
+                    <Setter Property="Text" Value="Switch is now True" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+    </StackLayout>
+</ContentPage>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.NavigationPageDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="NavigationPage Demo">
+
+    <!--
+        Although this page is actually a ContentPage, it can
+        function as a NavigationPage because the HomePage
+        is launched as an ApplicationPage in App.
+    -->
+
+    <StackLayout
+        HorizontalOptions="Center"
+        Spacing="12"
+        VerticalOptions="Center">
+
+        <Button
+            BorderWidth="1"
+            Clicked="OnButtonClicked"
+            FontSize="20"
+            StyleId="LabelDemoPage"
+            Text=" Go to Label Demo Page " />
+
+        <Button
+            BorderWidth="1"
+            Clicked="OnButtonClicked"
+            FontSize="20"
+            StyleId="ImageDemoPage"
+            Text=" Go to Image Demo Page " />
+
+        <Button
+            BorderWidth="1"
+            Clicked="OnButtonClicked"
+            FontSize="20"
+            StyleId="BoxViewDemoPage"
+            Text=" Go to BoxView Demo Page " />
+
+        <Button
+            BorderWidth="1"
+            Clicked="OnButtonClicked"
+            FontSize="20"
+            StyleId="WebViewDemoPage"
+            Text=" Go to WebView Demo Page " />
+    </StackLayout>
+</ContentPage>

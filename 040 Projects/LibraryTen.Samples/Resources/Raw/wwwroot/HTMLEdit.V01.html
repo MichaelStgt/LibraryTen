@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <style>
+        html {
+            height: 50%;
+        }
+
+        body {
+            background-color: black;
+            font-family: Arial;
+            height: 98%;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        div {
+            background-color: black;
+            height: 98%;
+        }
+
+        [contenteditable] {
+            color: white;
+            /*height: 100%;*/
+            /*outline: 1px solid white;*/
+            /*outline: 2px solid red;*/
+        }
+    </style>
+    <script src="_framework/hybridwebview.js"></script>
+    <script>
+
+        function LogMessage(msg) {
+            var messageLog = document.getElementById("messageLog");
+            messageLog.value += '\r\n' + msg;
+        }
+
+        window.addEventListener(
+            "HybridWebViewMessageReceived",
+            function (e) {
+                LogMessage("Raw message: " + e.detail.message);
+            });
+
+        function InitialContent(name, content) {
+            LogMessage("InitialContent");
+            // document.getElementById(name).innerHTML = content;
+            document.getElementById('TextAreaContent').innerHTML = content;
+            // window.alert('InitialContent' + document.getElementById(name).innerHTML);
+            /*return true;*/
+        };
+
+        function AddNumbers(a, b) {
+            var result = {
+                "result": a + b,
+                "operationName": "Addition"
+            };
+            return result;
+        }
+
+        var count = 0;
+
+        async function EvaluateMeWithParamsAndAsyncReturn(s1, s2) {
+            const response = await fetch("/asyncdata.txt");
+            if (!response.ok) {
+                throw new Error(`HTTP error: ${response.status}`);
+            }
+            var jsonData = await response.json();
+
+            jsonData[s1] = s2;
+            window.alert('EvaluateMeWithParamsAndAsyncReturn' + s1 + ', ' + s2);
+            const msg = 'JSON data is available: ' + JSON.stringify(jsonData);
+            window.HybridWebView.SendRawMessage(msg)
+            // return true;
+            return jsonData;
+        }
+
+
+
+        async function InvokeDoSyncWork() {
+            LogMessage("Invoking DoSyncWork");
+            await window.HybridWebView.InvokeDotNet('DoSyncWork');
+            LogMessage("Invoked DoSyncWork");
+        }
+
+        async function InvokeDoSyncWorkParams() {
+            LogMessage("Invoking DoSyncWorkParams");
+            await window.HybridWebView.InvokeDotNet('DoSyncWorkParams', [123, 'hello']);
+            LogMessage("Invoked DoSyncWorkParams");
+        }
+
+        async function InvokeDoSyncWorkReturn() {
+            LogMessage("Invoking DoSyncWorkReturn");
+            const retValue = await window.HybridWebView.InvokeDotNet('DoSyncWorkReturn');
+            LogMessage("Invoked DoSyncWorkReturn, return value: " + retValue);
+        }
+
+        async function InvokeDoSyncWorkParamsReturn() {
+            LogMessage("Invoking DoSyncWorkParamsReturn");
+            const retValue = await window.HybridWebView.InvokeDotNet('DoSyncWorkParamsReturn', [123, 'hello']);
+            LogMessage("Invoked DoSyncWorkParamsReturn, return value: message=" + retValue.Message + ", value=" + retValue.Value);
+        }
+
+        async function InvokeDoAsyncWork() {
+            LogMessage("Invoking DoAsyncWork");
+            await window.HybridWebView.InvokeDotNet('DoAsyncWork');
+            LogMessage("Invoked DoAsyncWork");
+        }
+
+        async function InvokeDoAsyncWorkParams() {
+            LogMessage("Invoking DoAsyncWorkParams");
+            await window.HybridWebView.InvokeDotNet('DoAsyncWorkParams', [123, 'hello']);
+            LogMessage("Invoked DoAsyncWorkParams");
+        }
+
+        async function InvokeDoAsyncWorkReturn() {
+            LogMessage("Invoking DoAsyncWorkReturn");
+            const retValue = await window.HybridWebView.InvokeDotNet('DoAsyncWorkReturn');
+            LogMessage("Invoked DoAsyncWorkReturn, return value: " + retValue);
+        }
+
+        async function InvokeDoAsyncWorkParamsReturn() {
+            LogMessage("Invoking DoAsyncWorkParamsReturn");
+            const retValue = await window.HybridWebView.InvokeDotNet('DoAsyncWorkParamsReturn', [123, 'hello']);
+            LogMessage("Invoked DoAsyncWorkParamsReturn, return value: message=" + retValue.Message + ", value=" + retValue.Value);
+        }
+
+        function OnChange() {
+            LogMessage("On Change");
+            let text = document.getElementById('TextAreaContent').innerHTML;
+            window.HybridWebView.SendRawMessage(text);
+            LogMessage("text");
+            LogMessage("On Changed");
+            // alert(text + text);
+            // We could either receive the new Text of the InputArea as a raw message...
+            // HybridWebView.SendRawMessageToDotNet(text);
+            // or we receive the new Text with calling the MyJSInvodeTarget
+            // HybridWebView.SendInvokeMessageToDotNet("ReceiveTextAreaContent", ["OnChange()", text]);
+        };
+
+        function InitialContent(name, content) {
+            LogMessage("...initialize content");
+            document.getElementById('TextAreaContent').innerHTML = content;
+            LogMessage("Content initialized");
+            return true;
+        };
+
+        function Initialize() {
+            LogMessage("Initialize...");
+            window.HybridWebView.SendRawMessage('#Initialize#');
+            LogMessage("... initialized");
+            return true;
+        };
+
+        //async function UpdateTextProperty() {
+        //    LogMessage("Invoking UpdateTextProperty...");
+        //    let text = document.getElementById('TextAreaContent').innerHTML;
+        //    await window.HybridWebView.InvokeDotNet('DoUpdateTextProperty', ['Parameter1', text]);
+        //    LogMessage("...Invoked UpdateTextProperty");
+        //}
+
+        //async function UpdateTextPropertyAsync() {
+        //    LogMessage("Invoking UpdateTextProperty...");
+        //    let text = document.getElementById('TextAreaContent').innerHTML;
+        //    await window.HybridWebView.InvokeDotNet('DoUpdateTextPropertyAsync', ['Parameter1', text]);
+        //    LogMessage("...Invoked UpdateTextProperty");
+        //}
+
+        function ApplyFormat(format, option) {
+            // We could return the innterHTML Text here, but this would result
+            document.execCommand(format, false, option);
+            let text = document.getElementById('TextAreaContent').innerHTML;
+            // window.alert(text);
+            // return text;
+            // log('ApplyFormat', format);
+            UpdateTextPropertyAsync();
+        };
+
+        async function EvaluateMethodParams(s1, s2) {
+            window.alert('EvaluateMethodParams ' + s1 + ', ' + s2);
+        }
+
+        async function EvaluateMethodParamsAndAsyncReturn(s1, s2) {
+            window.alert('EvaluateMeWithParamsAndAsyncReturn ' + s1 + ', ' + s2);
+            return true;
+        }
+
+        async function Supported(cmd, options) {
+
+            var css = document.queryCommandSupported(cmd) ? true : false;
+            // window.alert('Is this command supported? ' + cmd + ', ' + css);
+            return css;
+        };
+
+        async function EvaluateMethodParamsAndReturnText(s1, s2) {
+            let text = document.getElementById('TextAreaContent').innerHTML;
+            document.execCommand(s1);
+            return text;
+        }
+
+        async function ApplyFormatAndReturnText(cmd, showUI, options) {
+
+            document.designMode = "on";
+
+            var css = !!document.queryCommandSupported(cmd) ? true : false;
+            if (css) {
+                document.execCommand(cmd, showUI, options);
+                let text = document.getElementById('TextAreaContent').innerHTML;
+
+                // window.alert('Evaluate Method changed the Text to ' + text);
+                return text;
+
+            }
+            else {
+                let text = "Error";
+
+                // window.alert('Evaluate Method changed the Text to ' + text);
+                return "Error";
+            }
+
+            // window.alert('Evaluate Method Params and return Text ' + s1 + ', ' + s2);
+            //let text = document.getElementById('TextAreaContent').innerHTML;
+
+            //// window.alert('Evaluate Method changed the Text to ' + text);
+            //return text;
+            // return jsonData;
+        }
+
+
+    </script>
+</head>
+<body onload="Initialize()">
+    <!--<div>
+        HTML Editor
+    </div>-->
+    <!--<div id="TextAreaContent" contenteditable="true" oninput="javascript:OnChange();"></div>-->
+    <!--<div id="TextAreaContent" contenteditable="true" oninput="OnChange()">Placeholder...</div>-->
+    <!--<div id="TextAreaContent2" contenteditable="true" oninput="InvokeDoSyncWorkParams()">Placeholder...</div>-->
+    <!--<div id="TextAreaContent" contenteditable="true" oninput="UpdateTextProperty()">Placeholder...</div>-->
+    <div id="TextAreaContent" contenteditable="true" oninput="UpdateTextPropertyAsync()">Placeholder...</div>
+
+
+
+    <!--<div>
+        <button onclick="window.HybridWebView.SendRawMessage('Message from JS! ' + (count++))">Send message to C#</button>
+    </div>-->
+    <!--<div>
+        <button onclick="InvokeDoSyncWork()">Call C# sync method (no params)</button>
+        <button onclick="InvokeDoSyncWorkParams()">Call C# sync method (params)</button>
+        <button onclick="InvokeDoSyncWorkReturn()">Call C# method (no params) and get simple return value</button>
+        <button onclick="InvokeDoSyncWorkParamsReturn()">Call C# method (params) and get complex return value</button>
+    </div>-->
+    <p></p>
+    <div>
+        Log: <textarea readonly id="messageLog" style="width: 80%; height: 10em;"></textarea>
+    </div>
+</body>
+</html>

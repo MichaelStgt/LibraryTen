@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.ImageDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Image Demo">
+    <Image
+        HorizontalOptions="Fill"
+        Source="https://aka.ms/campus.jpg"
+        VerticalOptions="Center" />
+
+</ContentPage>

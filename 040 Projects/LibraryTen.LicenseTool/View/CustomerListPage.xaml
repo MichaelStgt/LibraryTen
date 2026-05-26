@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.LicenseTool.View.CustomerListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:LibraryTen.LicenseTool.Model"
+    xmlns:vm="clr-namespace:LibraryTen.LicenseTool.ViewModel"
+    x:Name="PageRoot"
+    Title="Customer List"
+    x:DataType="vm:CustomerListViewModel">
+    <Shell.TitleView>
+        <Label
+            LineBreakMode="TailTruncation"
+            MaxLines="1"
+            Style="{x:StaticResource ShellTitleView}"
+            Text="{x:Binding Title,
+                             Source={x:Reference PageRoot}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="PlusToolbarItem"
+            Command="{x:Binding AddCustomerCommand}"
+            IconImageSource="{x:StaticResource PlusIcon}"
+            Text="{x:OnPlatform Default='Add',
+                                WinUI=''}"
+            ToolTipProperties.Text="Add" />
+    </ContentPage.ToolbarItems>
+
+    <RefreshView
+        Command="{x:Binding LoadCustomersCommand}"
+        IsRefreshing="{x:Binding IsRefreshing,
+                                 Mode=OneWay}">
+        <CollectionView
+            ItemSizingStrategy="MeasureAllItems"
+            ItemsSource="{x:Binding Customers}"
+            SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Customer">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem
+                                    BackgroundColor="IndianRed"
+                                    Command="{x:Binding BindingContext.DeleteCustomerCommand,
+                                                        Source={x:Reference PageRoot}}"
+                                    CommandParameter="{x:Binding}"
+                                    Text="Delete" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid
+                            ColumnDefinitions="1*"
+                            RowDefinitions="Auto">
+                            <Border Margin="8,2">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="4" />
+                                </Border.StrokeShape>
+                                <Grid
+                                    Padding="12,4"
+                                    RowDefinitions="Auto, Auto, Auto">
+                                    <!--  Tap anywhere to edit  -->
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{x:Binding BindingContext.EditCustomerCommand,
+                                                                Source={x:Reference PageRoot}}"
+                                            CommandParameter="{x:Binding}" />
+                                    </Grid.GestureRecognizers>
+
+                                    <HorizontalStackLayout>
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="14"
+                                            Text="{x:Binding Id,
+                                                             StringFormat='ID: {0} '}" />
+
+                                        <Label
+                                            Margin="8,0"
+                                            FontAttributes="Bold"
+                                            FontSize="14"
+                                            Text="{x:Binding Name}" />
+                                    </HorizontalStackLayout>
+
+                                    <Label
+                                        Grid.Row="1"
+                                        MinimumHeightRequest="0"
+                                        Text="{x:Binding Email}"
+                                        TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                                                      Dark={x:StaticResource Gray400}}">
+                                        <Label.Triggers>
+                                            <DataTrigger
+                                                Binding="{x:Binding Email}"
+                                                TargetType="Label"
+                                                Value="">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
+                                    <!--  License count  -->
+
+                                    <Label
+                                        Grid.Row="2"
+                                        FontAttributes="Bold"
+                                        MinimumHeightRequest="0"
+                                        Text="{x:Binding LicenseCount,
+                                                         StringFormat='Licenses: {0}'}"
+                                        TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                                      Dark={x:StaticResource Primary}}">
+                                        <Label.Triggers>
+                                            <DataTrigger
+                                                Binding="{x:Binding LicenseCount}"
+                                                TargetType="Label"
+                                                Value="0">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <!--  Small button for generating license  -->
+                                    <Button
+                                        Grid.RowSpan="3"
+                                        Margin="8,8,8,8"
+                                        Command="{x:Binding BindingContext.GenerateForCustomerCommand,
+                                                            Source={x:Reference PageRoot}}"
+                                        CommandParameter="{x:Binding}"
+                                        HorizontalOptions="End"
+                                        Text="Generate"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+
+                <!--<DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem
+                                    BackgroundColor="IndianRed"
+                                    Command="{x:Binding BindingContext.DeleteCustomerCommand, Source={x:Reference Name=PageRoot}}"
+                                    CommandParameter="{x:Binding}"
+                                    Text="Delete" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Grid Padding="14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{x:Binding BindingContext.EditCustomerCommand, Source={x:Reference Name=PageRoot}}"
+                                    CommandParameter="{x:Binding}" />
+                            </Grid.GestureRecognizers>
+
+                            <VerticalStackLayout>
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="18"
+                                    Text="{x:Binding Name}" />
+                                <Label
+                                    FontSize="14"
+                                    Text="{x:Binding Email}"
+                                    TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600}, Dark={x:StaticResource Gray400}}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>-->
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

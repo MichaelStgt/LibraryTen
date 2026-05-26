@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.GeneralRoundConverterPage3"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ConverterSampleViewModel">
+    <ContentPage.Resources>
+        <converter:GeneralRoundConverter2 x:Key="GeneralRoundConverter" DecimalPlaces="2" />
+
+        <Style TargetType="cc:LabeledContentView">
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Stroke" Value="{x:AppThemeBinding Light={x:StaticResource Gray500}, Dark={x:StaticResource Gray500}}" />
+            <Setter Property="StrokeShape">
+                <RoundRectangle CornerRadius="4" />
+            </Setter>
+            <Setter Property="StrokeThickness" Value="0.5" />
+            <Setter Property="TitleMargin" Value="8,0,8,6" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+            <Setter Property="HorizontalOptions" Value="Fill" />
+            <Setter Property="ContentBackground" Value="{x:AppThemeBinding Light={x:StaticResource Gray100}, Dark={x:StaticResource Gray900}}" />
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="Default" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="8,4" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+            <Setter Property="HorizontalOptions" Value="Fill" />
+            <Setter Property="VerticalOptions" Value="Fill" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="GeneralRoundConverter Sample"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="10,10"
+            HorizontalOptions="Fill"
+            Spacing="10"
+            VerticalOptions="Fill">
+            <Label Text="The GeneralRoundConverter is a converter that allows users to round an incoming value, not matter if it is a string or numeric. Optionally the user can provide a number of decimal places to the conversion through the DecimalPlaces property." />
+            <Label Text="Bound to 'DoubleInput'" />
+            <cc:LabeledContentView Title="Please enter a decimal Number" Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}">
+                <Entry Placeholder="Example 10.45678m" Text="{x:Binding DoubleInput, Converter={x:StaticResource GeneralRoundConverter}, ConverterParameter=1}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Converted Result">
+                <Label FontSize="22" Text="{x:Binding Path=DoubleInput, Converter={x:StaticResource GeneralRoundConverter}, ConverterParameter=1}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Rounded Result (without ConverterParameter, but DecimalPlaces Set to 2)">
+                <Label
+                    FontSize="22"
+                    Text="{x:Binding Path=DoubleInput,
+                                     Converter={x:StaticResource GeneralRoundConverter}}"
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End" />
+                <!--  ,StringFormat='{0:N2}'  -->
+            </cc:LabeledContentView>
+            <Label Text="Bound to 'StringInput'" />
+            <cc:LabeledContentView Title="Please enter a decimal Number" Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}">
+                <Entry Placeholder="Example 10.45678m" Text="{x:Binding StringInput}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Converted Result">
+                <Label FontSize="22" Text="{x:Binding Path=StringInput, Converter={x:StaticResource GeneralRoundConverter}, ConverterParameter=1}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Rounded Result (without ConverterParameter, but DecimalPlaces Set to 2)">
+                <Label
+                    FontSize="22"
+                    Text="{x:Binding Path=StringInput,
+                                     Converter={x:StaticResource GeneralRoundConverter}}"
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End" />
+            </cc:LabeledContentView>
+
+
+            <Label Text="Bound to 'DecimalInput'" />
+            <cc:LabeledContentView Title="Please enter a decimal Number" Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}">
+                <Entry Placeholder="Example 10.45678m" Text="{x:Binding DecimalInput}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Converted Result (from RoundConverter)">
+                <Label FontSize="22" Text="{x:Binding Path=DecimalInput, Converter={x:StaticResource GeneralRoundConverter}, ConverterParameter=1}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Rounded Result (without ConverterParameter, but DecimalPlaces Set to 2)">
+                <Label
+                    FontSize="22"
+                    Text="{x:Binding Path=DecimalInput,
+                                     Converter={x:StaticResource GeneralRoundConverter}}"
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End" />
+            </cc:LabeledContentView>
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.OrientationExample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:markup="clr-namespace:LibraryTen.MarkupExtensions;assembly=LibraryTen"
+    x:Name="this"
+    Title="Page Orientation Example">
+    <Grid ColumnDefinitions="{markup:OnOrientation Default='*', Landscape='*,*', TypeConverter={x:Type ColumnDefinitionCollectionTypeConverter}, Page={x:Reference this}}" RowDefinitions="*,*">
+
+        <Grid
+            x:Name="ContentContainer1"
+            Grid.Row="{markup:OnOrientation Default=0,
+                                            Page={x:Reference this}}"
+            Grid.RowSpan="{markup:OnOrientation Default=0,
+                                                Landscape=2,
+                                                Portrait=1,
+                                                Page={x:Reference this}}"
+            Grid.Column="{markup:OnOrientation Default=0,
+                                               Landscape=0,
+                                               Portrait=0,
+                                               Page={x:Reference this}}"
+            Margin="4"
+            BackgroundColor="{x:StaticResource Primary}"
+            ColumnDefinitions="1*, 1*, 1*, 1*"
+            RowDefinitions="Auto,1*, 1*, 1*, 1*">
+            <Label Grid.Column="0" Text="Column 0" />
+            <Label Grid.Column="1" Text="Column 1" />
+            <Label Grid.Column="2" Text="Column 2" />
+            <Label Grid.Column="3" Text="Column 3" />
+            <Label
+                Grid.Row="1"
+                Grid.Column="{markup:OnOrientation Default=0,
+                                                   Landscape=2,
+                                                   Portrait=1}"
+                Text="I'm the Label placed by OnOrientation" />
+
+            <Label
+                Grid.Row="2"
+                Grid.Column="{markup:OnOrientation Default=0,
+                                                   Landscape=3,
+                                                   Portrait=2,
+                                                   Page={x:Reference this}}"
+                MaxLines="{markup:OnOrientation Default=2,
+                                                Landscape=1,
+                                                Portrait=3,
+                                                Page={x:Reference this}}"
+                Text="I'm the Label placed by OnOrientation" />
+            <Label
+                Grid.Row="3"
+                Grid.Column="{markup:OnOrientation Default=0,
+                                                   Landscape=3,
+                                                   Portrait=2,
+                                                   Page={x:Reference this}}"
+                MaxLines="{markup:OnOrientation Default=2,
+                                                Landscape=1,
+                                                Portrait=3,
+                                                Page={x:Reference this}}"
+                Text="I'm the Label placed by OnOrientation" />
+        </Grid>
+        <Grid
+            x:Name="ContentContainer2"
+            Grid.Row="{markup:OnOrientation Default=0,
+                                            Landscape=0,
+                                            Portrait=1,
+                                            Page={x:Reference this}}"
+            Grid.RowSpan="{markup:OnOrientation Default=0,
+                                                Landscape=2,
+                                                Portrait=1,
+                                                Page={x:Reference this}}"
+            Grid.Column="{markup:OnOrientation Default=0,
+                                               Landscape=1,
+                                               Portrait=0,
+                                               Page={x:Reference this}}"
+            Margin="4"
+            BackgroundColor="{markup:OnOrientation Default={x:StaticResource ErrorColor},
+                                                   Landscape={x:StaticResource ErrorColor},
+                                                   Portrait={x:StaticResource Primary},
+                                                   Page={x:Reference this}}"
+            ColumnDefinitions="1*, 1*, 1*, 1*"
+            RowDefinitions="Auto,1*, 1*, 1*, 1*">
+            <Label Grid.Column="0" Text="Column 0" />
+            <Label Grid.Column="1" Text="Column 1" />
+            <Label Grid.Column="2" Text="Column 2" />
+            <Label Grid.Column="3" Text="Column 3" />
+            <Label
+                Grid.Row="1"
+                Grid.Column="{markup:OnOrientation Default=0,
+                                                   Landscape=2,
+                                                   Portrait=1}"
+                Text="I'm the Label placed by OnOrientation" />
+            <Label
+                Grid.Row="2"
+                Grid.Column="{markup:OnOrientation Default=0,
+                                                   Landscape=3,
+                                                   Portrait=2,
+                                                   Page={x:Reference this}}"
+                MaxLines="{markup:OnOrientation Default=2,
+                                                Landscape=1,
+                                                Portrait=3,
+                                                Page={x:Reference this}}"
+                Text="I'm the Label placed by OnOrientation" />
+            <Label
+                Grid.Row="3"
+                Grid.Column="{markup:OnOrientation Default=0,
+                                                   Landscape=3,
+                                                   Portrait=2,
+                                                   Page={x:Reference this}}"
+                MaxLines="{markup:OnOrientation Default=2,
+                                                Landscape=1,
+                                                Portrait=3,
+                                                Page={x:Reference this}}"
+                Text="I'm the Label placed by OnOrientation" />
+        </Grid>
+    </Grid>
+</ContentPage>

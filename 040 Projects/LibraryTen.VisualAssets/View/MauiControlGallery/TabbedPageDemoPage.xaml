@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:models="clr-namespace:LibraryTen.VisualAssets.Model"
+            x:Class="LibraryTen.VisualAssets.View.TabbedPageDemoPage"
+            Title="TabbedPage Demo">
+
+    <TabbedPage.ItemsSource>
+        <x:Array Type="{x:Type models:NamedColor}">
+            <models:NamedColor Name="Red" Color="Red" />
+            <models:NamedColor Name="Green" Color="Green" />
+            <models:NamedColor Name="Blue" Color="Blue" />
+            <models:NamedColor Name="Yellow" Color="Yellow" />
+        </x:Array>
+    </TabbedPage.ItemsSource>
+
+    <TabbedPage.ItemTemplate>
+        <DataTemplate x:DataType="models:NamedColor">
+            <ContentPage Title="{x:Binding Name}">
+                <ContentPage.Resources>
+                    <ResourceDictionary>
+                        <Style TargetType="Label">
+                            <Setter Property="FontSize" Value="20" />
+                            <Setter Property="HorizontalTextAlignment" Value="End" />
+                        </Style>
+                    </ResourceDictionary>
+                </ContentPage.Resources>
+
+                <StackLayout>
+                    <StackLayout HorizontalOptions="Center"
+                                 VerticalOptions="CenterAndExpand">
+
+                        <Label Text="{x:Binding Red, StringFormat='R = {0:F2}'}" />
+                        <Label Text="{x:Binding Green, StringFormat='G = {0:F2}'}" />
+                        <Label Text="{x:Binding Blue, StringFormat='B = {0:F2}'}" />
+                    </StackLayout>
+
+                    <BoxView Color="{x:Binding Color}"
+                         WidthRequest="100"
+                         HeightRequest="100"
+                         HorizontalOptions="Center" />
+
+                    <StackLayout HorizontalOptions="Center"
+                                 VerticalOptions="CenterAndExpand">
+
+                        <Label Text="{x:Binding Hue, StringFormat='Hue = {0:F2}'}" />
+                        <Label Text="{x:Binding Saturation, StringFormat='Saturation = {0:F2}'}" />
+                        <Label Text="{x:Binding Luminosity, StringFormat='Luminosity = {0:F2}'}" />
+                    </StackLayout>
+                </StackLayout>
+            </ContentPage>
+        </DataTemplate>
+    </TabbedPage.ItemTemplate>
+</TabbedPage>

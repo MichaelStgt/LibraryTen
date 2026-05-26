@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.ImageCellDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ImageCell Demo"
+    Padding="10,0">
+    <StackLayout>
+        <TableView
+            Margin="10,0"
+            Intent="Form">
+            <TableRoot>
+                <TableSection>
+                    <ImageCell
+                        Detail="This is some detail text"
+                        ImageSource="icon.png"
+                        Text="This is an ImageCell" />
+                </TableSection>
+            </TableRoot>
+        </TableView>
+    </StackLayout>
+</ContentPage>

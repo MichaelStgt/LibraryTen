@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.HTMLEditLocalSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="HTMLEditLocalSample">
+    <!--<VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Welcome to .NET MAUI HTML Edit Sample!"
+            VerticalOptions="Center" />
+    </VerticalStackLayout>-->
+
+    <Grid
+        ColumnDefinitions="2*,1*"
+        RowDefinitions="Auto, 1*">
+        <Editor
+            x:Name="editor"
+            IsReadOnly="True"
+            MinimumHeightRequest="200"
+            Text="Hello from HybridWebView" />
+        <VerticalStackLayout
+            Grid.Column="1"
+            Margin="20"
+            Spacing="10">
+            <Button
+                Clicked="OnSendMessageButtonClicked"
+                Text="Send message to JS" />
+            <Button
+                Clicked="OnInvokeJSMethodButtonClicked"
+                Text="Invoke synchronous JavaScript" />
+            <Button
+                Clicked="OnInvokeAsyncJSMethodButtonClicked"
+                Text="Invoke asynchronous JavaScript" />
+        </VerticalStackLayout>
+        <HybridWebView
+            x:Name="hybridWebView"
+            Grid.Row="1"
+            Grid.ColumnSpan="2"
+            RawMessageReceived="hybridWebView_RawMessageReceived"
+            WebResourceRequested="hybridWebView_WebResourceRequested" />
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<FlyoutPage
+    x:Class="LibraryTen.VisualAssets.View.FlyoutPageDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:LibraryTen.VisualAssets.Model"
+    Title="FlyoutPage Demo">
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Color List">
+            <Grid
+                ColumnDefinitions="1*"
+                RowDefinitions="Auto, 1*">
+                <Label
+                    Margin="12,8"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HorizontalOptions="Start"
+                    Text="Flyout Page" />
+                <Border
+                    Grid.Row="1"
+                    Margin="12,8"
+                    BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                        Dark={x:StaticResource Primary}}"
+                    StrokeThickness="0">
+                    <CollectionView
+                        x:Name="collectionView"
+                        Margin="8"
+                        HorizontalScrollBarVisibility="Never"
+                        SelectionChanged="OnCollectionViewSelectionChanged"
+                        SelectionMode="Single">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout
+                                ItemSpacing="4"
+                                Orientation="Vertical" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemsSource>
+                            <x:Array Type="{x:Type models:NamedColor}">
+                                <models:NamedColor
+                                    Name="Aqua"
+                                    Color="Aqua" />
+                                <models:NamedColor
+                                    Name="Black"
+                                    Color="Black" />
+                                <models:NamedColor
+                                    Name="Blue"
+                                    Color="Blue" />
+                                <models:NamedColor
+                                    Name="Fuchsia"
+                                    Color="Fuchsia" />
+                                <models:NamedColor
+                                    Name="Gray"
+                                    Color="Gray" />
+                                <models:NamedColor
+                                    Name="Green"
+                                    Color="Green" />
+                                <models:NamedColor
+                                    Name="Lime"
+                                    Color="Lime" />
+                                <models:NamedColor
+                                    Name="Maroon"
+                                    Color="Maroon" />
+                                <models:NamedColor
+                                    Name="Navy"
+                                    Color="Navy" />
+                                <models:NamedColor
+                                    Name="Olive"
+                                    Color="Olive" />
+                                <models:NamedColor
+                                    Name="Purple"
+                                    Color="Purple" />
+                                <models:NamedColor
+                                    Name="Red"
+                                    Color="Red" />
+                                <models:NamedColor
+                                    Name="Silver"
+                                    Color="Silver" />
+                                <models:NamedColor
+                                    Name="Teal"
+                                    Color="Teal" />
+                                <models:NamedColor
+                                    Name="White"
+                                    Color="White" />
+                                <models:NamedColor
+                                    Name="Yellow"
+                                    Color="Yellow" />
+                            </x:Array>
+                        </CollectionView.ItemsSource>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="NamedColor">
+                                <Border
+                                    Margin="12,8"
+                                    Background="#212121">
+                                    <Label
+                                        Margin="12,8"
+                                        Text="{x:Binding Name}"
+                                        TextColor="{x:Binding Color}" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+            </Grid>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+
+    <FlyoutPage.Detail>
+        <ContentPage
+            Title="{x:Binding Name}"
+            x:DataType="models:NamedColor"
+            BindingContext="{x:Binding x:DataType='CollectionView',
+                                       Source={x:Reference collectionView},
+                                       Path=SelectedItem}">
+            <ContentPage.Resources>
+                <ResourceDictionary>
+                    <Style TargetType="Label">
+                        <Setter Property="FontSize" Value="20" />
+                        <Setter Property="HorizontalTextAlignment" Value="End" />
+                    </Style>
+                </ResourceDictionary>
+            </ContentPage.Resources>
+            <StackLayout VerticalOptions="Fill">
+                <Label
+                    Margin="12,8"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HorizontalOptions="Start"
+                    Text="Flyout Detail" />
+
+                <Border
+                    Margin="12,0"
+                    BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                        Dark={x:StaticResource Gray900}}"
+                    StrokeThickness="0"
+                    VerticalOptions="Fill">
+                    <StackLayout Spacing="24">
+                        <Label
+                            FontSize="50"
+                            HorizontalOptions="Center"
+                            Text="{x:Binding Name}" />
+
+                        <StackLayout
+                            HorizontalOptions="Center"
+                            VerticalOptions="Fill">
+                            <Label Text="{x:Binding Red, StringFormat='R = {0:F2}'}" />
+                            <Label Text="{x:Binding Green, StringFormat='G = {0:F2}'}" />
+                            <Label Text="{x:Binding Blue, StringFormat='B = {0:F2}'}" />
+                        </StackLayout>
+
+                        <BoxView
+                            HeightRequest="100"
+                            HorizontalOptions="Center"
+                            WidthRequest="100"
+                            Color="{x:Binding Color}" />
+
+                        <StackLayout
+                            HorizontalOptions="Center"
+                            VerticalOptions="Fill">
+
+                            <Label Text="{x:Binding Hue, StringFormat='Hue = {0:F2}'}" />
+                            <Label Text="{x:Binding Saturation, StringFormat='Saturation = {0:F2}'}" />
+                            <Label Text="{x:Binding Luminosity, StringFormat='Luminosity = {0:F2}'}" />
+                        </StackLayout>
+                    </StackLayout>
+                </Border>
+            </StackLayout>
+        </ContentPage>
+    </FlyoutPage.Detail>
+</FlyoutPage>

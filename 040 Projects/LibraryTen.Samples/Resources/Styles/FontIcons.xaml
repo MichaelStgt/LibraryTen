@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    x:Class="LibraryTen.Samples.Resources.FontIcons"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="ToolbarItemLight">#ffffff</Color>
+    <Color x:Key="ToolbarItemDark">#000000</Color>
+
+    <!--  Region ToolbarItem  -->
+    <FontImageSource
+        x:Key="PlusIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Plus}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                  Dark={x:StaticResource OffWhite}}" />
+    <!--  EndRegion ToolbarItem  -->
+
+    <!--  Region FontIcons  -->
+    <FontImageSource
+        x:Key="MoreIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.More}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemLight},
+                                  Dark={x:StaticResource ToolbarItemDark}}" />
+    <FontImageSource
+        x:Key="HamburgerOffIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.HamburgerOff}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemLight},
+                                  Dark={x:StaticResource ToolbarItemDark}}" />
+    <FontImageSource
+        x:Key="DotsHorizontalIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DotsHorizontal}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="SettingsHelperIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.SettingsHelper}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="DragHorizontalVariantIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DragHorizontalVariant}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="FilePdfBoxIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.FilePdfBox}"
+        Size="18"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="FilterIcon2"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Filter}"
+        Size="18"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="MenuDownIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.MenuDown}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="TaskPlusIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Plus}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <!--  Size="18"  -->
+    <!--  Size="{x:StaticResource LargeFontSize}"  -->
+    <FontImageSource
+        x:Key="PencilOutlineIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.PencilOutline}"
+        Size="22"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <!--  Size="{x:StaticResource LargeFontSize}"  -->
+    <FontImageSource
+        x:Key="ExportExcelData"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.MicrosoftExcel}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="ImportExcelData"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DatabaseImport}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="CancelIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Cancel}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="CloseIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Close}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="DeleteIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Delete}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="SelectIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.CheckboxMarked}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="RevertSelectionIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.CheckboxBlankOutline}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="DownloadIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Download}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="UploadIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Upload}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="FileDownloadIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DatabaseExport}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="FileUploadIcon"
+        FontAutoScalingEnabled="False"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DatabaseImport}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="FilterIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.FilterVariant}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="FilterCheckOutlineIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.FilterVariantRemove}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ErrorColor}}" />
+
+    <FontImageSource
+        x:Key="RedoIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Redo}"
+        Size="16"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="DatabaseExportOutlineIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DatabaseExportOutline}"
+        Size="18"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="DatabaseImportOutlineIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DatabaseImportOutline}"
+        Size="18"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="DeleteVariantIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.DeleteVariant}"
+        Size="18"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+    <FontImageSource
+        x:Key="RefreshIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Refresh}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <FontImageSource
+        x:Key="SaveIcon"
+        FontAutoScalingEnabled="True"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.ContentSave}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+    <!--  Todo: Check on the different platforms, if the IconSize inside this file is neccessary at all  -->
+
+    <FontImageSource
+        x:Key="UndoIcon"
+        FontFamily="{x:Static FontDefinitions.MaterialDesignIconsFontFamily}"
+        Glyph="{x:Static MaterialDesignIcons.Undo}"
+        Size="{x:StaticResource LargeFontSize}"
+        Color="{x:AppThemeBinding Light={x:StaticResource ToolbarItemDark},
+                                  Dark={x:StaticResource ToolbarItemLight}}" />
+
+
+
+    <!--  EndRegion FontIcons  -->
+
+</ResourceDictionary>

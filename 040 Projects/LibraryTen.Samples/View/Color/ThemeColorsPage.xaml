@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.ThemeColorsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ThemeColorsViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <Grid
+        ColumnDefinitions="1*"
+        RowDefinitions="Auto, *, Auto">
+        <Border
+            Grid.Row="0"
+            Margin="8"
+            Stroke="{x:StaticResource Gray500}"
+            StrokeThickness="1">
+            <Grid
+                Margin="4"
+                ColumnDefinitions="1*, 1*, 1*, 1*, 1*, 1*, Auto"
+                RowDefinitions="Auto">
+                <cc:LabeledContentView
+                    Title="Red"
+                    Grid.Column="0"
+                    Margin="{x:StaticResource TextElementMargin}">
+                    <cc:ExtendedEntry
+                        Grid.Column="0"
+                        IsNumeric="True"
+                        Keyboard="Numeric"
+                        MaximumDecimalPlaces="0"
+                        Value="{x:Binding Red}" />
+                </cc:LabeledContentView>
+                <cc:LabeledContentView
+                    Title="Green"
+                    Grid.Column="1"
+                    Margin="{x:StaticResource TextElementMargin}">
+                    <cc:ExtendedEntry
+                        Grid.Column="1"
+                        IsNumeric="True"
+                        MaximumDecimalPlaces="0"
+                        Value="{x:Binding Green}" />
+                </cc:LabeledContentView>
+                <cc:LabeledContentView
+                    Title="Blue"
+                    Grid.Column="2"
+                    Margin="{x:StaticResource TextElementMargin}">
+                    <cc:ExtendedEntry
+                        Grid.Column="2"
+                        IsNumeric="True"
+                        MaximumDecimalPlaces="0"
+                        Value="{x:Binding Blue}" />
+                </cc:LabeledContentView>
+                <cc:LabeledContentView
+                    Title="Alpha"
+                    Grid.Column="3"
+                    Margin="{x:StaticResource TextElementMargin}">
+                    <cc:ExtendedEntry
+                        Grid.Column="3"
+                        IsNumeric="True"
+                        MaximumDecimalPlaces="0"
+                        Value="{x:Binding Alpha}" />
+                </cc:LabeledContentView>
+                <cc:LabeledContentView
+                    Title="Steps"
+                    Grid.Column="4"
+                    Margin="{x:StaticResource TextElementMargin}">
+                    <cc:ExtendedEntry
+                        Grid.Column="4"
+                        IsNumeric="True"
+                        MaximumDecimalPlaces="0"
+                        Value="{x:Binding Steps}" />
+                </cc:LabeledContentView>
+                <cc:LabeledContentView
+                    Title="Key"
+                    Grid.Column="5"
+                    Margin="{x:StaticResource TextElementMargin}">
+                    <cc:ExtendedEntry
+                        Grid.Column="5"
+                        Text="{x:Binding Key}" />
+                </cc:LabeledContentView>
+                <Button
+                    Grid.Column="6"
+                    Margin="{x:StaticResource TextElementMargin}"
+                    Command="{x:Binding CreateColorsCommand}"
+                    Text="Apply"
+                    VerticalOptions="End" />
+            </Grid>
+        </Border>
+        <CollectionView
+            Grid.Row="1"
+            Margin="8"
+            ItemsSource="{x:Binding ItemCollection}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout
+                    ItemSpacing="4"
+                    Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="model:ColorInfoModel">
+                    <Border
+                        BackgroundColor="{x:Binding Color}"
+                        HeightRequest="60">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+
+                        <Grid
+                            Margin="8,2"
+                            ColumnDefinitions="0.2*, 0.2*, 0.6*">
+                            <Label
+                                Grid.Column="0"
+                                Text="{x:Binding Name}"
+                                TextColor="{x:Binding Color,
+                                                      Converter={converter:ColorToInverseColorConverter}}"
+                                VerticalOptions="Center" />
+
+                            <Entry
+                                Grid.Column="1"
+                                Text="{Binding Hex}"
+                                TextColor="{x:Binding Color,
+                                                      Converter={converter:ColorToInverseColorConverter}}"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="2"
+                                Text="{x:Binding Color}"
+                                TextColor="{x:Binding Color,
+                                                      Converter={converter:ColorToInverseColorConverter}}"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Border
+            Grid.Row="2"
+            Margin="8"
+            Stroke="{x:StaticResource Gray500}"
+            StrokeThickness="1">
+
+            <Editor
+                Grid.Row="2"
+                MaximumHeightRequest="100"
+                Text="{x:Binding Xaml}" />
+        </Border>
+
+    </Grid>
+</ContentPage>

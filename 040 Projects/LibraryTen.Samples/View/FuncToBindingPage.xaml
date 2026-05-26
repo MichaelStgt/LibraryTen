@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.FuncToBindingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Samples.Converter"
+    xmlns:models="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:FuncToBindingViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <converter:FuncValueToBoolConverter x:Key="FuncValueToBoolConverter" />
+    </ContentPage.Resources>
+
+    <Grid
+        ColumnDefinitions="*,*"
+        ColumnSpacing="8"
+        RowDefinitions="*, Auto"
+        RowSpacing="8">
+        <Border
+            Grid.Row="0"
+            Grid.ColumnSpan="2"
+            Margin="12">
+
+            <CollectionView
+                Grid.Row="0"
+                Grid.ColumnSpan="2"
+                ItemsSource="{x:Binding ItemCollection}">
+                <CollectionView.ItemTemplate>
+                    <!--  redefining the DataType here  -->
+                    <DataTemplate x:DataType="models:BindingItem">
+                        <Grid
+                            Padding="8"
+                            ColumnDefinitions="*,Auto">
+                            <Label
+                                Grid.Column="0"
+                                Text="{x:Binding Name}"
+                                VerticalTextAlignment="Center" />
+                            <Button
+                                Grid.Column="1"
+                                BackgroundColor="Red"
+                                Command="{x:Binding RemoveItemCommand,
+                                                    Source={RelativeSource AncestorType={x:Type vm:FuncToBindingViewModel}}}"
+                                CommandParameter="{x:Binding .}"
+                                Text="Remove" />
+                            <Grid.Triggers>
+                                <DataTrigger
+                                    TargetType="Grid"
+                                    Value="True">
+                                    <DataTrigger.Binding>
+                                        <MultiBinding Converter="{x:StaticResource FuncValueToBoolConverter}">
+                                            <Binding
+                                                Path="IsPrimeFunc"
+                                                Source="{RelativeSource AncestorType={x:Type vm:FuncToBindingViewModel}}" />
+                                            <Binding Path="Count" />
+                                        </MultiBinding>
+                                    </DataTrigger.Binding>
+                                    <DataTrigger.Setters>
+                                        <Setter Property="BackgroundColor" Value="{x:StaticResource Gray800}" />
+                                    </DataTrigger.Setters>
+                                </DataTrigger>
+                            </Grid.Triggers>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+        <Button
+            Grid.Row="1"
+            Grid.Column="0"
+            Margin="8"
+            Command="{x:Binding AddItemCommand}"
+            HorizontalOptions="End"
+            Text="Add Item"
+            VerticalOptions="End"
+            WidthRequest="200" />
+        <Button
+            Grid.Row="1"
+            Grid.Column="1"
+            Margin="8"
+            Command="{x:Binding RemoveItemCommand}"
+            HorizontalOptions="Start"
+            Text="Remove Last"
+            VerticalOptions="End"
+            WidthRequest="200" />
+
+    </Grid>
+
+</ContentPage>

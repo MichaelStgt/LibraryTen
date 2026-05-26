@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    x:Class="LibraryTen.Samples.Resources.DarkTheme"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!--
+        SfTimePickerNormalHeaderBackground
+        SfTimePickerNormalHeaderDividerColor
+        SfTimePickerNormalFooterTextColor
+    -->
+    <!--<Color x:Key="SfTimePickerNormalHeaderTextColor">fdfefe</Color>-->
+
+    <Color x:Key="SfTimePickerNormalBackground">#121212</Color>
+    <Color x:Key="SfTimePickerSelectedTextColor">#fdfefe</Color>
+    <Color x:Key="SfTimePickerSelectionBackground">#123240</Color>
+    <Color x:Key="SfTimePickerSelectionStroke">#123240</Color>
+
+    <Color x:Key="PrimaryTextColor">White</Color>
+    <Color x:Key="PageBackgroundColor">#124412</Color>
+
+</ResourceDictionary>
+
+

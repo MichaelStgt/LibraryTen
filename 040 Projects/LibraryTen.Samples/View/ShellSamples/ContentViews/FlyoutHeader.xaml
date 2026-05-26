@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="LibraryTen.Samples.View.FlyoutHeader"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View"
+    xmlns:viewmodel="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="viewmodel:ShellSampleViewModel">
+
+    <ContentView.Resources>
+        <FontImageSource
+            x:Key="ArrowLeftIcon"
+            FontAutoScalingEnabled="True"
+            FontFamily="{x:Static resources:MaterialDesignIcons.FontFamily}"
+            Glyph="{x:Static resources:MaterialDesignIcons.ArrowLeft}"
+            Size="42"
+            Color="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                      Dark={x:StaticResource OffWhite}}" />
+    </ContentView.Resources>
+    <Border
+        Margin="4"
+        Stroke="Transparent">
+        <Grid ColumnDefinitions="Auto,1*">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer
+                    x:Name="GoBackGesture"
+                    Command="{x:Binding BackCommand}" />
+            </Grid.GestureRecognizers>
+            <Image
+                Grid.ColumnSpan="2"
+                Aspect="Fill"
+                HeightRequest="100"
+                Source="background.jpg" />
+            <Image
+                x:Name="FlyoutItemImage"
+                HeightRequest="{x:OnPlatform Android=24,
+                                             iOS=22,
+                                             WinUI=16}"
+                HorizontalOptions="{x:OnPlatform Default=Center,
+                                                 WinUI=Start}"
+                Source="{x:StaticResource ArrowLeftIcon}"
+                VerticalOptions="Center"
+                WidthRequest="{x:OnPlatform Android=24,
+                                            iOS=22,
+                                            WinUI=16}">
+                <Image.Margin>
+                    <OnPlatform x:TypeArguments="Thickness">
+                        <OnPlatform.Platforms>
+                            <On
+                                Platform="WinUI"
+                                Value="12,0,12,0" />
+                        </OnPlatform.Platforms>
+                    </OnPlatform>
+                </Image.Margin>
+            </Image>
+            <Label
+                Grid.Column="1"
+                FontAttributes="Bold"
+                Text="Back"
+                TextColor="GhostWhite"
+                VerticalTextAlignment="Center" />
+        </Grid>
+    </Border>
+</ContentView>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.FormatNumberUtilityPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources.Strings"
+    xmlns:viewmodel="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="{x:Binding Title}"
+    x:DataType="viewmodel:FormatNumberUtilityViewModel">
+    <ScrollView Orientation="Vertical" VerticalOptions="Fill">
+
+        <Grid Padding="12,4" VerticalOptions="Fill">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="2*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+            <cc:LabeledContentView
+                Title="{x:Static resources:AppResources.Value}"
+                Grid.Row="0"
+                Grid.ColumnSpan="1"
+                Background="Transparent"
+                BackgroundColor="Transparent"
+                ResetContentMargin="False">
+                <!--  The Entry Effect will not work any more, once we use the DefaultEntryHandler  -->
+                <Entry
+                    x:Name="ValueEntry"
+                    IsEnabled="True"
+                    Placeholder="Value"
+                    Text="{x:Binding Value}"
+                    VerticalOptions="Center"
+                    VerticalTextAlignment="Center" />
+            </cc:LabeledContentView>
+            <Button
+                x:Name="ApplyFormat"
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="12,4,12,0"
+                Command="{x:Binding ApplyFormatCommand}"
+                Text="Apply Format"
+                VerticalOptions="End" />
+            <cc:LabeledContentView
+                Title="{x:Static resources:AppResources.CustomFormatString}"
+                Grid.Row="1"
+                Grid.ColumnSpan="1"
+                Background="Transparent"
+                BackgroundColor="Transparent"
+                ResetContentMargin="False">
+                <Entry
+                    x:Name="CustomFormatStringEntry"
+                    IsEnabled="True"
+                    Placeholder="{x:Static resources:AppResources.CustomFormatString}"
+                    Text="{x:Binding CustomFormatString}"
+                    VerticalOptions="Center"
+                    VerticalTextAlignment="Center" />
+            </cc:LabeledContentView>
+            <Picker
+                x:Name="CulturePicker"
+                Title="Culture"
+                Grid.Row="2"
+                Margin="16,4"
+                HorizontalOptions="Fill"
+                ItemsSource="{x:Binding CultureCollection}"
+                SelectedItem="{x:Binding SelectedCulture,
+                                         Mode=TwoWay}">
+                <!--  x  -->
+            </Picker>
+            <Grid Grid.Row="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*" />
+                    <RowDefinition Height="1*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <Picker
+                    x:Name="FormatPicker"
+                    Title="Format"
+                    Grid.RowSpan="2"
+                    Margin="16,4"
+                    HorizontalOptions="Fill"
+                    ItemsSource="{x:Binding FormatCollection}"
+                    SelectedItem="{x:Binding SelectedFormat,
+                                             Mode=TwoWay}" />
+                <Label
+                    x:Name="PatternLabel"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    Text="{x:Binding NumberFormatInfo.CurrencyDecimalSeparator,
+                                     Mode=OneWay}"
+                    VerticalOptions="Center"
+                    VerticalTextAlignment="Start" />
+            </Grid>
+
+            <Border
+                Grid.Row="4"
+                Grid.ColumnSpan="2"
+                Margin="12"
+                Stroke="{x:StaticResource Primary}"
+                StrokeShape="RoundRectangle, 4"
+                StrokeThickness="1">
+                <Label
+                    x:Name="ResultLabel"
+                    Grid.Row="4"
+                    Grid.ColumnSpan="2"
+                    FontAttributes="Bold"
+                    FontSize="24"
+                    HorizontalOptions="Center"
+                    Text="{x:Binding Result,
+                                     Mode=TwoWay}"
+                    TextColor="{x:StaticResource Primary}"
+                    VerticalOptions="Start"
+                    VerticalTextAlignment="Center" />
+            </Border>
+            <Label
+                x:Name="NumberFormatLabel"
+                Grid.Row="5"
+                Grid.Column="0"
+                FontAttributes="Bold"
+                HorizontalOptions="Fill"
+                Text="Number Format Description"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Start" />
+
+            <Label
+                x:Name="NumberFormatInfoLabel"
+                Grid.Row="5"
+                Grid.Column="1"
+                FontAttributes="Bold"
+                HorizontalOptions="Fill"
+                Text="Number Format Info Properties"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Start" />
+            <VerticalStackLayout
+                Grid.Row="6"
+                Grid.Column="0"
+                VerticalOptions="Fill">
+                <Label
+                    x:Name="NumberFormatResultLabel"
+                    Grid.Row="0"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span FontAttributes="Bold" Text="Result: " />
+                            <Span Text="{x:Binding NumberFormat.Result, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label
+                    x:Name="NumberFormatSupportedByLabel"
+                    Grid.Row="1"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span FontAttributes="Bold" Text="Supported by: " />
+                            <Span Text="{x:Binding NumberFormat.SupportedBy, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label
+                    x:Name="NumberFormatPrecisionSpecifierLabel"
+                    Grid.Row="1"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span FontAttributes="Bold" Text="Precision Specifier: " />
+                            <Span Text="{x:Binding NumberFormat.PrecisionSpecifier, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label
+                    x:Name="NumberFormatDefaultPrecisionSpecifierLabel"
+                    Grid.Row="1"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span FontAttributes="Bold" Text="Default Precision Specifier: " />
+                            <Span Text="{x:Binding NumberFormat.DefaultPrecisionSpecifier, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <!--
+                <Label
+                    x:Name="NumberFormatSampleLabel"
+                    Grid.Row="1"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Default Precision Specifier: " />
+                            <Span Text="{x:Binding NumberFormat.Sample, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                -->
+                <Label
+                    x:Name="NumberFormatSampleLabel"
+                    Grid.Row="2"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span FontAttributes="Bold" Text="Sample: " />
+                            <Span Text="{x:Binding NumberFormat.Sample, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </VerticalStackLayout>
+            <VerticalStackLayout
+                x:Name="DateTimeFormatContainer"
+                Grid.Row="6"
+                Grid.Column="1"
+                VerticalOptions="Start">
+
+                <Label
+                    x:Name="NumberFormatInfoLongDatePatternLabel"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Start"
+                    VerticalTextAlignment="Center">
+                    <!--<Label.GestureRecognizers>
+
+                        <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" Command="{x:Binding FormatPatternTappedCommand}" CommandParameter="{x:Binding NumberFormatInfo.CurrencyPositivePattern, Mode=OneWay}" />
+                    </Label.GestureRecognizers>-->
+
+
+                    <!--<remarks>
+                        /// Property             Default Description
+                        /// PositiveSign           '+'   Character used to indicate positive values.
+                        /// NegativeSign           '-'   Character used to indicate negative values.
+                        /// NumberDecimalSeparator '.'   The character used as the decimal separator.
+                        /// NumberGroupSeparator   ','   The character used to separate groups of
+                        ///                              digits to the left of the decimal point.
+                        /// NumberDecimalDigits    2     The default number of decimal places.
+                        /// NumberGroupSizes       3     The number of digits in each group to the
+                        ///                              left of the decimal point.
+                        /// NaNSymbol             "NaN"  The string used to represent NaN values.
+                        /// PositiveInfinitySymbol"Infinity" The string used to represent positive
+                        ///                              infinities.
+                        /// NegativeInfinitySymbol"-Infinity" The string used to represent negative
+                        ///                              infinities.
+                        /// CurrencyDecimalSeparator  '.'      The character used as the decimal
+                        ///                                    separator.
+                        /// CurrencyGroupSeparator    ','      The character used to separate groups
+                        ///                                    of digits to the left of the decimal
+                        ///                                    point.
+                        /// CurrencyDecimalDigits     2        The default number of decimal places.
+                        /// CurrencyGroupSizes        3        The number of digits in each group to
+                        ///                                    the left of the decimal point.
+                        /// CurrencyPositivePattern   0        The format of positive values.
+                        /// CurrencyNegativePattern   0        The format of negative values.
+                        /// CurrencySymbol            "$"      String used as local monetary symbol.
+                        ///</remarks>
+                    -->
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span
+                                FontAttributes="Bold"
+                                Text="Positive Sign: "
+                                TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="PositiveSignSpan" Text="{x:Binding NumberFormatInfo.PositiveSign, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Negative Sign: " />
+                            <Span x:Name="NegativeSignSpan" Text="{x:Binding NumberFormatInfo.NegativeSign, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Number Decimal Separator: " />
+                            <Span x:Name="NumberDecimalSeparatorSpan" Text="{x:Binding NumberFormatInfo.NumberDecimalSeparator, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Number Group Separator: " />
+                            <Span x:Name="NumberGroupSeparatorSpan" Text="{x:Binding NumberFormatInfo.NumberGroupSeparator, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Number Decimal Digits: " />
+                            <Span x:Name="NumberDecimalDigitsSpan" Text="{x:Binding NumberFormatInfo.NumberDecimalDigits, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Number Group Sizes: " />
+                            <Span x:Name="NumberGroupSizesSpan" Text="{x:Binding NumberFormatInfo.NumberGroupSizes, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="NaN Symbol: " />
+                            <Span x:Name="NaNSymbolSpan" Text="{x:Binding NumberFormatInfo.NaNSymbol, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Positive Infinity Symbol: " />
+                            <Span x:Name="PositiveInfinitySymbolSpan" Text="{x:Binding NumberFormatInfo.PositiveInfinitySymbol, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Negative Infinity Symbol: " />
+                            <Span x:Name="NegativeInfinitySymbolSpan" Text="{x:Binding NumberFormatInfo.NegativeInfinitySymbol, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Currency Decimal Separator: " />
+                            <Span x:Name="CurrencyDecimalSeparatorSpan" Text="{x:Binding NumberFormatInfo.CurrencyDecimalSeparator, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Currency Group Separator: " />
+                            <Span x:Name="CurrencyGroupSeparatorSpan" Text="{x:Binding NumberFormatInfo.CurrencyGroupSeparator, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Currency Decimal Digits: " />
+                            <Span x:Name="CurrencyDecimalDigitsSpan" Text="{x:Binding NumberFormatInfo.CurrencyDecimalDigits, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Currency Group Sizes: " />
+                            <Span x:Name="CurrencyGroupSizesSpan" Text="{x:Binding NumberFormatInfo.CurrencyGroupSizes, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Currency Positive Pattern: " />
+                            <Span x:Name="CurrencyPositivePatternSpan" Text="{x:Binding NumberFormatInfo.CurrencyPositivePattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Currency Negative Pattern: " />
+                            <Span x:Name="CurrencyNegativePatternSpan" Text="{x:Binding NumberFormatInfo.CurrencyNegativePattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            <Span FontAttributes="Bold" Text="Currency Symbol: " />
+                            <Span x:Name="CurrencySymbolSpan" Text="{x:Binding NumberFormatInfo.CurrencySymbol, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />
+                            <!--
+                                /// CurrencyDecimalDigits     2        The default number of decimal places.
+                                /// CurrencyGroupSizes        3        The number of digits in each group to
+                                ///                                    the left of the decimal point.
+                                /// CurrencyPositivePattern   0        The format of positive values.
+                                /// CurrencyNegativePattern   0        The format of negative values.
+                                /// CurrencySymbol            "$"      String used as local monetary symbol.
+                            -->
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

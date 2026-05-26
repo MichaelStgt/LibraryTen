@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Border
+    x:Class="LibraryTen.VisualAssets.View.CreditCardView"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resources="clr-namespace:LibraryTen.VisualAssets.Resources.Generated"
+    x:Name="CreditCardViewFrame"
+    Margin="40,10,40,30"
+    Padding="20"
+    BackgroundColor="{x:StaticResource Default}"
+    HorizontalOptions="Center"
+    VerticalOptions="Start"
+    WidthRequest="300">
+    <Border.StrokeShape>
+        <RoundRectangle CornerRadius="8" />
+    </Border.StrokeShape>
+    <Border.Resources>
+        <!--<Color x:Key="DefaultX">#75849D</Color>-->
+        <CreditCardColors />
+
+        <Style
+            x:Key="HeaderLabelStyle"
+            TargetType="Label">
+            <Setter Property="FontFamily" Value="{x:Static resources:FontDefinitions.DefaultExtraBoldFontFamily}" />
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+            <Setter Property="FontSize" Value="8" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+        </Style>
+
+        <Style
+            x:Key="InfoLabelStyle"
+            TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+        </Style>
+
+        <Style
+            x:Key="CreditCardImageLabelStyle"
+            TargetType="Label">
+            <Setter Property="FontSize" Value="48" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+            <Setter Property="HorizontalOptions" Value="Fill" />
+        </Style>
+
+    </Border.Resources>
+
+    <Grid
+        ColumnDefinitions="*,Auto"
+        ColumnSpacing="30"
+        RowDefinitions="Auto,Auto,40,Auto,40"
+        RowSpacing="0">
+        <Label
+            x:Name="CreditCardProviderLabel"
+            Grid.Row="0"
+            Grid.Column="0"
+            Style="{x:StaticResource HeaderLabelStyle}"
+            VerticalOptions="Start"
+            VerticalTextAlignment="Start" />
+        <Label
+            x:Name="CreditCardImageLabel"
+            Grid.Row="0"
+            Grid.Column="1"
+            Style="{x:StaticResource CreditCardImageLabelStyle}" />
+
+        <Label
+            Grid.Row="1"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            FontSize="8"
+            Style="{x:StaticResource HeaderLabelStyle}"
+            Text="Card Number" />
+
+        <Label
+            x:Name="CreditCardNumber"
+            Grid.Row="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Style="{x:StaticResource InfoLabelStyle}" />
+
+        <Label
+            Grid.Row="3"
+            Grid.Column="0"
+            FontSize="8"
+            Style="{x:StaticResource HeaderLabelStyle}"
+            Text="Expiration" />
+
+        <Label
+            x:Name="ExpirationDateLabel"
+            Grid.Row="4"
+            Grid.Column="0"
+            FontSize="12"
+            Style="{x:StaticResource InfoLabelStyle}" />
+
+        <Label
+            Grid.Row="3"
+            Grid.Column="1"
+            FontSize="8"
+            HorizontalOptions="End"
+            Style="{x:StaticResource HeaderLabelStyle}"
+            Text="CVC" />
+
+        <Label
+            x:Name="CardValidationCodeLabel"
+            Grid.Row="4"
+            Grid.Column="1"
+            FontSize="12"
+            HorizontalOptions="End"
+            Style="{x:StaticResource InfoLabelStyle}" />
+
+    </Grid>
+</Border>

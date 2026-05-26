@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.SfTimePickerSamplesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:sfPicker="clr-namespace:Syncfusion.Maui.Toolkit.Picker;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:strings="clr-namespace:LibraryTen.Samples.Resources.Strings"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="{x:Binding Title}"
+    x:DataType="vm:ToolkitSampleViewModel">
+
+    <VerticalStackLayout x:Name="ContentStack" Padding="12">
+        <Label Text="{x:Binding Description}" />
+        <Button
+            x:Name="OpenTimePicker"
+            Clicked="Button_Clicked"
+            HorizontalOptions="Center"
+            Text="Pick a Date from SfDatePicker as Dialog"
+            VerticalOptions="Center" />
+        <sfPicker:SfTimePicker
+            x:Name="TimePickerDialog"
+            CancelButtonClicked="TimePickerDialog_CancelButtonClicked"
+            HorizontalOptions="Center"
+            Mode="Dialog"
+            OkButtonClicked="TimePickerDialog_OkButtonClicked"
+            RelativePosition="AlignBottomLeft"
+            RelativeView="{x:Reference OpenTimePicker}"
+            SelectedTime="{x:Binding SelectedTime,
+                                     Mode=TwoWay}"
+            VerticalOptions="Center">
+            <sfPicker:SfTimePicker.SelectionView>
+                <sfPicker:PickerSelectionView Background="{x:StaticResource GrayLightGradientBrush}">
+
+                    <!--<Label TextColor="Red"></Label>-->
+                </sfPicker:PickerSelectionView>
+            </sfPicker:SfTimePicker.SelectionView>
+            <sfPicker:SfTimePicker.TextStyle>
+                <sfPicker:PickerTextStyle TextColor="{x:StaticResource OffWhite}" />
+            </sfPicker:SfTimePicker.TextStyle>
+            <sfPicker:SfTimePicker.SelectedTextStyle>
+                <sfPicker:PickerTextStyle TextColor="{x:StaticResource OffWhite}" />
+            </sfPicker:SfTimePicker.SelectedTextStyle>
+            <sfPicker:SfTimePicker.HeaderView>
+                <sfPicker:PickerHeaderView
+                    Height="40"
+                    Background="{x:StaticResource Primary}"
+                    Text="Time Picker">
+                    <sfPicker:PickerHeaderView.TextStyle>
+                        <sfPicker:PickerTextStyle TextColor="{x:StaticResource OffWhite}" />
+                    </sfPicker:PickerHeaderView.TextStyle>
+                </sfPicker:PickerHeaderView>
+            </sfPicker:SfTimePicker.HeaderView>
+            <sfPicker:SfTimePicker.FooterView>
+                <sfPicker:PickerFooterView
+                    Height="40"
+                    CancelButtonText="{x:Static strings:AppResources.Cancel}"
+                    OkButtonText="{x:Static strings:AppResources.OK}" />
+            </sfPicker:SfTimePicker.FooterView>
+        </sfPicker:SfTimePicker>
+
+        <!--<sfPicker:SfTimePicker.TextStyle>
+                    <sfPicker:PickerTextStyle
+                        FontAutoScalingEnabled="True"
+                        FontFamily="{x:Static resources:FontDefinitions.DefaultRegularFontFamily}"
+                        FontSize="{x:StaticResource DefaultFontSize}"
+                        TextColor="Blue" />
+                </sfPicker:SfTimePicker.TextStyle>-->
+        <!--<sfPicker:SfTimePicker.ColumnHeaderView>
+                    <sfPicker:TimePickerColumnHeaderView
+                        Background="{x:AppThemeBinding Light={x:StaticResource Gray200},
+                                                       Dark={x:StaticResource OffBlack}}"
+                        DividerColor="Red"
+
+                        HourHeaderText="{x:Static strings:AppResources.Hours}"
+                        MinuteHeaderText="{x:Static strings:AppResources.Minutes}"
+                        SecondHeaderText="{x:Static strings:AppResources.Seconds}" />
+                </sfPicker:SfTimePicker.ColumnHeaderView>-->
+        <!--<sfPicker:SfTimePicker.HeaderView>
+                    <sfPicker:PickerHeaderView
+                        Height="28"
+                        DividerColor="Red"
+                        Text="SfTimePicker Sample">
+                        <sfPicker:PickerHeaderView.TextStyle>
+                            <sfPicker:PickerTextStyle
+                                FontAutoScalingEnabled="True"
+                                FontFamily="{x:Static resources:FontDefinitions.DefaultRegularFontFamily}"
+                                FontSize="{x:StaticResource DefaultFontSize}" />
+                        </sfPicker:PickerHeaderView.TextStyle>
+
+                    </sfPicker:PickerHeaderView>
+                </sfPicker:SfTimePicker.HeaderView>-->
+        <!--<sfPicker:SfTimePicker.FooterView>
+                    <sfPicker:PickerFooterView
+                        Height="42"
+                        Background="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                       Dark={x:StaticResource Gray900}}"
+                        CancelButtonText="{x:Static strings:AppResources.Cancel}"
+                        DividerColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                         Dark={x:StaticResource Gray800}}"
+                        OkButtonText="{x:Static strings:AppResources.OK}"
+
+                        ShowOkButton="True">
+                        <sfPicker:PickerFooterView.TextStyle>
+                            <sfPicker:PickerTextStyle
+                                FontAutoScalingEnabled="True"
+                                FontFamily="{x:Static resources:FontDefinitions.DefaultRegularFontFamily}"
+                                FontSize="{x:StaticResource LargeFontSize}"
+                                TextColor="Blue" />
+                        </sfPicker:PickerFooterView.TextStyle>
+                    </sfPicker:PickerFooterView>
+                </sfPicker:SfTimePicker.FooterView>
+        </sfPicker:SfTimePicker>-->
+        <cc:LabeledContentView
+            x:Name="LabeledContent1"
+            Title="SfTimePicker"
+            BackgroundColor="Transparent">
+            <sfPicker:SfTimePicker
+                x:Name="TimePicker"
+                HeightRequest="300"
+                HorizontalOptions="Fill"
+                Mode="Default"
+                SelectedTime="{x:Binding SelectedTime,
+                                         Mode=TwoWay}">
+                <sfPicker:SfTimePicker.HeaderView>
+                    <sfPicker:PickerHeaderView
+                        Height="40"
+                        Background="#00ff00"
+                        Text="Time Picker" />
+                </sfPicker:SfTimePicker.HeaderView>
+            </sfPicker:SfTimePicker>
+        </cc:LabeledContentView>
+
+    </VerticalStackLayout>
+</ContentPage>

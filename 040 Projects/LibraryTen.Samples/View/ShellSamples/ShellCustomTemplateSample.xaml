@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:SampleBaseShell
+    x:Class="LibraryTen.Samples.View.ShellCustomTemplateSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View"
+    xmlns:views="clr-namespace:LibraryTen.Samples.View"
+    Title="DefaultShell"
+    Shell.FlyoutBehavior="Flyout">
+    <view:SampleBaseShell.FlyoutHeader>
+        <view:FlyoutHeader />
+    </view:SampleBaseShell.FlyoutHeader>
+    <view:SampleBaseShell.FlyoutFooter>
+        <view:FlyoutFooter />
+    </view:SampleBaseShell.FlyoutFooter>
+
+    <view:SampleBaseShell.ItemTemplate>
+        <DataTemplate x:DataType="ShellContent">
+            <Grid ColumnDefinitions="Auto,1*">
+                <Image
+                    x:Name="FlyoutItemImage"
+                    HeightRequest="{x:OnPlatform Android=24,
+                                                 iOS=22,
+                                                 WinUI=16}"
+                    HorizontalOptions="{x:OnPlatform Default=Center,
+                                                     WinUI=Start}"
+                    Source="{x:Binding FlyoutIcon}"
+                    VerticalOptions="Center"
+                    WidthRequest="{x:OnPlatform Android=24,
+                                                iOS=22,
+                                                WinUI=16}">
+                    <Image.Margin>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <OnPlatform.Platforms>
+                                <On Platform="Android" Value="20, 0, 0, 0" />
+                                <On Platform="WinUI" Value="12,0,12,0" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Image.Margin>
+                </Image>
+                <Label
+                    x:Name="FlyoutItemLabel"
+                    Grid.Column="1"
+                    Margin="{x:OnPlatform Android='20,0,0,0',
+                                          Default='0,0,12,0'}"
+                    FontAttributes="Bold"
+                    Text="{x:Binding Title}"
+                    TextColor="{x:AppThemeBinding Light=Black,
+                                                  Dark=White}"
+                    VerticalOptions="Center"
+                    VerticalTextAlignment="Center" />
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource Primary}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <!--<VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource Primary}}" />
+                                </VisualState.Setters>
+                            </VisualState>-->
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </DataTemplate>
+    </view:SampleBaseShell.ItemTemplate>
+    <view:SampleBaseShell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="Auto,1*">
+                <Image
+                    x:Name="FlyoutItemImage"
+                    HeightRequest="{x:OnPlatform Android=24,
+                                                 iOS=22,
+                                                 WinUI=16}"
+                    HorizontalOptions="{x:OnPlatform Default=Center,
+                                                     WinUI=Start}"
+                    Source="{x:Binding Icon}"
+                    VerticalOptions="Center"
+                    WidthRequest="{x:OnPlatform Android=24,
+                                                iOS=22,
+                                                WinUI=16}">
+                    <Image.Margin>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <OnPlatform.Platforms>
+                                <On Platform="Android" Value="20, 0, 0, 0" />
+                                <On Platform="WinUI" Value="12,0,12,0" />
+                            </OnPlatform.Platforms>
+                        </OnPlatform>
+                    </Image.Margin>
+                </Image>
+                <Label
+                    x:Name="FlyoutItemLabel"
+                    Grid.Column="1"
+                    FontAttributes="Bold"
+                    Text="{x:Binding Text}"
+                    VerticalTextAlignment="Center" />
+                <!--<VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource Primary}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource ErrorColor}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>-->
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource Primary}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <!--<VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource Primary}}" />
+                                </VisualState.Setters>
+                            </VisualState>-->
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </DataTemplate>
+    </view:SampleBaseShell.MenuItemTemplate>
+
+    <!--<ShellContent
+        Title="TabView Sample 1"
+        ContentTemplate="{x:DataTemplate view:TabViewSample1}"
+        Icon="{x:StaticResource HomeIcon}"
+        Route="TabViewSample1Version2">
+        <Label
+            Text="Whats this???"
+            TextColor="Blue" />
+    </ShellContent>-->
+    <!--<ShellContent
+        Title="TabView Sample 2"
+        ContentTemplate="{x:DataTemplate view:TabViewSample2}"
+        Icon="{x:StaticResource ControlGalleryIcon}"
+        Route="TabViewSample2Version2" />-->
+    <FlyoutItem
+        x:Name="FormattingUtilitiesMultiple"
+        Title="Formating Utilities"
+        FlyoutDisplayOptions="AsMultipleItems"
+        Shell.TabBarIsVisible="True">
+        <cc:ExtendedShellContent
+            Title="Format Date Utility"
+            ContentTemplate="{x:DataTemplate view:FormatDateUtilityPage}"
+            Icon="{x:StaticResource FormatColorHighlightIcon}"
+            Route="FormatDateUtilityPage"
+            TextColor="Yellow" />
+        <cc:ExtendedShellContent
+            Title="Format Number Utility"
+            ContentTemplate="{x:DataTemplate view:FormatNumberUtilityPage}"
+            Icon="{x:StaticResource FormatListBulletedTypeIcon}"
+            Route="FormatNumberUtilityPage"
+            TextColor="Yellow" />
+    </FlyoutItem>
+    <cc:ExtendedMenuItem
+        Command="{Binding BackCommand}"
+        IconImageSource="{x:StaticResource ArrowLeftIcon}"
+        Text="Back" />
+</view:SampleBaseShell>

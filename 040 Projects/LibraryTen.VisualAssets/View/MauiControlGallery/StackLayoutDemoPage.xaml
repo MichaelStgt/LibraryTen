@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.StackLayoutDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="StackLayout">
+    <StackLayout>
+        <Label
+            FontAttributes="Bold"
+            FontSize="50"
+            HorizontalOptions="Center"
+            Text="StackLayout" />
+
+        <StackLayout
+            Margin="10"
+            Spacing="0"
+            VerticalOptions="Fill">
+            <Label
+                HorizontalOptions="Start"
+                Text="StackLayout" />
+
+            <Label
+                HorizontalOptions="Center"
+                Text="stacks its children" />
+
+            <Label
+                HorizontalOptions="End"
+                Text="vertically" />
+
+            <Label
+                HorizontalOptions="Center"
+                Text="by default," />
+
+            <Label
+                HorizontalOptions="Start"
+                Text="but horizontal placement" />
+
+            <Label
+                HorizontalOptions="Center"
+                Text="can be controlled with" />
+
+            <Label
+                HorizontalOptions="End"
+                Text="the HorizontalOptions property." />
+
+            <Label
+                HorizontalOptions="End"
+                Text="An Expand option allows one or more children to occupy an area within the remaining space of the StackLayout after it's been sized to the height of its parent."
+                VerticalOptions="Fill" />
+
+            <StackLayout
+                Orientation="Horizontal"
+                Spacing="0">
+
+                <Label Text="Stacking" />
+                <Label
+                    HorizontalOptions="Center"
+                    Text="can also be" />
+                <Label Text="horizontal." />
+            </StackLayout>
+        </StackLayout>
+    </StackLayout>
+</ContentPage>

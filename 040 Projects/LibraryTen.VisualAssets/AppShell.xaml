@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LibraryTen.VisualAssets.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:view="clr-namespace:LibraryTen.VisualAssets.View"
+    Title="LibraryTen.VisualAssets"
+    CurrentItem="{x:Reference DefaultItem}"
+    FlyoutBehavior="Flyout">
+    <ShellContent
+        x:Name="DefaultItem"
+        Title="Default Controls Samples"
+        ContentTemplate="{DataTemplate view:MauiControlSamplesView}"
+        
+        />
+    <!--Route="MauiControlSamplesView"-->
+    <ShellContent
+        Title="Simplyfied Control Gallery"
+        ContentTemplate="{DataTemplate view:SimplyfiedControlGalleryView}"
+        Route="SimplyfiedControlGalleryView" />
+
+    <ShellContent
+        Title="Credit Card View Sample"
+        ContentTemplate="{DataTemplate view:CreditCardPage}"
+        Route="CreditCardPage" />
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate MainPage}"
+        Route="MainPage" />
+
+</Shell>

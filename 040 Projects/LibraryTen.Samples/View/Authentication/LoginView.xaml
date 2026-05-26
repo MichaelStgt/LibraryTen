@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<MVVMBaseView:BasePage
+    x:Class="LibraryTen.Samples.View.LoginView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:MVVMBaseView="clr-namespace:MVVMBase.View;assembly=MVVMBase"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    Title="LoginView"
+    StatusBarColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                       Dark={x:StaticResource OffBlack}}">
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Login to Application"
+            VerticalOptions="Center" />
+        <Entry
+            x:Name="PinEntry"
+            Placeholder="{x:Static resources:AppResources.EnterPin}"
+            Text=""
+            TextChanged="PinEntry_TextChanged" />
+        <Button
+            x:Name="OKButton"
+            Clicked="OKButton_Clicked"
+            Text="Login" />
+    </VerticalStackLayout>
+</MVVMBaseView:BasePage>

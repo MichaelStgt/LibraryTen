@@ -1,0 +1,179 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!--<TargetFrameworks>net10.0;net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>-->
+		<TargetFrameworks>net10.0;net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>-->
+		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>-->
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">27.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<Platforms>AnyCPU;x64</Platforms>
+		<LangVersion>preview</LangVersion>
+	</PropertyGroup>
+	<Import Project="..\targets\MultiTargeting.targets" />
+	<ItemGroup>
+		<Compile Remove="Converter\Schrott\**" />
+		<Compile Remove="ExpressionEvaluation\Archiv\**" />
+		<Compile Remove="ExpressionEvaluation\SimpleExpressionEvaluator\**" />
+		<Compile Remove="_archive\**" />
+		<EmbeddedResource Remove="Converter\Schrott\**" />
+		<EmbeddedResource Remove="ExpressionEvaluation\Archiv\**" />
+		<EmbeddedResource Remove="ExpressionEvaluation\SimpleExpressionEvaluator\**" />
+		<EmbeddedResource Remove="_archive\**" />
+		<MauiCss Remove="Converter\Schrott\**" />
+		<MauiCss Remove="ExpressionEvaluation\Archiv\**" />
+		<MauiCss Remove="ExpressionEvaluation\SimpleExpressionEvaluator\**" />
+		<MauiCss Remove="_archive\**" />
+		<MauiXaml Remove="Converter\Schrott\**" />
+		<MauiXaml Remove="ExpressionEvaluation\Archiv\**" />
+		<MauiXaml Remove="ExpressionEvaluation\SimpleExpressionEvaluator\**" />
+		<MauiXaml Remove="_archive\**" />
+		<None Remove="Converter\Schrott\**" />
+		<None Remove="ExpressionEvaluation\Archiv\**" />
+		<None Remove="ExpressionEvaluation\SimpleExpressionEvaluator\**" />
+		<None Remove="_archive\**" />
+	</ItemGroup>
+	<!--<Import Project="..\targets\MultiTargeting.Copy.targets" />-->
+	<ItemGroup>
+		<Compile Remove="Behavior\PlatformBehavior\ViewExtensions.cs" />
+		<Compile Remove="Behavior\_EventToCommandBehavior.shared.cs" />
+		<Compile Remove="Controls\AnalogClock\RadialGauge.cs" />
+		<Compile Remove="Controls\AnalogClock\RadialGaugeDrawable.cs" />
+		<Compile Remove="Controls\AnalogClock\SimpleAnalogClock.cs" />
+		<Compile Remove="Controls\AnalogClock\SimpleAnalogClockDrawable.cs" />
+		<Compile Remove="Controls\BottomSheet\MacCatalyst\BottomSheet.MacCatalyst.cs" />
+		<Compile Remove="Controls\ContextMenu\AttachtedContextMenu.schrott.cs" />
+		<Compile Remove="Controls\ContextMenu\ContextMenu.schrott.cs" />
+		<Compile Remove="Controls\ContextMenu\ContextMenuButtonPopup.cs" />
+		<Compile Remove="Controls\ContextMenu\ContextMenuItemCollection.cs" />
+		<Compile Remove="Controls\ContextMenu\ContextMenuPopup.cs" />
+		<Compile Remove="Controls\ContextMenu\FlyoutBase.cs" />
+		<Compile Remove="Controls\ExtendedCheckBox.cs" />
+		<Compile Remove="Controls\HTMLEdit\HTMLEdit.Obsolete.cs" />
+		<Compile Remove="Controls\HTMLEdit\HTMLEdit.V1.cs" />
+		<Compile Remove="Controls\InputElements\EnumPicker\EnumPicker - Copy %282%29.cs" />
+		<Compile Remove="Controls\InputElements\EnumPicker\EnumPicker - Copy.cs" />
+		<Compile Remove="Controls\InputElements\EnumPicker\EnumPicker.save.cs" />
+		<Compile Remove="Controls\InputElements\EnumPicker\EnumPicker.Schrott.cs" />
+		<Compile Remove="Controls\InputElements\EnumPicker\EnumPicker2.cs" />
+		<Compile Remove="Controls\InputElements\EnumPicker\EnumPicker3.cs" />
+		<Compile Remove="Controls\InputElements\ExtendedEntry\ExtendedEntry - Copy.BindableProperties.cs" />
+		<Compile Remove="Controls\InputElements\ExtendedEntry\ExtendedEntry.BindableProperties.Obsolete.cs" />
+		<Compile Remove="Controls\InputElements\ExtendedEntry\ExtendedEntryAppHostBuilderExtensions.cs" />
+		<Compile Remove="Controls\MarqueeContainer\MarqueeView - Copy.BindableProperties.cs" />
+		<Compile Remove="Controls\MarqueeContainer\MarqueeView.BindableProperties.cs" />
+		<Compile Remove="Controls\MarqueeContainer\MarqueeViewGemini.cs" />
+		<Compile Remove="Controls\MarqueeContainer\MarqueView - Copy.cs" />
+		<Compile Remove="Controls\MarqueeContainer\MarqueViewV1.cs" />
+		<Compile Remove="Converter\CMT\CompareConverter.shared.cs" />
+		<Compile Remove="Converter\CMT\DefaultPopupOptionsSettings.cs" />
+		<Compile Remove="Converter\CMT\DefaultPopupSettings.cs" />
+		<Compile Remove="Converter\CMT\FlaggedEnumToBoolConverter.shared.cs" />
+		<Compile Remove="Converter\CMT\IPopupOptions.shared.cs" />
+		<Compile Remove="Converter\CMT\Options.cs" />
+		<Compile Remove="Converter\Telerik\ColorNameToColorConverter.cs" />
+		<Compile Remove="Converter\Telerik\InvertedBooleanConverter.cs" />
+		<Compile Remove="Converter\Telerik\LoaderImageConverter.cs" />
+		<Compile Remove="Converter\Telerik\ModelToConfigurationAreaConverter.cs" />
+		<Compile Remove="Converter\Telerik\ModelToViewConverter.cs" />
+		<Compile Remove="Converter\Telerik\StatusTagToColorConverter.cs" />
+		<Compile Remove="Converter\Telerik\StatusTagToStringConverter.cs" />
+		<Compile Remove="Converter\Telerik\StatusTagToTemplateConverter.cs" />
+		<Compile Remove="Converter\_new\ValueToColorConverter.cs" />
+		<Compile Remove="Converter\_old\DateToStringConverter.cs" />
+		<Compile Remove="Converter\_old\EnumToBooleanConverterOld.cs" />
+		<Compile Remove="Converter\_old\FlagEnumToBooleanConverter.cs" />
+		<Compile Remove="Converter\_old\FlagEnumToBooleanConverterOld.cs" />
+		<Compile Remove="ExpressionEvaluation\MathExpression.cs" />
+		<Compile Remove="ExpressionEvaluation\MathOperator.cs" />
+		<Compile Remove="Extensions\Color\ColorConversionExtensions.Obsolete.cs" />
+		<Compile Remove="Extensions\Cryptography\CryptographyExtensions.old.cs" />
+		<Compile Remove="Extensions\IEnumerable\IEnumerableExtensions.Old.cs" />
+		<Compile Remove="Extensions\Object\ObjectExtensions.Copilot.cs" />
+		<Compile Remove="Extensions\Object\Temperature.FormatProviderSample.cs" />
+		<Compile Remove="Extensions\Object\_Temperature.FormatProviderSample.cs" />
+		<Compile Remove="Extensions\ShellExtensions - Copy %282%29.cs" />
+		<Compile Remove="Extensions\ShellExtensions - Copy %283%29.cs" />
+		<Compile Remove="Extensions\ShellExtensions - Copy.cs" />
+		<Compile Remove="Handler\CustomCheckBoxHandler.cs" />
+		<Compile Remove="Handler\CustomDatePickerHandler.cs" />
+		<Compile Remove="Handler\CustomPickerHandler.cs" />
+		<Compile Remove="Handler\CustomSwitchHandler.cs" />
+		<Compile Remove="Handler\CustomTimePickerHandler.cs" />
+		<Compile Remove="Handler\InputElements\PlatformExtensions.XXX.Windows.cs" />
+		<Compile Remove="Handler\InputElements\PlatformExtensions1.Windows.cs" />
+		<Compile Remove="Handler\InputElements\PlatformExtensions2.cs" />
+		<Compile Remove="MarkupExtensions\Messaging\Internals\ArgumentNullException.cs" />
+		<Compile Remove="_AppBuilderInputElementExtensions.cs" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="Resources\Fonts\MaterialSymbolsOutlinedRegular.ttf" />
+		<None Remove="Resources\Images\eye_icon.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.70" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android'">
+		<PackageReference Include="Xamarin.AndroidX.Biometric">
+			<Version>1.1.0.32</Version>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Converter\Gemini\" />
+		<Folder Include="Converter\Internal\" />
+		<Folder Include="Converter\Syncfusion\" />
+		<Folder Include="Converter\_new\" />
+		<Folder Include="Converter\_old\" />
+		<Folder Include="Handler\CollectionView\" />
+		<Folder Include="Platforms\Android\" />
+		<Folder Include="Platforms\iOS\" />
+		<Folder Include="Platforms\MacCatalyst\" />
+		<Folder Include="_archive\Controls\EnumPicker\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiFont Include="Resources\Fonts\MaterialDesignIcons.ttf" />
+		<MauiFont Include="Resources\Fonts\MaterialSymbolsOutlinedRegular.ttf" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiImage Include="Resources\Images\eye_icon.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="Controls\BottomSheet\MacCatalyst\BottomSheet.MacCatalyst.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Core\TextMeasurer\Android\TextMeasurer.android.cs">
+			<ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="View\PagePlatformHeader.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Controls\BottomSheet\Android\PageExtensions.Android.cs">
+			<ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
+		</None>
+		<None Update="Services\Platforms\DeviceOrientationService.Android.cs">
+			<ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
+		</None>
+	</ItemGroup>
+
+</Project>

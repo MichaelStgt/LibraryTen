@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.BorderDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Border Demo">
+
+    <Border
+        Padding="16,8"
+        Background="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                       Dark={x:StaticResource Primary}}"
+        HeightRequest="100"
+        HorizontalOptions="Center"
+        Stroke="#C49B33"
+        StrokeThickness="1"
+        VerticalOptions="Center"
+        WidthRequest="200">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="40,0,0,40" />
+        </Border.StrokeShape>
+        <Label
+            FontSize="{x:StaticResource LargeFontSize}"
+            HorizontalOptions="Center"
+            Text=".NET MAUI"
+            VerticalOptions="Center" />
+    </Border>
+</ContentPage>

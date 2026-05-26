@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.RoundConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:CommunityToolkitConverterViewModel"
+    BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                        Dark={x:StaticResource Gray900}}"
+    Shell.BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                              Dark={x:StaticResource Gray900}}">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <!--<converter:DoubleToIntConverter x:Key="DoubleToIntConverter" />-->
+        <converter:RoundConverter
+            x:Key="RoundConverter"
+            DecimalPlaces="0" />
+        <converter:RoundAnyConverter
+            x:Key="RoundAnyConverter"
+            Decimals="4" />
+        <converter:GeneralRoundConverter
+            x:Key="GeneralRoundConverter"
+            DecimalPlaces="4" />
+        <converter:GeneralRoundConverter2
+            x:Key="GeneralRoundConverter2"
+            DecimalPlaces="4" />
+        <converter:GeneralRoundConverter3
+            x:Key="GeneralRoundConverter3"
+            DecimalPlaces="4"
+            UseGroupSeparator="False" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Margin="12,4"
+            FontAttributes="Bold"
+            FontFamily="{x:Static resources:FontDefinitions.DefaultBlackFontFamily}"
+            FontSize="20"
+            Text="Rounding Converter Samples"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="10,10"
+            HorizontalOptions="Fill"
+            Spacing="10"
+            VerticalOptions="Fill">
+            <!--<Label Text="The DoubleToIntConverter is a converter that allows users to convert an incoming double value to an int. Optionally the user can provide a multiplier to the conversion through the Ratio property." />-->
+            <Label Text="The RoundConverter is a converter that allows users to round an incoming double value. Optionally the user can provide a number of decimal places to the conversion through the DecimalPlaces property." />
+            <cc:LabeledContentView
+                Title="Please enter a decimal Number"
+                ContentBackground="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                      Dark={x:StaticResource Gray900}}"
+                FontSize="10"
+                HorizontalOptions="Fill"
+                IsClippedToBounds="True"
+                MinimumHeightRequest="0"
+                ResetContentMargin="True"
+                Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                           Dark={x:StaticResource Primary}}"
+                StrokeShape="RoundRectangle 4,4,4,4"
+                StrokeThickness="0.5"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                              Dark={x:StaticResource OffWhite}}"
+                TitleMargin="8,4">
+                <Entry
+                    x:Name="ExampleText"
+                    Placeholder="Example 2.3"
+                    Text="{x:Binding DoubleInput}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView
+                Title="Converted Result (from RoundConverter)"
+                ContentBackground="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                      Dark={x:StaticResource Gray900}}"
+                FontSize="10"
+                HorizontalOptions="Fill"
+                IsClippedToBounds="True"
+                MinimumHeightRequest="44"
+                ResetContentMargin="True"
+                Stroke="{x:AppThemeBinding Light={x:StaticResource Gray500},
+                                           Dark={x:StaticResource Gray500}}"
+                StrokeShape="RoundRectangle 4,4,4,4"
+                StrokeThickness="0.5"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                              Dark={x:StaticResource OffWhite}}"
+                TitleMargin="8,4">
+                <Label
+                    Padding="12"
+                    FontSize="22"
+                    Text="{x:Binding Path=Input,
+                                     Converter={x:StaticResource RoundConverter},
+                                     ConverterParameter=1}"
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView
+                Title="Rounded Result (from RoundConverter), (without ConverterParameter, but DecimalPlaces Set to 0)"
+                ContentBackground="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                      Dark={x:StaticResource Gray900}}"
+                FontSize="10"
+                HorizontalOptions="Fill"
+                IsClippedToBounds="True"
+                MinimumHeightRequest="44"
+                ResetContentMargin="True"
+                Stroke="{x:AppThemeBinding Light={x:StaticResource Gray500},
+                                           Dark={x:StaticResource Gray500}}"
+                StrokeShape="RoundRectangle 4,4,4,4"
+                StrokeThickness="0.5"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                              Dark={x:StaticResource OffWhite}}"
+                TitleMargin="8,2">
+                <Label
+                    Padding="12"
+                    FontSize="22"
+                    Text="{x:Binding Path=Input,
+                                     Converter={x:StaticResource RoundConverter},
+                                     StringFormat='{0:N2}'}"
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End" />
+            </cc:LabeledContentView>
+            <Label Text="The RoundAnyConverter is a converter that allows users to round an incoming value, no matter if defined as string, double, decimal and so on. Optionally the user can provide a number of decimal places to the conversion through the DecimalPlaces property." />
+            <cc:LabeledContentView
+                Title="Please enter a decimal Number"
+                ContentBackground="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                      Dark={x:StaticResource Gray900}}"
+                FontSize="10"
+                HorizontalOptions="Fill"
+                IsClippedToBounds="True"
+                MinimumHeightRequest="0"
+                ResetContentMargin="True"
+                Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                           Dark={x:StaticResource Primary}}"
+                StrokeShape="RoundRectangle 4,4,4,4"
+                StrokeThickness="0.5"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                              Dark={x:StaticResource OffWhite}}"
+                TitleMargin="8,4">
+                <Entry
+                    x:Name="ExampleText1"
+                    Placeholder="Example 2.3"
+                    Text="{x:Binding DoubleInput}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView
+                Title="Rounded Result (from RoundAnyConverter)"
+                ContentBackground="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                      Dark={x:StaticResource Gray900}}"
+                FontSize="10"
+                HorizontalOptions="Fill"
+                IsClippedToBounds="True"
+                MinimumHeightRequest="44"
+                ResetContentMargin="True"
+                Stroke="{x:AppThemeBinding Light={x:StaticResource Gray500},
+                                           Dark={x:StaticResource Gray500}}"
+                StrokeShape="RoundRectangle 4,4,4,4"
+                StrokeThickness="0.5"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                              Dark={x:StaticResource OffWhite}}"
+                TitleMargin="8,2">
+                <Label
+                    Padding="12"
+                    FontSize="22"
+                    Text="{x:Binding Path=Input,
+                                     Converter={x:StaticResource RoundAnyConverter},
+                                     ConverterParameter=4}"
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End" />
+            </cc:LabeledContentView>
+            <Entry
+                x:Name="ExampleText2"
+                Placeholder="Example 2.3"
+                Text="{x:Binding FloatInput}" />
+            <Label
+                Padding="12"
+                FontSize="22"
+                Text="{x:Binding Path=FloatInput,
+                                 Converter={x:StaticResource GeneralRoundConverter}}"
+                VerticalOptions="End"
+                VerticalTextAlignment="End" />
+            <Entry
+                x:Name="ExampleText3"
+                Placeholder="Example 2.3"
+                Text="{x:Binding FloatInput}" />
+            <Label
+                Padding="12"
+                FontSize="22"
+                Text="{x:Binding Path=FloatInput,
+                                 Converter={x:StaticResource GeneralRoundConverter}}"
+                VerticalOptions="End"
+                VerticalTextAlignment="End" />
+            <Entry
+                x:Name="ExampleText4"
+                Placeholder="Example 2.3 using GeneralRoundConverter"
+                Text="{x:Binding DecimalInput}" />
+            <Label
+                Padding="12"
+                FontSize="22"
+                Text="{x:Binding Path=DecimalInput,
+                                 Converter={x:StaticResource GeneralRoundConverter}}"
+                VerticalOptions="End"
+                VerticalTextAlignment="End" />
+            <Entry
+                x:Name="ExampleText5"
+                Placeholder="Example 2.3 using GeneralRoundConverter2"
+                Text="{x:Binding DecimalInput}" />
+            <Label
+                Padding="12"
+                FontSize="22"
+                Text="{x:Binding Path=DecimalInput,
+                                 Converter={x:StaticResource GeneralRoundConverter2}}"
+                VerticalOptions="End"
+                VerticalTextAlignment="End" />
+            <Entry
+                x:Name="ExampleText6"
+                Placeholder="Example 2.3 using GeneralRoundConverter3"
+                Text="{x:Binding DecimalInput}" />
+            <Label
+                Padding="12"
+                FontSize="22"
+                Text="{x:Binding Path=DecimalInput,
+                                 Converter={x:StaticResource GeneralRoundConverter3}}"
+                VerticalOptions="End"
+                VerticalTextAlignment="End" />
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

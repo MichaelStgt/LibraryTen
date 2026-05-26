@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.MultiMathExpressionConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="BoolToObjectConverter Sample"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <converter:MultiMathExpressionConverter x:Key="MultiMathExpressionConverter" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="MultiMathExpressionConverter Sample"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="40">
+        <Grid
+            ColumnDefinitions="Auto,*,Auto,Auto,*,Auto,Auto,*,Auto,*, *"
+            ColumnSpacing="12"
+            RowDefinitions="100, *, Auto"
+            RowSpacing="20">
+            <Grid.Resources>
+                <Style TargetType="Entry">
+                    <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffBlack}}" />
+                    <Setter Property="HorizontalTextAlignment" Value="Center" />
+                </Style>
+            </Grid.Resources>
+            <Label
+                Grid.Row="0"
+                Grid.ColumnSpan="10"
+                Text="This sample demonstrates the use of the MultiMathExpressionConverter. It utilizes the converter to perform various math operations of multiple variables." />
+            <Button
+                x:Name="ButtonMinusX0"
+                Grid.Row="1"
+                Grid.Column="0"
+                BackgroundColor="{x:StaticResource ErrorColor}"
+                Clicked="ButtonMinusX0_Clicked"
+                Text="-"
+                VerticalOptions="Center" />
+            <Entry
+                Grid.Row="1"
+                Grid.Column="1"
+                Text="{x:Binding X0}"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+            <Button
+                x:Name="ButtonAddX0"
+                Grid.Row="1"
+                Grid.Column="2"
+                Clicked="ButtonAddX0_Clicked"
+                Text="+"
+                VerticalOptions="Center" />
+            <Button
+                x:Name="ButtonMinusX1"
+                Grid.Row="1"
+                Grid.Column="3"
+                BackgroundColor="{x:StaticResource ErrorColor}"
+                Clicked="ButtonMinusX1_Clicked"
+                Text="-"
+                VerticalOptions="Center" />
+            <Entry
+                Grid.Row="1"
+                Grid.Column="4"
+                Text="{x:Binding X1}"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+            <Button
+                x:Name="ButtonAddX1"
+                Grid.Row="1"
+                Grid.Column="5"
+                Clicked="ButtonAddX1_Clicked"
+                Text="+"
+                VerticalOptions="Center" />
+
+            <Button
+                x:Name="ButtonMinusX2"
+                Grid.Row="1"
+                Grid.Column="6"
+                BackgroundColor="{x:StaticResource ErrorColor}"
+                Clicked="ButtonMinusX2_Clicked"
+                Text="-"
+                VerticalOptions="Center" />
+            <Entry
+                Grid.Row="1"
+                Grid.Column="7"
+                Text="{x:Binding X2}"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+            <Button
+                x:Name="ButtonAddX2"
+                Grid.Row="1"
+                Grid.Column="8"
+                Clicked="ButtonAddX2_Clicked"
+                Text="+"
+                VerticalOptions="Center" />
+            <Label
+                Grid.Row="1"
+                Grid.Column="9"
+                HorizontalOptions="Center"
+                Text="="
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+
+            <Label
+                Grid.Row="1"
+                Grid.Column="10"
+                FontFamily="{x:Static resources:FontDefinitions.DefaultBlackFontFamily}"
+                HorizontalTextAlignment="Center"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center">
+                <Label.Text>
+                    <MultiBinding
+                        Converter="{x:StaticResource MultiMathExpressionConverter}"
+                        ConverterParameter="x0 + x1 + x2">
+                        <Binding
+                            Mode="OneWay"
+                            Path="X0" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="X1" />
+                        <Binding
+                            Mode="OneWay"
+                            Path="X2" />
+                    </MultiBinding>
+                </Label.Text>
+            </Label>
+        </Grid>
+
+        <Label
+            HorizontalOptions="Center"
+            Text="Valid: Value greater than or equal to 60"
+            TextColor="{x:StaticResource Primary}">
+            <Label.Triggers>
+                <DataTrigger
+                    TargetType="Label"
+                    Value="False">
+                    <DataTrigger.Binding>
+                        <MultiBinding
+                            Converter="{x:StaticResource MultiMathExpressionConverter}"
+                            ConverterParameter="x0 + x1 + x2 &gt;= 60">
+                            <Binding
+                                Mode="OneWay"
+                                Path="X0" />
+                            <Binding
+                                Mode="OneWay"
+                                Path="X1" />
+                            <Binding
+                                Mode="OneWay"
+                                Path="X2" />
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter Property="Text" Value="Invalid: Value not greater than or equal to 60" />
+                    <Setter Property="TextColor" Value="{x:StaticResource ErrorColor}" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+
+    </VerticalStackLayout>
+
+</ContentPage>

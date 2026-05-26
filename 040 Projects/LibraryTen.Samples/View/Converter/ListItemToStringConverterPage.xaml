@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.ListItemToStringConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:strings="clr-namespace:LibraryTen.Samples.Resources.Strings"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ConverterSampleViewModel">
+    <ContentPage.Resources>
+        <converter:IndexToArrayItemConverter x:Key="IndexToArrayItemConverter" />
+        <converter:DateToStringConverter x:Key="DateToStringConverter" DateFormat="{x:Static strings:AppResources.ShortDatePattern}" />
+        <converter:DateToStringConverter x:Key="DateToStringConverter2" DateFormat="yyyy-MM-dd" />
+        <converter:ListToStringConverter
+            x:Key="ListToStringConverter"
+            DefaultConvertReturnValue="{x:Static strings:AppResources.NoItems}"
+            Separator="; " />
+
+        <converter:DoubleToColorConverter
+            x:Key="DoubleToColorConverter"
+            NegativeColor="Brown"
+            NeutralColor="Lime"
+            PositiveColor="Yellow" />
+
+        <converter:ListToStringConverter
+            x:Key="ListToStringConverter2"
+            DefaultConvertReturnValue="{x:Static strings:AppResources.NoItems}"
+            PropertyName="Country"
+            Separator="; " />
+        <x:Array x:Key="StringArray" Type="{x:Type x:String}">
+            <x:String>Value 0</x:String>
+            <x:String>Value 1</x:String>
+            <x:String>Value 2</x:String>
+            <x:String>Value 3</x:String>
+            <x:String>Value 4</x:String>
+            <x:String>Value 5</x:String>
+            <x:String>Value 6</x:String>
+            <x:String>Value 7</x:String>
+        </x:Array>
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+
+        <Grid
+            Padding="12"
+            ColumnDefinitions="*, *"
+            ColumnSpacing="12"
+            HorizontalOptions="Fill"
+            RowDefinitions="Auto, Auto, Auto, Auto, Auto,Auto, *"
+            RowSpacing="12"
+            VerticalOptions="Fill">
+            <Label Grid.ColumnSpan="2" Text="{x:Binding Description}" />
+            <CollectionView
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                ItemsSource="{x:Binding StringArray}"
+                SelectionMode="Single">
+                <CollectionView.EmptyView>
+                    <Label Text="No Rows found" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="0">
+                            <Label
+                                Padding="2"
+                                FontSize="8"
+                                Text="{x:Binding Path=.,
+                                                 x:DataType=x:String}" />
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label
+                Grid.Row="2"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Padding="8"
+                Background="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                               Dark={x:StaticResource Primary}}"
+                Text="{x:Binding StringArray,
+                                 Converter={x:StaticResource ListToStringConverter}}"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                              Dark={x:StaticResource OffWhite}}" />
+            <CollectionView
+                Grid.Row="3"
+                Grid.ColumnSpan="2"
+                ItemsSource="{x:Binding ItemCollection}"
+                SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:BindingItem">
+                        <Border Padding="0">
+                            <Grid ColumnDefinitions="*,Auto, Auto, Auto" RowDefinitions="Auto">
+                                <Label
+                                    x:Name="NameLabel"
+                                    Padding="2"
+                                    FontSize="8"
+                                    Text="{x:Binding Name}" />
+                                <Label
+                                    x:Name="DateLabel1"
+                                    Grid.Column="1"
+                                    Padding="2"
+                                    FontSize="8"
+                                    Text="{x:Binding BirthDate,
+                                                     Converter={x:StaticResource DateToStringConverter}}" />
+                                <Label
+                                    x:Name="DateLabel2"
+                                    Grid.Column="2"
+                                    Padding="2"
+                                    FontSize="8"
+                                    Text="{x:Binding BirthDate,
+                                                     StringFormat={x:Static strings:AppResources.StringFormatShortDate}}" />
+                                <Label
+                                    x:Name="DateLabel3"
+                                    Grid.Column="3"
+                                    Padding="2"
+                                    FontSize="8"
+                                    Text="{x:Binding DoubleValue}"
+                                    TextColor="{x:Binding DoubleValue,
+                                                          Mode=OneWay,
+                                                          Converter={x:StaticResource DoubleToColorConverter}}" />
+                            </Grid>
+
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                            <Setter TargetName="NameLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label
+                Grid.Row="4"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Padding="8"
+                Background="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                               Dark={x:StaticResource Primary}}"
+                Text="{x:Binding ItemCollection,
+                                 Converter={x:StaticResource ListToStringConverter2}}"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                              Dark={x:StaticResource OffWhite}}" />
+            <!--<Label
+                Grid.Row="5"
+                Grid.Column="1"
+                Grid.ColumnSpan="1"
+                Text="{x:Binding ItemCollection,
+                                 Converter={x:StaticResource ListToStringConverter2},
+                                 ConverterParameter='#'}" />-->
+            <Button
+                x:Name="EmptyRowsButton"
+                Grid.Row="5"
+                Grid.Column="0"
+                Clicked="EmptyRowsButton_Clicked"
+                Text="Empty Rows" />
+            <Button
+                x:Name="FillRowsButton"
+                Grid.Row="5"
+                Grid.Column="1"
+                Clicked="FillRowsButton_Clicked"
+                Text="Fill Rows" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

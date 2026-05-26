@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <style>
+        html {
+            height: 100%;
+        }
+
+        body {
+            background-color: black;
+            font-family: Arial;
+            height: 98%;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        div {
+            background-color: black;
+            height: 98%;
+        }
+
+        [contenteditable] {
+            color: white;
+            /*height: 100%;*/
+            outline: 0px solid white;
+            /*outline: 2px solid red;*/
+        }
+
+        textarea {
+            background-color: black;
+            color: white;
+        }
+    </style>
+    <script src="_framework/hybridwebview.js"></script>
+    <script>
+
+        function LogMessage(msg) {
+            //var messageLog = document.getElementById("messageLog");
+            //messageLog.value += '\r\n' + msg;
+        }
+
+        window.addEventListener(
+            "HybridWebViewMessageReceived",
+            function (e) {
+                LogMessage("Raw message: " + e.detail.message);
+            });
+
+        function InitialContent(content) {
+            LogMessage("...initialize content with" + content);
+            document.getElementById('TextAreaContent').innerHTML = content;
+            LogMessage("Content initialized");
+            return true;
+        };
+
+        function Initialize() {
+            LogMessage("Initialize...");
+            window.HybridWebView.SendRawMessage('#Initialize#');
+            LogMessage("... initialized");
+            return true;
+        };
+
+        async function Supported(cmd, options) {
+
+            var css = document.queryCommandSupported(cmd) ? true : false;
+            return css;
+        };
+
+        async function ApplyFormatAndReturnText(cmd, showUI, options) {
+
+            LogMessage("Applying the format " + cmd);
+            document.designMode = "on";
+
+            var css = !!document.queryCommandSupported(cmd) ? true : false;
+            if (css) {
+                document.execCommand(cmd, showUI, options);
+                let text = document.getElementById('TextAreaContent').innerHTML;
+
+                LogMessage("Applied the format and return" + text);
+                return text;
+
+            }
+            else {
+                let text = "Didn't apply the format: ERROR";
+                LogMessage(text);
+                return "Error";
+            }
+        }
+        async function UpdateTextPropertyAsync() {
+            LogMessage("Invoking UpdateTextProperty...");
+            let text = document.getElementById('TextAreaContent').innerHTML;
+            await window.HybridWebView.InvokeDotNet('DoUpdateTextPropertyAsync', ['Parameter1', text]);
+            LogMessage("...Invoked UpdateTextProperty");
+        }
+    </script>
+</head>
+<body onload="Initialize()">
+    <div id="TextAreaContent" contenteditable="true" oninput="UpdateTextPropertyAsync()">Placeholder...</div>
+    <!--<div>
+        <textarea readonly id="messageLog" style="width: 100%; height: 20%;"></textarea>
+    </div>-->
+</body>
+</html>

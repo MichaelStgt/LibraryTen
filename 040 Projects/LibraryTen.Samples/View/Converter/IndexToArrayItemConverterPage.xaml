@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.IndexToArrayItemConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <converter:IndexToArrayItemConverter x:Key="IndexToArrayItemConverter" />
+        <x:Array x:Key="StringArray" Type="{x:Type x:String}">
+            <x:String>Value 0</x:String>
+            <x:String>Value 1</x:String>
+            <x:String>Value 2</x:String>
+            <x:String>Value 3</x:String>
+            <x:String>Value 4</x:String>
+            <x:String>Value 5</x:String>
+            <x:String>Value 6</x:String>
+            <x:String>Value 7</x:String>
+        </x:Array>
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+
+
+        <Grid
+            Padding="12"
+            ColumnDefinitions="Auto, Auto"
+            HorizontalOptions="Fill"
+            RowDefinitions="Auto, Auto, Auto, Auto, *,Auto, *"
+            RowSpacing="12"
+            VerticalOptions="Fill">
+            <Label Grid.ColumnSpan="2" Text="{x:Binding Description}" />
+            <Label
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                Text="Change SelectedIndex to change SelectedItem" />
+
+            <HorizontalStackLayout Grid.Row="2">
+                <Stepper
+                    x:Name="Stepper"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Margin="0"
+                    Increment="1"
+                    Maximum="8"
+                    Minimum="0"
+                    Value="{x:Binding SelectedIndex,
+                                      TargetNullValue=0}" />
+
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    x:DataType="{x:Type Stepper}"
+                    FontAttributes="Bold"
+                    Text="{x:Binding Source={x:Reference Stepper},
+                                     Path=Value,
+                                     StringFormat='Selected index: {0}'}"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Label
+                Grid.Row="3"
+                Grid.ColumnSpan="1"
+                Text="Change SelectedItem to change SelectedIndex" />
+            <CollectionView
+                Grid.Row="4"
+                Grid.ColumnSpan="2"
+                ItemsSource="{x:StaticResource StringArray}"
+                SelectedItem="{x:Binding SelectedIndex,
+                                         Converter={x:StaticResource IndexToArrayItemConverter},
+                                         ConverterParameter={x:StaticResource StringArray},
+                                         TargetNullValue='Value 0',
+                                         Mode=TwoWay}"
+                SelectionMode="Single">
+                <!--  ItemsSource="{x:Binding StringArray}"  -->
+                <!--  SelectedItem="{x:Binding SelectedIndex, Converter={StaticResource IndexToArrayItemConverter}, ConverterParameter={x:Binding StringArray}, TargetNullValue='Value 0', Mode=TwoWay}"  -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="0">
+                            <Label
+                                x:Name="ItemLabel"
+                                Padding="5"
+                                Text="{x:Binding Path=.,
+                                                 x:DataType=x:String}" />
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                            <Setter TargetName="ItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <!--<VisualState Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray050}, Dark={x:StaticResource Gray900}}" />
+                                        </VisualState.Setters>
+                                    </VisualState>-->
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <!--  this doesn't simple work cause the ConverterParameter can't be a binding  -->
+            <!--<Label
+                Grid.Row="5"
+                Grid.ColumnSpan="1"
+                Text="This doesn't simple work cause the ConverterParameter can't be a binding! As in this case the SelectedItem can be bound to any type of the ViewModel, we do not need a Converter to identify the SelectedIndex." />-->
+            <Label
+                Grid.Row="5"
+                Grid.Column="1"
+                Grid.ColumnSpan="1"
+                Text="{x:Binding SelectedString,
+                                 Mode=OneWay}" />
+            <CollectionView
+                Grid.Row="6"
+                Grid.ColumnSpan="2"
+                ItemsSource="{x:Binding StringArray}"
+                SelectedItem="{x:Binding SelectedString,
+                                         Mode=TwoWay}"
+                SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="0">
+                            <Label
+                                x:Name="ItemLabel"
+                                Padding="5"
+                                Text="{x:Binding Path=.,
+                                                 x:DataType=x:String}" />
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                            <Setter TargetName="ItemLabel" Property="Label.TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <!--<VisualState Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray050}, Dark={x:StaticResource Gray900}}" />
+                                        </VisualState.Setters>
+                                    </VisualState>-->
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </ScrollView>
+</ContentPage>

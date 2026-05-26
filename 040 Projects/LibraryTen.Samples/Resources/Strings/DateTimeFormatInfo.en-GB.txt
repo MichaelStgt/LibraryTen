@@ -1,0 +1,11 @@
+﻿Culture: en-GB - English (United Kingdom)
+FullDateTimePattern: dddd, d MMMM yyyy HH:mm:ss
+LongDatePattern: dddd, d MMMM yyyy
+LongTimePattern: HH:mm:ss
+MonthDayPattern: d MMMM
+RFC1123Pattern: ddd, dd MMM yyyy HH':'mm':'ss 'GMT'
+ShortDatePattern: dd/MM/yyyy
+ShortTimePattern: HH:mm
+SortableDateTimePattern: yyyy'-'MM'-'dd'T'HH':'mm':'ss
+UniversalSortableDateTimePattern: yyyy'-'MM'-'dd HH':'mm':'ss'Z'
+YearMonthPattern: MMMM yyyy

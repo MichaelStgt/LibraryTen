@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.zBindSample2"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    xmlns:z="clr-namespace:FunctionZero.Maui.zBind.z;assembly=FunctionZero.Maui.zBind"
+    Title="zBindSample1"
+    x:DataType="vm:ConverterSampleViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="BoolToObjectConverter Sample"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Welcome to .NET MAUI Custom Sample!"
+            VerticalOptions="Center" />
+        <Label
+            HorizontalOptions="Center"
+            Text="{z:Bind Count / 10 * 5}"
+            VerticalOptions="Center" />
+        <Label
+            HorizontalOptions="Center"
+            Text="{z:Bind '\'Count : \'+Count'}"
+            VerticalOptions="Center" />
+        <Label
+            HorizontalOptions="Center"
+            Text="{z:Bind Count}"
+            TextColor="Red"
+            VerticalOptions="Center" />
+        <Label
+            HorizontalOptions="Center"
+            Text="{z:Bind Sin(Count / 25.0) * 100}"
+            VerticalOptions="Center" />
+        <Image
+            Rotation="{z:Bind Sin(Count / 5.0) * 20}"
+            Source="dotnet_bot.png"
+            TranslationX="{z:Bind Sin(Count / 25.0) * 100}"
+            TranslationY="{z:Bind Cos(Count / 15.0) * 100}" />
+
+    </VerticalStackLayout>
+</ContentPage>

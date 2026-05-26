@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.ViewOrientationExample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:markup="clr-namespace:LibraryTen.MarkupExtensions;assembly=LibraryTen"
+    Title="View Orientation Example">
+    <Grid
+        x:Name="ContentContainer"
+        ColumnDefinitions="{markup:OnViewOrientation Default='*',
+                                                     Landscape='*,*',
+                                                     TypeConverter={x:Type ColumnDefinitionCollectionTypeConverter},
+                                                     View={x:Reference ContentContainer}}"
+        RowDefinitions="*,*">
+
+        <Grid
+            x:Name="ContentContainer1"
+            Grid.Row="{markup:OnViewOrientation Default=0,
+                                                View={x:Reference ContentContainer}}"
+            Grid.RowSpan="{markup:OnViewOrientation Default=0,
+                                                    Landscape=2,
+                                                    Portrait=1,
+                                                    View={x:Reference ContentContainer}}"
+            Grid.Column="{markup:OnViewOrientation Default=0,
+                                                   Landscape=0,
+                                                   Portrait=0,
+                                                   View={x:Reference ContentContainer}}"
+            Margin="4"
+            BackgroundColor="{x:StaticResource Primary}"
+            ColumnDefinitions="1*, 1*, 1*, 1*"
+            RowDefinitions="Auto,1*, 1*, 1*, 1*">
+            <!--
+                IsVisible="{markup:OnViewOrientation Default='True',
+                Portrait='False',
+                Landscape='True',
+                View={x:Reference ContentContainer}}"
+            -->
+            <Label Grid.Column="0" Text="Column 0" />
+            <Label Grid.Column="1" Text="Column 1" />
+            <Label Grid.Column="2" Text="Column 2" />
+            <Label Grid.Column="3" Text="Column 3" />
+            <Label
+                Grid.Row="1"
+                Grid.Column="{markup:OnViewOrientation Default=0,
+                                                       Landscape=2,
+                                                       Portrait=1}"
+                Text="I'm the Label placed by OnViewOrientation" />
+
+            <Label
+                Grid.Row="2"
+                Grid.Column="{markup:OnViewOrientation Default=0,
+                                                       Landscape=3,
+                                                       Portrait=2,
+                                                       View={x:Reference ContentContainer}}"
+                MaxLines="{markup:OnViewOrientation Default=2,
+                                                    Landscape=1,
+                                                    Portrait=3,
+                                                    View={x:Reference ContentContainer}}"
+                Text="I'm the Label placed by OnViewOrientation" />
+            <Label
+                Grid.Row="3"
+                Grid.Column="{markup:OnViewOrientation Default=0,
+                                                       Landscape=3,
+                                                       Portrait=2,
+                                                       View={x:Reference ContentContainer1}}"
+                MaxLines="{markup:OnViewOrientation Default=2,
+                                                    Landscape=1,
+                                                    Portrait=3,
+                                                    View={x:Reference ContentContainer}}"
+                Text="I'm the Label placed by OnViewOrientation" />
+        </Grid>
+        <Grid
+            x:Name="ContentContainer2"
+            Grid.Row="{markup:OnViewOrientation Default=0,
+                                                Landscape=0,
+                                                Portrait=1,
+                                                View={x:Reference ContentContainer}}"
+            Grid.RowSpan="{markup:OnViewOrientation Default=0,
+                                                    Landscape=2,
+                                                    Portrait=1,
+                                                    View={x:Reference ContentContainer}}"
+            Grid.Column="{markup:OnViewOrientation Default=0,
+                                                   Landscape=1,
+                                                   Portrait=0,
+                                                   View={x:Reference ContentContainer}}"
+            Margin="4"
+            BackgroundColor="{markup:OnViewOrientation Default={x:StaticResource ErrorColor},
+                                                       Landscape={x:StaticResource ErrorColor},
+                                                       Portrait={x:StaticResource Primary},
+                                                       View={x:Reference ContentContainer}}"
+            ColumnDefinitions="1*, 1*, 1*, 1*"
+            RowDefinitions="Auto,1*, 1*, 1*, 1*">
+            <!--  BackgroundColor="{x:StaticResource Red}"  -->
+            <Label Grid.Column="0" Text="Column 0" />
+            <Label Grid.Column="1" Text="Column 1" />
+            <Label Grid.Column="2" Text="Column 2" />
+            <Label Grid.Column="3" Text="Column 3" />
+            <Label
+                Grid.Row="1"
+                Grid.Column="{markup:OnViewOrientation Default=0,
+                                                       Landscape=2,
+                                                       Portrait=1}"
+                Text="I'm the Label placed by OnViewOrientation" />
+            <Label
+                Grid.Row="2"
+                Grid.Column="{markup:OnViewOrientation Default=0,
+                                                       Landscape=3,
+                                                       Portrait=2,
+                                                       View={x:Reference ContentContainer}}"
+                MaxLines="{markup:OnViewOrientation Default=2,
+                                                    Landscape=1,
+                                                    Portrait=3,
+                                                    View={x:Reference ContentContainer}}"
+                Text="I'm the Label placed by OnViewOrientation" />
+            <Label
+                Grid.Row="3"
+                Grid.Column="{markup:OnViewOrientation Default=0,
+                                                       Landscape=3,
+                                                       Portrait=2,
+                                                       View={x:Reference ContentContainer2}}"
+                MaxLines="{markup:OnViewOrientation Default=2,
+                                                    Landscape=1,
+                                                    Portrait=3,
+                                                    View={x:Reference ContentContainer}}"
+                Text="I'm the Label placed by OnViewOrientation" />
+            <!--
+                Grid.Row="{markup:OnViewOrientation Default=1,
+                Landscape=2,
+                Portrait=3,
+                View={x:Reference ContentContainer}}"
+            -->
+        </Grid>
+    </Grid>
+</ContentPage>

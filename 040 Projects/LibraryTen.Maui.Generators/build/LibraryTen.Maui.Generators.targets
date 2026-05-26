@@ -1,0 +1,17 @@
+﻿<Project>
+	<!-- 
+    This target runs automatically when this project is referenced.
+    It bridges the gap between MauiFont and the Source Generator.
+  -->
+	<ItemGroup Condition="'$(UseMaui)' == 'true'">
+		<AdditionalFiles Include="@(MauiFont)" />
+	</ItemGroup>
+
+	<!-- Make the RootNamespace MSBuild property visible to the Source Generator's GlobalOptions -->
+	<ItemGroup>
+		<CompilerVisibleProperty Include="RootNamespace" />
+	</ItemGroup>
+
+	<!-- Import the Glyphs targets -->
+	<Import Project="$(MSBuildThisFileDirectory)LibraryTen.Maui.Generators.Glyphs.targets" />
+</Project>

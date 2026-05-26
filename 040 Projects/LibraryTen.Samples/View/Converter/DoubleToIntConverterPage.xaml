@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.DoubleToIntConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <converter:DoubleToIntConverter x:Key="DoubleToIntConverter" />
+        <!--<converter:GeneralRoundConverter
+            x:Key="GeneralRoundConverter"
+            DecimalPlaces="4" />
+        <converter:GeneralRoundConverter2
+            x:Key="GeneralRoundConverter2"
+            DecimalPlaces="4" />
+        <converter:GeneralRoundConverter3
+            x:Key="GeneralRoundConverter3"
+            DecimalPlaces="4"
+            UseGroupSeparator="False" />-->
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="DoubleToInt Converter"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="12"
+            HorizontalOptions="Fill"
+            Spacing="10"
+            VerticalOptions="Fill">
+            <Label Text="The DoubleToIntConverter is a converter that allows users to convert an incoming double value to an int. Optionally the user can provide a multiplier to the conversion through the Ratio property." />
+            <cc:LabeledContentView Title="Please enter a decimal Number">
+                <Entry
+                    x:Name="ExampleText"
+                    Placeholder="Example 2.3"
+                    Text="{x:Binding Input}" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Converted Result">
+                <Label
+                    Padding="12"
+                    FontSize="22"
+                    Text="{x:Binding Path=Input,
+                                     Converter={x:StaticResource DoubleToIntConverter},
+                                     ConverterParameter=1}"
+                    VerticalOptions="End"
+                    VerticalTextAlignment="End" />
+            </cc:LabeledContentView>
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

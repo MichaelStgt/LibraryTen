@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.IsNotEqualConveterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <x:String x:Key="MAUI">MAUI</x:String>
+        <x:Double x:Key="DoubleValue">0.97</x:Double>
+        <converter:IsNotEqualConverter x:Key="IsNotEqualConverter" />
+
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+    <VerticalStackLayout Padding="12">
+        <Label Text="The IsNotEqualConverter is a converter that allows users to convert any value binding to a boolean depending on whether or not it is equal to a different value. The initial binding contains the object that will be compared and the ConverterParameter contains the object to compare it to." />
+        <Label Text="{x:Binding Description}" />
+        <cc:LabeledContentView Title="Please enter a &quot;MAUI&quot; into the Entry">
+            <Entry
+                Margin="0"
+                HorizontalOptions="Fill"
+                Text="{x:Binding StringInput}" />
+        </cc:LabeledContentView>
+        <Label Text="Does the entry text not equal &quot;MAUI&quot;?" />
+        <Label
+            FontSize="24"
+            HorizontalOptions="Fill"
+            Text="No, it does not"
+            TextColor="Red">
+            <Label.Triggers>
+                <DataTrigger
+                    Binding="{x:Binding StringInput,
+                                        Converter={StaticResource IsNotEqualConverter},
+                                        ConverterParameter={StaticResource MAUI}}"
+                    TargetType="Label"
+                    Value="True">
+                    <Setter Property="Text" Value="Yes, it does!" />
+                    <Setter Property="TextColor" Value="Green" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+        <cc:LabeledContentView Title="Please enter a &quot;0.97&quot; into the Entry">
+            <Entry
+                Margin="0"
+                HorizontalOptions="Fill"
+                Text="{x:Binding DoubleInput}" />
+        </cc:LabeledContentView>
+        <Label Text="Does the entry text not equal &quot;0.97&quot;?" />
+        <Label
+            FontSize="24"
+            HorizontalOptions="Fill"
+            Text="No, it does not"
+            TextColor="Red">
+            <Label.Triggers>
+                <DataTrigger
+                    Binding="{x:Binding DoubleInput,
+                                        Converter={x:StaticResource IsNotEqualConverter},
+                                        ConverterParameter={x:StaticResource DoubleValue}}"
+                    TargetType="Label"
+                    Value="true">
+                    <Setter Property="Text" Value="Yes, it does!" />
+                    <Setter Property="TextColor" Value="Green" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+        <cc:LabeledContentView Title="Please enter any value into the Entry">
+            <Entry
+                Margin="0"
+                HorizontalOptions="Fill"
+                Text="{x:Binding DecimalInput}" />
+        </cc:LabeledContentView>
+        <Label Text="Does the type of input and value do NOT match?" />
+        <Label
+            FontSize="24"
+            HorizontalOptions="Fill"
+            Text="No, it does not"
+            TextColor="Red">
+            <Label.Triggers>
+                <DataTrigger
+                    Binding="{x:Binding DecimalInput,
+                                        Converter={x:StaticResource IsNotEqualConverter},
+                                        ConverterParameter={x:StaticResource DoubleValue}}"
+                    TargetType="Label"
+                    Value="True">
+                    <Setter Property="Text" Value="Yes, it does" />
+                    <Setter Property="TextColor" Value="Green" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+    </VerticalStackLayout>
+    <!--<VerticalStackLayout Spacing="10">
+        <Label Text="The IsNotEqualConverter is a converter that allows users to convert any value binding to a boolean depending on whether or not it is equal to a different value. The initial binding contains the object that will be compared and the ConverterParameter contains the object to compare it to." />
+        <Entry
+            Margin="0"
+            HorizontalOptions="Fill"
+            Text="{x:Binding StringInput}" />
+        <Label Text="Does the entry text is not equal to &quot;MAUI&quot;?" />
+        <Label
+            FontSize="24"
+            HorizontalOptions="Fill"
+            Text="No, it does not!"
+            TextColor="Green">
+            <Label.Triggers>
+                <DataTrigger
+                    Binding="{x:Binding StringInput, Converter={x:StaticResource IsEqualConverter}, ConverterParameter={x:StaticResource MAUI}}"
+                    TargetType="Label"
+                    Value="False">
+                    <Setter Property="Text" Value="No, it doesn't" />
+                    <Setter Property="TextColor" Value="Red" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+        <Entry
+            Margin="0"
+            HorizontalOptions="Fill"
+            Text="{x:Binding DecimalInput}" />
+        <Label Text="Does the entry text (value) is equal to &quot;0.97&quot;?" />
+        <Label
+            FontSize="24"
+            HorizontalOptions="Fill"
+            Text="Yes, it does!"
+            TextColor="Green">
+            <Label.Triggers>
+                <DataTrigger
+                    Binding="{x:Binding DoubleInput,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource IsEqualConverter},
+                                        ConverterParameter={x:StaticResource DoubleValue}}"
+                    TargetType="Label"
+                    Value="False">
+                    <Setter Property="Text" Value="No, it doesn't" />
+                    <Setter Property="TextColor" Value="Red" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+    </VerticalStackLayout>-->
+</ContentPage>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:SampleBaseShell
+    x:Class="LibraryTen.Samples.View.ShellReplaceContentSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View"
+    xmlns:views="clr-namespace:LibraryTen.Samples.View"
+    x:Name="shell"
+    Title="Default Shell Sample"
+    Shell.FlyoutBehavior="Flyout">
+    <view:SampleBaseShell.FlyoutHeader>
+        <view:FlyoutHeader />
+    </view:SampleBaseShell.FlyoutHeader>
+    <Shell.FlyoutContentTemplate>
+        <DataTemplate>
+            <CollectionView
+                Margin="12,0"
+                BindingContext="{x:Reference shell}"
+                IsGrouped="True"
+                ItemsSource="{x:Binding FlyoutItems}"
+                VerticalOptions="Start">
+                <!--  Todo: Add a Converter to this to inspect what exactly is bound to the "Group"  -->
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate>
+                        <Label
+                            FontSize="10"
+                            Text="{x:Binding .}"
+                            TextColor="Lime" />
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="Auto,1*">
+                            <Image
+                                x:Name="FlyoutItemImage"
+                                HeightRequest="{x:OnPlatform Android=24,
+                                                             iOS=22,
+                                                             WinUI=16}"
+                                HorizontalOptions="{x:OnPlatform Default=Center,
+                                                                 WinUI=Start}"
+                                Source="{x:Binding FlyoutIcon}"
+                                VerticalOptions="Center"
+                                WidthRequest="{x:OnPlatform Android=24,
+                                                            iOS=22,
+                                                            WinUI=16}">
+                                <Image.Margin>
+                                    <OnPlatform x:TypeArguments="Thickness">
+                                        <OnPlatform.Platforms>
+                                            <On
+                                                Platform="Android"
+                                                Value="20, 0, 0, 0" />
+                                            <On
+                                                Platform="WinUI"
+                                                Value="12,0,12,0" />
+                                        </OnPlatform.Platforms>
+                                    </OnPlatform>
+                                </Image.Margin>
+                            </Image>
+                            <Label
+                                Grid.Column="1"
+                                FontSize="10"
+                                Text="{x:Binding Title}"
+                                TextColor="White" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </DataTemplate>
+    </Shell.FlyoutContentTemplate>
+    <!--<Shell.FlyoutContent>
+        <CollectionView
+            Margin="12,0"
+            BindingContext="{x:Reference shell}"
+            IsGrouped="True"
+            ItemsSource="{x:Binding FlyoutItems}"
+            VerticalOptions="Start">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate>
+                    <Label
+                        FontSize="10"
+                        Text="{x:Binding .}"
+                        TextColor="Lime" />
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="Auto,1*">
+                        <Image
+                            x:Name="FlyoutItemImage"
+                            HeightRequest="{x:OnPlatform Android=24,
+                                                         iOS=22,
+                                                         WinUI=16}"
+                            HorizontalOptions="{x:OnPlatform Default=Center,
+                                                             WinUI=Start}"
+                            Source="{x:Binding FlyoutIcon}"
+                            VerticalOptions="Center"
+                            WidthRequest="{x:OnPlatform Android=24,
+                                                        iOS=22,
+                                                        WinUI=16}">
+                            <Image.Margin>
+                                <OnPlatform x:TypeArguments="Thickness">
+                                    <OnPlatform.Platforms>
+                                        <On
+                                            Platform="Android"
+                                            Value="20, 0, 0, 0" />
+                                        <On
+                                            Platform="WinUI"
+                                            Value="12,0,12,0" />
+                                    </OnPlatform.Platforms>
+                                </OnPlatform>
+                            </Image.Margin>
+                        </Image>
+                        <Label
+                            Grid.Column="1"
+                            FontSize="10"
+                            Text="{x:Binding Title}"
+                            TextColor="White" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Shell.FlyoutContent>-->
+    <!--<ShellContent
+        Title="TabView Sample 1"
+        ContentTemplate="{x:DataTemplate view:TabViewSample1}"
+        Icon="{x:StaticResource HomeIcon}"
+        Route="TabViewSample1Version2" />-->
+    <!--<ShellContent
+        x:Name="DefaultSelectedShellContent"
+        Title="TabView Sample 2"
+        ContentTemplate="{x:DataTemplate view:TabViewSample2}"
+        Icon="{x:StaticResource ControlGalleryIcon}"
+        Route="TabViewSample2Version2" />-->
+    <cc:ExtendedShellContent
+        Title="Format Date Utility"
+        ContentTemplate="{x:DataTemplate view:FormatDateUtilityPage}"
+        Icon="{x:StaticResource FormatColorHighlightIcon}"
+        Route="FormatDateUtilityPage"
+        TextColor="Yellow" />
+    <cc:ExtendedShellContent
+        Title="Format Number Utility"
+        ContentTemplate="{x:DataTemplate view:FormatNumberUtilityPage}"
+        Icon="{x:StaticResource FormatListBulletedTypeIcon}"
+        Route="FormatNumberUtilityPage"
+        TextColor="Yellow" />
+    <FlyoutItem
+        x:Name="FormattingUtilitiesMultiple"
+        Title="Formating Utilities"
+        FlyoutDisplayOptions="AsSingleItem"
+        IsVisible="True"
+        Shell.TabBarIsVisible="True">
+        <!--  AsMultipleItems  -->
+        <cc:ExtendedShellContent
+            Title="Format Date Utility"
+            ContentTemplate="{x:DataTemplate view:FormatDateUtilityPage}"
+            Icon="{x:StaticResource FormatColorHighlightIcon}"
+            Route="FormatDateUtilityPage"
+            TextColor="Yellow" />
+
+        <cc:ExtendedShellContent
+            Title="Format Number Utility"
+            ContentTemplate="{x:DataTemplate view:FormatNumberUtilityPage}"
+            Icon="{x:StaticResource FormatListBulletedTypeIcon}"
+            Route="FormatNumberUtilityPage"
+            TextColor="Yellow" />
+    </FlyoutItem>
+    <cc:ExtendedMenuItem
+        Command="{x:Binding BackCommand}"
+        IconImageSource="{x:StaticResource ArrowLeftIcon}"
+        Text="Back" />
+    <!--<cc:ExtendedMenuItem
+        Command="{x:Binding InformationCommand}"
+        IconImageSource="{x:StaticResource InformationIcon}"
+        Text="Info" />-->
+    <view:SampleBaseShell.FlyoutFooter>
+        <view:FlyoutFooter />
+    </view:SampleBaseShell.FlyoutFooter>
+</view:SampleBaseShell>

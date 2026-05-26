@@ -1,0 +1,578 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!--<TargetFrameworks>net10.0-android;net10.0-maccatalyst</TargetFrameworks>-->
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+
+		<!-- Note for MacCatalyst:
+		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>LibraryTen.Samples</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>preview</LangVersion>
+		<!-- Display name -->
+		<ApplicationTitle>LibraryTen.Samples</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.libraryten.samples</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+		<WindowsPackageType>MSIX</WindowsPackageType>
+
+		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>-->
+		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>-->
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">27.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#121212" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#121212" BaseSize="456,456" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot10.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <AndroidResource Remove="View\FunctionZero\**" />
+	  <Compile Remove="View\FunctionZero\**" />
+	  <EmbeddedResource Remove="View\FunctionZero\**" />
+	  <MauiCss Remove="View\FunctionZero\**" />
+	  <MauiXaml Remove="View\FunctionZero\**" />
+	  <None Remove="View\FunctionZero\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="AppBuilderExtensions.cs" />
+		<Compile Remove="Services\ServiceHelper.cs" />
+		<Compile Remove="Services\WindowCreator - Copy.cs" />
+		<Compile Remove="Services\WindowCreator.2026.01.09.cs" />
+		<Compile Remove="ViewModel\Authentication\PinSecretViewModel.cs" />
+		<Compile Remove="ViewModel\MainPageVm.cs" />
+		<Compile Remove="View\Authentication\LoginView.xaml.cs" />
+		<Compile Remove="View\Authentication\PinSecretPopUp.xaml.cs" />
+		<Compile Remove="View\Color\SolidColorBrushColor.cs" />
+		<Compile Remove="View\Color\SolidColorBrushesDemo.xaml.cs" />
+		<Compile Remove="View\Converter\Rounding\RoundConverterPage.xaml.cs" />
+		<Compile Remove="View\GeneralRoundConverterPage.xaml.cs" />
+		<Compile Remove="View\Preferences\CurrencySettingView.xaml.cs" />
+		<Compile Remove="View\Theme.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Remove="Resources\Styles\Colors.original.xaml" />
+		<MauiXaml Remove="Resources\Styles\Styles.original.xaml" />
+		<MauiXaml Remove="View\Authentication\LoginView.xaml" />
+		<MauiXaml Remove="View\Authentication\PinSecretPopUp.xaml" />
+		<MauiXaml Remove="View\Color\SolidColorBrushesDemo.xaml" />
+		<MauiXaml Remove="View\Converter\Rounding\RoundConverterPage.xaml" />
+		<MauiXaml Remove="View\GeneralRoundConverterPage.xaml" />
+		<MauiXaml Remove="View\Preferences\CurrencySettingView.xaml" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Datasync.Client" Version="10.0.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.70" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.70" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\MVVMBaseTen\040 Projects\MVVMBaseTen\MVVMBaseTen.csproj" />
+		<ProjectReference Include="..\..\..\Syncfusion\040 Projects\maui\src\Syncfusion.Maui.Toolkit.csproj" />
+		<ProjectReference Include="..\LibraryTen\LibraryTen.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Resources\Strings\AppResources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>AppResources.resx</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Styles\ApplicationColors.xaml.cs">
+			<DependentUpon>ApplicationColors.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Styles\Converter.xaml.cs">
+			<DependentUpon>Converter.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Behaviors\BehaviorGalleryPage.xaml.cs">
+			<DependentUpon>BehaviorGalleryPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Behaviors\EventToCommandPage.xaml.cs">
+			<DependentUpon>EventToCommandPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Behaviors\BehaviorTemplate.xaml.cs">
+			<DependentUpon>BehaviorTemplate.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Color\ColorSamplesGalleryPage.xaml.cs">
+			<DependentUpon>ColorSamplesGalleryPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Color\ThemeColorsPage.xaml.cs">
+			<DependentUpon>ThemeColorsPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Color\SolidColorBrushPage.xaml.cs">
+			<DependentUpon>SolidColorBrushPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Color\_ColorSampleTemplate.xaml.cs">
+			<DependentUpon>_ColorSampleTemplate.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Controls\_SampleTemplate.xaml.cs">
+			<DependentUpon>_SampleTemplate.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Controls\PopoverSample.xaml.cs">
+			<DependentUpon>PopoverSample.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Controls\TemplatedContentView.xaml.cs">
+			<DependentUpon>TemplatedContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Controls\ControlsGalleryPage.xaml.cs">
+			<DependentUpon>ControlsGalleryPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Controls\BottomSheetSample.xaml.cs">
+			<DependentUpon>BottomSheetSample.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Controls\EnumPickerSample.xaml.cs">
+			<DependentUpon>EnumPickerSample.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Controls\MarqueSample.xaml.cs">
+			<DependentUpon>MarqueSample.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\EnumToColorConverterPage.xaml.cs">
+			<DependentUpon>EnumToColorConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\FlaggedEnumToBoolConverterPage.xaml.cs">
+			<DependentUpon>FlaggedEnumToBoolConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\TimeToStringConverterPage.xaml.cs">
+			<DependentUpon>TimeToStringConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\EnumToIntConverterPage.xaml.cs">
+			<DependentUpon>EnumToIntConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\DateToStringConverterPage.xaml.cs">
+			<DependentUpon>DateToStringConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\ListItemToStringConverterPage.xaml.cs">
+			<DependentUpon>ListItemToStringConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\InvertBooleanConverterPage.xaml.cs">
+			<DependentUpon>InvertBooleanConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\EnumToBoolConverterPage.xaml.cs">
+			<DependentUpon>EnumToBoolConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\IsNotEqualConveterPage.xaml.cs">
+			<DependentUpon>IsNotEqualConveterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\IsEqualConveterPage.xaml.cs">
+			<DependentUpon>IsEqualConveterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\CryptographyConverterSamplePage.xaml.cs">
+			<DependentUpon>CryptographyConverterSamplePage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\IndexToArrayItemConverterPage.xaml.cs">
+			<DependentUpon>IndexToArrayItemConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\DebuggerAttachedConverterPage.xaml.cs">
+			<DependentUpon>DebuggerAttachedConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\_ConverterSamplePage.xaml.cs">
+			<DependentUpon>_ConverterSamplePage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\Rounding\GeneralRoundConverterPage3.xaml.cs">
+			<DependentUpon>GeneralRoundConverterPage3.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\Rounding\GeneralRoundConverterPage2.xaml.cs">
+			<DependentUpon>GeneralRoundConverterPage2.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\Rounding\GeneralRoundConverterPage.xaml.cs">
+			<DependentUpon>GeneralRoundConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\Rounding\RoundAnyConverterPage.xaml.cs">
+			<DependentUpon>RoundAnyConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\DoubleToIntConverterPage.xaml.cs">
+			<DependentUpon>DoubleToIntConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\FuncToBindingPage.xaml.cs">
+			<DependentUpon>FuncToBindingPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\BindToFuncConverterPage.xaml.cs">
+			<DependentUpon>BindToFuncConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\CompareConverterPage.xaml.cs">
+			<DependentUpon>CompareConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\ColorsConverterPage.xaml.cs">
+			<DependentUpon>ColorsConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\MultiMathExpressionConverterPage.xaml.cs">
+			<DependentUpon>MultiMathExpressionConverterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\MathExpressionConverter.xaml.cs">
+			<DependentUpon>MathExpressionConverter.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Converter\ConvertersGalleryPage.xaml.cs">
+			<DependentUpon>ConvertersGalleryPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Orientation.Service\DeviceDisplayPage.xaml.cs">
+			<DependentUpon>DeviceDisplayPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Orientation.Service\DeviceOrientationPluginPage.xaml.cs">
+			<DependentUpon>DeviceOrientationPluginPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Orientation.Service\DeviceOrientationServicePage.xaml.cs">
+			<DependentUpon>DeviceOrientationServicePage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Orientation\Orientation.Markup\OrientationMixedExample.xaml.cs">
+			<DependentUpon>OrientationMixedExample.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Orientation\OrientationGalleryPage.xaml.cs">
+			<DependentUpon>OrientationGalleryPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Toolkit\ToolkitGalleryPage.xaml.cs">
+			<DependentUpon>ToolkitGalleryPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Toolkit\SfTimePickerSamplesPage.xaml.cs">
+			<DependentUpon>SfTimePickerSamplesPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\WinUIResourcesTest.xaml.cs">
+			<DependentUpon>WinUIResourcesTest.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\Toolkit\SfColorsPage.xaml.cs">
+			<DependentUpon>SfColorsPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\_Data\ProductsPage.xaml.cs">
+			<DependentUpon>ProductsPage.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Resources\Strings\AppResources.resx">
+			<CustomToolNamespace></CustomToolNamespace>
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>AppResources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Resources\Strings\SP.resx">
+			<CustomToolNamespace>PublicResXFileCodeGenerator</CustomToolNamespace>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Resources\Strings\ToolbarItem.resx">
+			<CustomToolNamespace>PublicResXFileCodeGenerator</CustomToolNamespace>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Resources\Strings\TTP.resx">
+			<CustomToolNamespace>PublicResXFileCodeGenerator</CustomToolNamespace>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Update="Resources\Styles\ApplicationColors.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\Converter.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\FontIcons.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\Styles.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Themes\DarkTheme.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Themes\LightTheme.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Authentication\BiometricAuthenticationView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Behaviors\BehaviorGalleryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Behaviors\EventToCommandPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Behaviors\BehaviorTemplate.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ClockSamplePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Color\ColorSamplesGalleryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Color\ThemeColorsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Color\SolidColorBrushPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Color\_ColorSampleTemplate.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\_SampleTemplate.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\PopoverSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\TemplatedContentView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\ControlsGalleryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\BottomSheetSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\EnumPickerSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\MarqueSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\EnumToColorConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\FlaggedEnumToBoolConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\TimeToStringConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\EnumToIntConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\DateToStringConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\ListItemToStringConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\InvertBooleanConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\EnumToBoolConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\IsNotEqualConveterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\IsEqualConveterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\CryptographyConverterSamplePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\IndexToArrayItemConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\DebuggerAttachedConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\_ConverterSamplePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\Rounding\GeneralRoundConverterPage3.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\Rounding\GeneralRoundConverterPage2.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\Rounding\GeneralRoundConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\Rounding\RoundAnyConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\DoubleToIntConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\FormatUtility\FormatDateUtilityPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\FormatUtility\FormatNumberUtilityPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\FuncToBindingPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\BindToFuncConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\CollectionView\CollectionViewSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\CompareConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\ColorsConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\MultiMathExpressionConverterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\MathExpressionConverter.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\CommunityToolkit\BoolToObjectConverter.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Converter\ConvertersGalleryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\DynamicResourcesSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\Expander\ExpanderSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\ExtendedInputElementsSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\SecureEntryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\HTMLEdit\HTMLEditLocalSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\HTMLEdit\HTMLEditSampleView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation.Service\DeviceDisplayPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation.Service\DeviceOrientationPluginPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation\Orientation.Markup\DisplayOrientationExample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation\Orientation.Markup\OrientationMixedExample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation\Orientation.Markup\OrientationExample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation\Orientation.Markup\PageOrientationExample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation\Orientation.Markup\ViewOrientationExample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation.Service\DeviceOrientationServicePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Orientation\OrientationGalleryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Preferences\CurrencyCollectionView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Preferences\CurrencyModelDetailView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ContentViews\FlyoutFooter.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ContentViews\FlyoutHeader.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ShellContentStyling.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ShellCustomTemplateSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ShellDefaultSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ShellDefaultTemplateSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ShellLockedSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ShellReplaceContentSample.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\ShellSamples\ShellSamples.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\TabView\TabViewSample1.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Controls\TabView\TabViewSample2.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Toolkit\ToolkitGalleryPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Toolkit\SfTimePickerSamplesPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\WinUIResourcesTest.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MainWindow.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\Toolkit\SfColorsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\_Data\ProductsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EditorConfigFiles Remove="C:\Repos\040 MauiNet10\LibraryTen\040 Projects\.editorconfig" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EditorConfigFiles Remove="C:\Repos\040 MauiNet10\LibraryTen\040 Projects\.editorconfig" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiAsset Remove="Resources\Raw\wwwroot\HTMLEdit.V01.html" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiCss Remove="Resources\Raw\wwwroot\styles\app.css" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Resources\Raw\wwwroot\HTMLEdit.V01.html" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Resources\Styles\Generated\" />
+	</ItemGroup>
+
+</Project>

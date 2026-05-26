@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.EntryCellDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="EntryCell Demo">
+    <TableView
+        Margin="12,0"
+        Intent="Form">
+        <TableRoot>
+            <TableSection>
+                <EntryCell
+                    Label="Entry Cell"
+                    Placeholder="Type text here" />
+            </TableSection>
+        </TableRoot>
+    </TableView>
+
+</ContentPage>

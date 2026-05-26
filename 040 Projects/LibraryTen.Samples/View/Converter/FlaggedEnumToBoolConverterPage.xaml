@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.FlaggedEnumToBoolConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="Converter Sample"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <converter:FlaggedEnumToBoolConverter x:Key="FlaggedEnumToBoolConverter" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+    <!--<Label
+        Margin="4"
+        Text="Replace this Label with the content do demonstate the converter" />-->
+    <ScrollView>
+
+
+        <VerticalStackLayout
+            Margin="12"
+            Spacing="12">
+            <Label Text="{x:Binding Description}" />
+
+
+            <Label Text="Checkboxes bound to the flagged enum values in the ViewModel and checked, if it has a specific flag set" />
+            <HorizontalStackLayout>
+                <CheckBox
+                    Grid.Row="0"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={x:StaticResource FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.AllWeek}}" />
+                <Label Text="This Checkbox is bound to the same Property as the following ones, but the Converter is defined as Resource" />
+            </HorizontalStackLayout>
+
+            <Grid
+                ColumnDefinitions="Auto, 1*, Auto, 1*, Auto, 1*"
+                RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
+
+                <CheckBox
+                    Grid.Row="0"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Monday}}" />
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Text="Monday" />
+                <CheckBox
+                    Grid.Row="1"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Tuesday}}" />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Text="Tuesday" />
+
+                <CheckBox
+                    Grid.Row="2"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Wednesday}}" />
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Text="Wednesday" />
+                <CheckBox
+                    Grid.Row="3"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Thursday}}" />
+                <Label
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Text="Thursday" />
+                <CheckBox
+                    Grid.Row="4"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Friday}}" />
+                <Label
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Text="Friday" />
+                <CheckBox
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Saturday}}" />
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    Text="Saturday" />
+
+                <CheckBox
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Sunday}}" />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Text="Sunday" />
+
+                <CheckBox
+                    Grid.Row="3"
+                    Grid.Column="2"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.AllWeek}}" />
+                <Label
+                    Grid.Row="3"
+                    Grid.Column="3"
+                    Text="All Week" />
+                <CheckBox
+                    Grid.Row="4"
+                    Grid.Column="2"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Weekdays}}" />
+                <Label
+                    Grid.Row="4"
+                    Grid.Column="3"
+                    Text="Weekdays" />
+
+                <CheckBox
+                    Grid.Row="5"
+                    Grid.Column="2"
+                    IsChecked="{x:Binding WeekDays,
+                                          Mode=TwoWay,
+                                          Converter={converter:FlaggedEnumToBoolConverter},
+                                          ConverterParameter={x:Static vm:WeekDays.Weekend}}" />
+                <Label
+                    Grid.Row="5"
+                    Grid.Column="3"
+                    Text="Weekend" />
+
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,64 @@
+﻿// <copyright file="RandomItemConverter.cs" company="Behr, Michael">
+// Copyright Behr, Michael.
+// All rights reserved.
+// Use of this code is subject to the terms of our license.
+// See license.txt file in the project root for full license information.
+// </copyright>
+
+namespace LibraryTen.Converter;
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using Microsoft.Maui.Controls;
+
+[ContentProperty(nameof(Items))]
+public class RandomItemConverter : IValueConverter
+{
+    private readonly Random random = new Random();
+
+    private readonly List<object> items = new List<object>();
+    private int index = -1;
+    private readonly Dictionary<object, object> valueToItemSet = new Dictionary<object, object>();
+
+    public IList<object> Items
+    {
+        get
+        {
+            return this.items;
+        }
+    }
+
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (this.items.Count == 0)
+        {
+            return null;
+        }
+
+        if (this.index == -1)
+        {
+            this.index = this.random.Next() % this.items.Count;
+        }
+
+        // object? item;
+        if (value is not null && this.valueToItemSet.TryGetValue(value, out object? item))
+        {
+            return item;
+        }
+
+        this.index++;
+        item = this.items[this.index % this.items.Count];
+        if (value is not null)
+        {
+            this.valueToItemSet[value] = item;
+        }
+
+        return item;
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}

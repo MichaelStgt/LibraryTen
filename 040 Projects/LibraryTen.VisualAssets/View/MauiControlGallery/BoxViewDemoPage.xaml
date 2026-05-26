@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.BoxViewDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="BoxView Demo">
+
+    <BoxView
+        HeightRequest="150"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        WidthRequest="150"
+        Color="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                  Dark={x:StaticResource Primary}}" />
+</ContentPage>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="LibraryTen.Samples.View.FlyoutFooter"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:sys="clr-namespace:System;assembly=netstandard"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View">
+
+    <Border Margin="4">
+        <Grid
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray050},
+                                                Dark={x:StaticResource Gray950}}"
+            ColumnDefinitions="Auto,1*"
+            RowDefinitions="Auto, Auto, 44">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer
+                    x:Name="CloseApplicationGesture"
+                    Tapped="CloseApplicationGesture_Tapped" />
+            </Grid.GestureRecognizers>
+
+            <Label
+                Grid.ColumnSpan="2"
+                Margin="12,0,12,0"
+                FontAttributes="Bold"
+                FontSize="10"
+                HorizontalOptions="Start"
+                Text="Library Shell Samples"
+                TextColor="GhostWhite" />
+            <Label
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                Margin="12,0,12,12"
+                x:DataType="sys:DateTime"
+                FontSize="8"
+                HorizontalOptions="Start"
+                Text="{x:Binding Source={x:Static sys:DateTime.Now},
+                                 StringFormat='{0:MMMM dd, yyyy}'}"
+                TextColor="GhostWhite" />
+            <!--<Image
+                x:Name="FlyoutItemImage"
+                Grid.Row="2"
+                Margin="12,0,12,0"
+                HeightRequest="{x:OnPlatform Android=24,
+                                             iOS=22,
+                                             WinUI=16}"
+                HorizontalOptions="{x:OnPlatform Default=Center,
+                                                 WinUI=Start}"
+                Source="{x:StaticResource ArrowLeftIcon}"
+                VerticalOptions="Center"
+                WidthRequest="{x:OnPlatform Android=24,
+                                            iOS=22,
+                                            WinUI=16}" />-->
+            <Label
+                Grid.Row="2"
+                Grid.Column="1"
+                Margin="12,0,12,0"
+                FontAttributes="Bold"
+                FontSize="10"
+                Text="Close Application"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+        </Grid>
+    </Border>
+</ContentView>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.CryptographyConverterSamplePage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="{x:Binding Title}"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <!--  x  -->
+        <!--  This style overrides the style of the switch to demonstrate the converter, but with a disabled switch in a different style then in Styles.xaml  -->
+
+        <converter:CryptographyConverter x:Key="CryptographyConverter" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout
+        Padding="12"
+        HorizontalOptions="Fill"
+        Spacing="10"
+        VerticalOptions="Fill">
+
+        <!--<Label Text="The InvertedBoolConverter is a converter that allows users to convert a bool value binding to its inverted value." />-->
+        <Label Text="{x:Binding Description}" />
+
+        <Label Text="{x:Binding ClearString}" />
+        <Label Text="{x:Binding ClearString, Converter={x:StaticResource CryptographyConverter}, Mode=TwoWay, ConverterParameter='SampleKey123'}" />
+        <Label Text="{x:Binding ClearString, Converter={x:StaticResource CryptographyConverter}, Mode=OneWay, ConverterParameter='SampleKey123'}" />
+
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="20">
+
+            <Label
+                FontAttributes="Bold"
+                Text="Type a secret below:" />
+
+            <Entry
+                Placeholder="Enter password"
+                Text="{x:Binding EncryptedSecret,
+                                 Converter={StaticResource CryptographyConverter},
+                                 ConverterParameter='MySecretKey'}" />
+
+            <Button
+                Command="{x:Binding ShowSecretCommand}"
+                Text="View Stored (Encrypted) String" />
+
+            <Label
+                Margin="0,20,0,0"
+                Text="Raw View in ViewModel:" />
+            <Label
+                FontSize="Caption"
+                LineBreakMode="CharacterWrap"
+                Text="{x:Binding EncryptedSecret}"
+                TextColor="Gray" />
+
+        </VerticalStackLayout>
+
+        <!--<Label Text="{x:Binding EncryptedString}" />
+        <Label Text="{x:Binding DecryptedString}" />-->
+
+        <!--<Label Text="{x:Binding ClearString, Mode=OneWay, ConverterParameter='SampleKey123'}" />-->
+        <!--<Label Text="{x:Binding EncryptedString}" />
+        <Label Text="{x:Binding EncryptedString, Mode=OneWay, ConverterParameter='SampleKey123'}" />-->
+    </VerticalStackLayout>
+</ContentPage>

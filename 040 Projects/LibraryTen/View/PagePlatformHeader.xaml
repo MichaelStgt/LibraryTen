@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="LibraryTen.Controls.PagePlatformHeader"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:LibraryTen.Controls"
+    xmlns:resources="clr-namespace:LibraryTen.Resources"
+    x:DataType="controls:PagePlatformHeader">
+    <ContentView.Resources>
+        <FontImageSource
+            x:Key="TabletIcon"
+            FontFamily="{x:Static resources:MaterialSymbols.FontFamily}"
+            Glyph="{x:Static resources:MaterialSymbols.Tablet}"
+            Size="{x:TemplateBinding SymbolFontSize}"
+            Color="{x:TemplateBinding TextColor}" />
+        <FontImageSource
+            x:Key="DeskIcon"
+            FontFamily="{x:Static resources:MaterialSymbols.FontFamily}"
+            Glyph="{x:Static resources:MaterialSymbols.Desktop_windows}"
+            Size="{x:TemplateBinding SymbolFontSize}"
+            Color="{x:TemplateBinding TextColor}" />
+        <FontImageSource
+            x:Key="PhoneIcon"
+            FontFamily="{x:Static resources:MaterialSymbols.FontFamily}"
+            Glyph="{x:Static resources:MaterialSymbols.Phone_enabled}"
+            Size="{x:TemplateBinding SymbolFontSize}"
+            Color="{x:TemplateBinding TextColor}" />
+        <!--<FontImageSource
+            x:Key="ArrowDownIcon"
+            FontFamily="{x:Static resources:MaterialSymbols.FontFamily}"
+            Glyph="{x:Static resources:MaterialSymbols.Arrow_circle_down}"
+            Size="{x:TemplateBinding SymbolFontSize}"
+            Color="{x:TemplateBinding TextColor}" />-->
+    </ContentView.Resources>
+    <ContentView.ControlTemplate>
+        <ControlTemplate>
+            <Grid ColumnDefinitions="1*, Auto" RowDefinitions="Auto">
+                <Grid
+                    ColumnDefinitions="Auto, *,*"
+                    IsVisible="{x:TemplateBinding IsHidden}"
+                    RowDefinitions="Auto">
+                    <Image Margin="4,0" Source="{x:OnIdiom Default={x:StaticResource TabletIcon}, Desktop={x:StaticResource DeskIcon}, Phone={x:StaticResource PhoneIcon}}" />
+                    <Label
+                        Grid.Column="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0"
+                        FontSize="{x:TemplateBinding FontSize}"
+                        HorizontalOptions="Fill"
+                        HorizontalTextAlignment="Start"
+                        Text="{x:TemplateBinding Platform}"
+                        TextColor="{x:TemplateBinding TextColor}"
+                        VerticalOptions="Start"
+                        VerticalTextAlignment="Start">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span
+                                    FontSize="{x:TemplateBinding FontSize}"
+                                    Text="{x:TemplateBinding Platform}"
+                                    TextColor="{x:TemplateBinding TextColor}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label
+                        Grid.Column="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0"
+                        HorizontalOptions="End"
+                        HorizontalTextAlignment="End"
+                        VerticalOptions="Start"
+                        VerticalTextAlignment="Start">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span
+                                    FontSize="{x:TemplateBinding FontSize}"
+                                    Text="{x:TemplateBinding InfoName}"
+                                    TextColor="{x:TemplateBinding TextColor}" />
+                                <Span
+                                    FontSize="{x:TemplateBinding FontSize}"
+                                    Text=" "
+                                    TextColor="{x:TemplateBinding TextColor}" />
+                                <Span
+                                    FontSize="{x:TemplateBinding FontSize}"
+                                    Text="{x:TemplateBinding Value}"
+                                    TextColor="{x:TemplateBinding TextColor}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Grid>
+                <ImageButton
+                    Grid.Column="1"
+                    Margin="4,0"
+                    Padding="0"
+                    Aspect="AspectFill"
+                    Background="Transparent"
+                    Command="{x:TemplateBinding HideContentCommand}"
+                    HeightRequest="24"
+                    MaximumWidthRequest="24"
+                    MinimumHeightRequest="0"
+                    MinimumWidthRequest="0">
+                    <ImageButton.Source>
+                        <FontImageSource
+                            FontFamily="{x:Static resources:MaterialSymbols.FontFamily}"
+                            Glyph="{x:Static resources:MaterialSymbols.Arrow_circle_down}"
+                            Size="{x:TemplateBinding SymbolFontSize}"
+                            Color="{x:TemplateBinding TextColor}" />
+                    </ImageButton.Source>
+                </ImageButton>
+            </Grid>
+        </ControlTemplate>
+    </ContentView.ControlTemplate>
+</ContentView>

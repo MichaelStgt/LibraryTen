@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:font="clr-namespace:LibraryTen.VisualAssets.Resources.Generated"
+    xmlns:resources="clr-namespace:LibraryTen.VisualAssets.Resources">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Image
+                Aspect="AspectFit"
+                HeightRequest="185"
+                SemanticProperties.Description="dot net bot in a submarine number ten"
+                Source="dotnet_bot.png" />
+
+            <Label
+                FontFamily="{x:Static font:FontDefinitions.DefaultBoldFontFamily}"
+                SemanticProperties.HeadingLevel="Level1"
+                Style="{x:StaticResource Headline}"
+                Text="Hello, World!" />
+            <Label
+                FontFamily="{x:Static font:FontDefinitions.MaterialSymbolsOutlinedFontFamily}"
+                SemanticProperties.Description="Welcome to dot net Multi platform App User Interface"
+                SemanticProperties.HeadingLevel="Level2"
+                Style="{x:StaticResource SubHeadline}"
+                Text="&#xF0C8;" />
+            <!--  Text="Welcome to &#10;.NET Multi-platform App UI"  -->
+            <Label
+                FontFamily="{x:Static font:FontDefinitions.DefaultThinFontFamily}"
+                SemanticProperties.Description="Welcome to dot net Multi platform App User Interface"
+                SemanticProperties.HeadingLevel="Level2"
+                Style="{x:StaticResource SubHeadline}"
+                Text="Welcome to &#10;.NET Multi-platform App UI" />
+
+            <Button
+                x:Name="CounterBtn"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill"
+                SemanticProperties.Hint="Counts the number of times you click"
+                Text="Click me">
+                <Button.ImageSource>
+                    <FontImageSource
+                        FontFamily="{x:Static font:FontDefinitions.MaterialSymbolsOutlinedFontFamily}"
+                        Glyph="&#xF0C8;"
+                        Size="{x:StaticResource FontImageSize}"
+                        Color="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                                  Dark={x:StaticResource OffBlack}}" />
+                </Button.ImageSource>
+            </Button>
+            <Button
+                x:Name="CounterBtn2"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill"
+                SemanticProperties.Hint="Counts the number of times you click"
+                Text="Click me">
+                <Button.ImageSource>
+                    <FontImageSource
+                        FontFamily="{x:Static font:FontDefinitions.MaterialSymbolsOutlinedFontFamily}"
+                        Glyph="{x:Static resources:MaterialSymbols.More_vert}"
+                        Size="{x:StaticResource FontImageSize}"
+                        Color="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                                  Dark={x:StaticResource OffBlack}}" />
+                </Button.ImageSource>
+            </Button>
+            <Button
+                x:Name="CounterBtnDisabled"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill"
+                IsEnabled="False"
+                SemanticProperties.Hint="Counts the number of times you click"
+                Text="Click me">
+                <Button.ImageSource>
+                    <FontImageSource
+                        FontFamily="{x:Static font:FontDefinitions.MaterialSymbolsOutlinedFontFamily}"
+                        Glyph="{x:Static resources:MaterialSymbols.More_vert}"
+                        Size="{x:StaticResource FontImageSize}"
+                        Color="{x:AppThemeBinding Light={x:StaticResource Gray400},
+                                                  Dark={x:StaticResource Gray500}}" />
+                </Button.ImageSource>
+            </Button>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

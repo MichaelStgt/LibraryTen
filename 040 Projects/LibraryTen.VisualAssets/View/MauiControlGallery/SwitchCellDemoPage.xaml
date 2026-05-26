@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.SwitchCellDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="SwitchCell Demo">
+    <StackLayout>
+        <Label
+            FontAttributes="Bold"
+            FontSize="50"
+            HorizontalOptions="Center"
+            Text="SwitchCell" />
+
+        <TableView
+            Margin="10,0"
+            Intent="Form">
+            <TableRoot>
+                <TableSection>
+                    <SwitchCell Text="Switch Cell" />
+                </TableSection>
+            </TableRoot>
+        </TableView>
+    </StackLayout>
+</ContentPage>

@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.RefreshViewDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:LibraryTen.VisualAssets.Model"
+    xmlns:vm="clr-namespace:LibraryTen.VisualAssets.ViewModel"
+    Title="RefreshView Demo"
+    x:DataType="vm:RefreshViewDemoPageViewModel">
+    <ContentPage.BindingContext>
+        <vm:RefreshViewDemoPageViewModel />
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <DataTemplate
+            x:Key="ColorItemTemplate"
+            x:DataType="models:RefreshItem">
+            <Grid
+                Margin="5"
+                HeightRequest="120"
+                WidthRequest="105">
+                <Border
+                    BackgroundColor="{x:Binding Color}"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill" />
+                <!--
+                    HeightRequest="40"
+                    WidthRequest="40"
+                -->
+                <Label
+                    HorizontalOptions="Center"
+                    Text="{x:Binding Name}"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffBlack}}"
+                    VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </ContentPage.Resources>
+    <StackLayout Margin="10">
+        <Label Text="Pull the items down to refresh the ScrollView." />
+        <Label Text="{x:Binding Items.Count, StringFormat='Number of items: {0}'}" />
+        <RefreshView
+            Command="{x:Binding RefreshCommand}"
+            IsRefreshing="{x:Binding IsRefreshing}"
+            RefreshColor="Teal">
+            <ScrollView>
+                <FlexLayout
+                    AlignContent="Center"
+                    AlignItems="Center"
+                    BindableLayout.ItemTemplate="{x:StaticResource ColorItemTemplate}"
+                    BindableLayout.ItemsSource="{x:Binding Items}"
+                    Direction="Row"
+                    Wrap="Wrap" />
+            </ScrollView>
+        </RefreshView>
+    </StackLayout>
+</ContentPage>

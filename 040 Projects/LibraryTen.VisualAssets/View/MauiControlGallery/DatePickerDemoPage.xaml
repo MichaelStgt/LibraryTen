@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.DatePickerDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="DatePicker Demo"
+    x:DataType="MauiControlSamplesViewModel">
+    <DatePicker
+        Margin="12,0"
+        Date="{x:Binding SelectedDate}"
+        Format="{x:Binding DatePickerFormat}"
+        HorizontalOptions="Center"
+        VerticalOptions="Center" />
+    <!--  Format="D"  -->
+</ContentPage>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="456px" height="456px" version="1.0" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
+viewBox="0 0 456 456"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+ <g id="Ebene_x0020_1">
+   <path fill="#2B357C" stroke="#2B357C" stroke-width="3.13" stroke-linejoin="round" stroke-miterlimit="22.9256" d="M40.8 218.74l55.18 -55.18c6.22,-6.22 16.3,-6.22 22.51,0l55.17 55.18c6.22,6.21 6.22,16.28 0.01,22.5l-55.18 55.18c-6.21,6.21 -16.3,6.21 -22.51,0l-55.18 -55.18c-6.21,-6.21 -6.21,-16.29 0,-22.5z"/>
+   <path fill="#2B357C" stroke="#2B357C" stroke-width="3.13" stroke-linejoin="round" stroke-miterlimit="22.9256" d="M155.07 111.32l55.18 -55.17c6.21,-6.22 16.29,-6.22 22.51,-0.01l55.17 55.18c6.22,6.22 6.21,16.29 0,22.51l-55.18 55.18c-6.21,6.21 -16.29,6.21 -22.5,0l-55.18 -55.18c-6.21,-6.21 -6.21,-16.29 0,-22.51z"/>
+   <polygon fill="#F6931E" points="334.57,138.49 357.6,200.74 419.86,223.78 357.6,246.81 334.57,309.06 311.54,246.81 249.28,223.78 311.54,200.74 "/>
+   <path fill="#2B357C" stroke="#2B357C" stroke-width="3.13" stroke-linejoin="round" stroke-miterlimit="22.9256" d="M150.98 322.18l55.18 -55.18c6.21,-6.22 16.29,-6.22 22.5,-0.01l55.18 55.19c6.22,6.2 6.22,16.28 0,22.5l-55.18 55.18c-6.21,6.21 -16.29,6.21 -22.5,-0.01l-55.18 -55.17c-6.22,-6.22 -6.22,-16.3 0,-22.51z"/>
+ </g>
+</svg>

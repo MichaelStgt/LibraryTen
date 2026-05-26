@@ -1,0 +1,4 @@
+﻿namespace LibraryTen.Samples.View
+{
+
+}

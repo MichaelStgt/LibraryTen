@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.OrientationGalleryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="Orientation Gallery Page"
+    x:DataType="vm:OrientationGalleryViewModel">
+    <!--
+        BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+        Dark={x:StaticResource Gray900}}"
+        Shell.BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+        Dark={x:StaticResource Gray900}}"
+    -->
+    <ContentPage.Resources>
+
+        <!--<Style TargetType="Label">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="{x:Static resources:FontDefinitions.DefaultRegularFontFamily}" />
+            <Setter Property="FontSize" Value="Micro" />
+        </Style>-->
+        <Style
+            BasedOn="{x:StaticResource DefaultBorderStyle}"
+            TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffBlack}}" />
+            <Setter Property="Margin" Value="8,4" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+        <Style
+            x:Key="HeaderLabelStyle"
+            TargetType="Label">
+            <Setter Property="FontFamily" Value="{x:Static resources:FontDefinitions.DefaultBlackFontFamily}" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+        <Style
+            x:Key="TypeLabelStyle"
+            TargetType="Label">
+            <Setter Property="FontFamily" Value="{x:Static resources:FontDefinitions.DefaultBlackFontFamily}" />
+            <Setter Property="FontSize" Value="10" />
+        </Style>
+    </ContentPage.Resources>
+    <!--<VerticalStackLayout>-->
+    <CollectionView
+        Margin="12"
+        ItemsSource="{x:Binding ItemCollection}">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout
+                ItemSpacing="4"
+                Orientation="Vertical" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="model:SampleItem">
+                <Border BackgroundColor="#55222824">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{x:Binding Source={RelativeSource AncestorType={x:Type vm:OrientationGalleryViewModel}},
+                                                Path=PageSelectedCommand}"
+                            CommandParameter="{x:Binding .}" />
+                        <!--  CommandParameter="{x:Binding PageName}"  -->
+                    </Border.GestureRecognizers>
+                    <Grid
+                        ColumnDefinitions="*, Auto"
+                        RowDefinitions="Auto, Auto, Auto">
+                        <Label
+                            Style="{x:StaticResource HeaderLabelStyle}"
+                            Text="{x:Binding Name}" />
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="0,4"
+                            Style="{x:StaticResource TypeLabelStyle}"
+                            Text="{x:Binding TypeName}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="TypeName" />
+                                    <Span Text=" (" />
+                                    <Span Text="{x:Binding TypeName}" />
+                                    <Span Text=")" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            FontSize="Micro"
+                            Text="{x:Binding Description}" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+    <!--<Border>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{x:Binding PageSelectedCommand}"
+                    CommandParameter="BoolToObjectConverterPage" />
+            </Border.GestureRecognizers>
+            <Grid RowDefinitions="Auto, Auto">
+                <Label
+                    Style="{x:StaticResource HeaderLabelStyle}"
+                    Text="BoolToObjectConverter" />
+
+                <Label
+                    Grid.Row="1"
+                    Text="A converter that allows users to convert a bool value binding to a specific object." />
+            </Grid>
+        </Border>-->
+    <!--<Border>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{x:Binding PageSelectedCommand}"
+                    CommandParameter="MathExpressionConverterPage" />
+            </Border.GestureRecognizers>
+            <Grid RowDefinitions="Auto, Auto">
+                <Label
+                    Style="{x:StaticResource HeaderLabelStyle}"
+                    Text="MathExpressionConverter" />
+                <Label
+                    Grid.Row="1"
+                    Text="A converter that allows users to calculate an expression at runtime." />
+            </Grid>
+        </Border>-->
+    <!--<Border>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{x:Binding PageSelectedCommand}"
+                    CommandParameter="MultiMathExpressionConverterPage" />
+            </Border.GestureRecognizers>
+            <Grid RowDefinitions="Auto, Auto">
+                <Label
+                    Style="{x:StaticResource HeaderLabelStyle}"
+                    Text="MultiMathExpressionConverter" />
+                <Label
+                    Grid.Row="1"
+                    Text="A converter that allows users to calculate multiple math expressions at runtime." />
+            </Grid>
+        </Border>-->
+    <!--<Border>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{x:Binding PageSelectedCommand}"
+                    CommandParameter="ColorsConverterPage" />
+            </Border.GestureRecognizers>
+            <Grid RowDefinitions="Auto, Auto">
+                <Label
+                    Style="{x:StaticResource HeaderLabelStyle}"
+                    Text="ColorsConverter" />
+                <Label
+                    Grid.Row="1"
+                    Text="A group of converters that convert a Color to your strings values (RGB, HEX, HSL, etc)." />
+            </Grid>
+        </Border>-->
+    <!--<Border>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{x:Binding PageSelectedCommand}"
+                    CommandParameter="CompareConverterPage" />
+            </Border.GestureRecognizers>
+            <Grid RowDefinitions="Auto, Auto">
+                <Label
+                    Style="{x:StaticResource HeaderLabelStyle}"
+                    Text="CompareConverter" />
+                <Label
+                    Grid.Row="1"
+                    Text="A converter that compares two IComparable objects and returns a boolean value or one of two specified objects." />
+            </Grid>
+        </Border>-->
+    <!--<Border>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{x:Binding PageSelectedCommand}"
+                    CommandParameter="BindToFuncConverterPage" />
+            </Border.GestureRecognizers>
+            <Grid RowDefinitions="Auto, Auto">
+                <Label
+                    Style="{x:StaticResource HeaderLabelStyle}"
+                    Text="BindToFuncConverter" />
+                <Label
+                    Grid.Row="1"
+                    Text="How to bind to functions from XAML in .NET MAUI." />
+            </Grid>
+        </Border>-->
+    <!--<Border>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{x:Binding PageSelectedCommand}"
+                    CommandParameter="DoubleToIntConverterPage" />
+            </Border.GestureRecognizers>
+            <Grid RowDefinitions="Auto, Auto, Auto">
+                <Label
+                    Style="{x:StaticResource HeaderLabelStyle}"
+                    Text="DoubleToIntConverter / RoundConverter" />
+                <Label
+                    Grid.Row="1"
+                    Text="DoubleToIntConverter: A converter that allows users to convert an incoming double value to an int." />
+                <Label
+                    Grid.Row="2"
+                    Text="RoundConverter: A converter that allows users to round an incoming double value to a roundes value with the given Decimal Places." />
+            </Grid>
+        </Border>-->
+    <!--</VerticalStackLayout>-->
+</ContentPage>

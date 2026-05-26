@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.ContentViewDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ContentView Demo">
+
+    <ContentView
+        Margin="10"
+        Padding="25"
+        BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                            Dark={x:StaticResource Primary}}"
+        HorizontalOptions="Fill"
+        VerticalOptions="Fill">
+        <Label
+            Text="The ContentView (colored Primary or PrimaryDark in this example) might not seem very useful because it can have a single child (in this example a Label) and doesn't do much else. But ContentView is sometimes a convenient way of providing a background color or giving a little margin to its child through its own Padding property."
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                          Dark={x:StaticResource OffWhite}}" />
+    </ContentView>
+
+</ContentPage>

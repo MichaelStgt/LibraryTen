@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/SolutionItems/">
+    <Project Path="../../LibraryTen/040 Projects/LibraryTen.Maui.Generators/LibraryTen.Maui.Generators.csproj" />
+    <Project Path="../../LibraryTen/040 Projects/LibraryTen/LibraryTen.csproj" />
+    <Project Path="../../MVVMBaseTen/040 Projects/MVVMBaseTen/MVVMBaseTen.csproj" />
+  </Folder>
+  <Project Path="LibraryTen.VisualAssets/LibraryTen.VisualAssets.csproj" />
+</Solution>

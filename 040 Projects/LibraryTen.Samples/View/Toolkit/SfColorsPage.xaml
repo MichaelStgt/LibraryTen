@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.SfColorsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:button="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:chips="clr-namespace:Syncfusion.Maui.Toolkit.Chips;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    Title="SyncfusionColors">
+    <ContentPage.Resources>
+        <Style x:Key="RemoveForNow" TargetType="button:SfButton">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <RadialGradientBrush Radius="1.5">
+                                            <RadialGradientBrush.GradientStops>
+                                                <GradientStop Offset="0.3" Color="#006600" />
+                                                <GradientStop Offset="1" Color="#21a638" />
+                                            </RadialGradientBrush.GradientStops>
+                                        </RadialGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <RadialGradientBrush Radius="1">
+                                            <RadialGradientBrush.GradientStops>
+                                                <GradientStop Offset="0" Color="#21a638" />
+                                                <GradientStop Offset="1" Color="#44bf55" />
+                                            </RadialGradientBrush.GradientStops>
+                                        </RadialGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="TextColor" Value="{x:StaticResource OffBlack}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="Stroke" Value="Transparent" />
+            <!--<Setter Property="CornerRadius" Value="2"/>-->
+        </Style>
+        <Style x:Key="radialVisualStyle" TargetType="button:SfButton">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <RadialGradientBrush Radius="1.5">
+                                            <RadialGradientBrush.GradientStops>
+                                                <GradientStop Offset="0.3" Color="#DA22FF" />
+                                                <GradientStop Offset="1" Color="#9733EE" />
+                                            </RadialGradientBrush.GradientStops>
+                                        </RadialGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <RadialGradientBrush Radius="1">
+                                            <RadialGradientBrush.GradientStops>
+                                                <GradientStop Offset="0" Color="#DA22FF" />
+                                                <GradientStop Offset="1" Color="#9733EE" />
+                                            </RadialGradientBrush.GradientStops>
+                                        </RadialGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+            <Setter Property="WidthRequest" Value="152" />
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="Stroke" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="2" />
+        </Style>
+        <Style x:Key="linearVisualStyle" TargetType="button:SfButton">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0,1">
+                                            <LinearGradientBrush.GradientStops>
+                                                <GradientStop Offset="0" Color="#8B60FF" />
+                                                <GradientStop Offset="1" Color="#543999" />
+                                            </LinearGradientBrush.GradientStops>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0,1">
+                                            <LinearGradientBrush.GradientStops>
+                                                <GradientStop Offset="0" Color="#543999" />
+                                                <GradientStop Offset="1" Color="#8B60FF" />
+                                            </LinearGradientBrush.GradientStops>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+            <Setter Property="WidthRequest" Value="152" />
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="Stroke" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="2" />
+        </Style>
+        <Style x:Key="sfButtonStyle" TargetType="button:SfButton">
+            <Setter Property="WidthRequest" Value="152" />
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="Stroke" Value="Transparent" />
+            <!--<Setter Property="CornerRadius" Value="2"/>-->
+        </Style>
+    </ContentPage.Resources>
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Welcome to .NET MAUI!"
+            VerticalOptions="Center" />
+        <!--<chips:SfChipGroup>-->
+        <Button
+            Background="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                           Dark={x:StaticResource Primary}}"
+            CornerRadius="20"
+            Text="Maui Button" />
+        <button:SfButton
+            Margin="8"
+            Background="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                           Dark={x:StaticResource Primary}}"
+            FontFamily="{x:Static resources:FontDefinitions.DefaultMonoRegularFontFamily}"
+            FontSize="{x:StaticResource DefaultFontSize}"
+            HeightRequest="40"
+            Text="Test Text"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                          Dark={x:StaticResource OffWhite}}" />
+        <Grid ColumnDefinitions="1*" RowDefinitions="Auto">
+            <Border
+                Background="Red"
+                HeightRequest="60"
+                VerticalOptions="Center"
+                WidthRequest="80" />
+            <button:SfButton
+                Margin="8"
+                FontFamily="{x:Static resources:FontDefinitions.DefaultMonoRegularFontFamily}"
+                FontSize="{x:StaticResource DefaultFontSize}"
+                HeightRequest="40"
+                IsEnabled="False"
+                Text="Test Disabled"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+        <chips:SfChip Text="Chip one" TextColor="White" />
+        <!--</chips:SfChipGroup>-->
+    </VerticalStackLayout>
+</ContentPage>

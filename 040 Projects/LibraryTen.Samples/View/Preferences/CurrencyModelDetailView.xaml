@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<MVVMBaseView:BasePage
+    x:Class="LibraryTen.Samples.View.CurrencyModelDetailView"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:MVVMBaseView="clr-namespace:MVVMBase.View;assembly=MVVMBaseTen"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:strings="clr-namespace:LibraryTen.Samples.Resources.Strings"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View"
+    xmlns:viewmodel="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="viewmodel:CurrencyModelDetailViewModel">
+    <Shell.TitleView>
+        <Label
+            IsEnabled="False"
+            Style="{x:StaticResource ShellTitleView}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior
+            Command="{x:Binding BackButtonCommand,
+                                Mode=Default}"
+            IconOverride="{x:StaticResource ArrowLeft}"
+            IsVisible="{x:Binding CanGoBack,
+                                  Mode=Default}" />
+    </Shell.BackButtonBehavior>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Command="{x:Binding SaveCommand}"
+            CommandParameter="{x:Binding Item}"
+            IconImageSource="{x:StaticResource SaveIcon}"
+            Order="Primary"
+            Text="{x:Static strings:AppResources.Save}" />
+
+        <ToolbarItem
+            Command="{x:Binding DeleteCommand}"
+            IconImageSource="{x:StaticResource DeleteIcon}"
+            Order="{x:StaticResource ToolbarItemPlacement}"
+            Text="{x:Static strings:AppResources.Delete}" />
+
+        <ToolbarItem
+            Command="{x:Binding CancelCommand}"
+            IconImageSource="{x:StaticResource CancelIcon}"
+            Order="{x:StaticResource ToolbarItemPlacement}"
+            Text="{x:Static strings:AppResources.Cancel}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid
+        Padding="12"
+        ColumnDefinitions="*,*,*,*,*,*,*,*"
+        HorizontalOptions="Fill"
+        RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto,    Auto,Auto, *">
+        <Grid.Resources>
+            <Style TargetType="Label">
+                <Setter Property="LineBreakMode" Value="WordWrap" />
+                <Setter Property="Margin" Value="4,2,4,2" />
+            </Style>
+        </Grid.Resources>
+        <cc:LabeledContentView
+            Title="Priority"
+            Grid.Row="3"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="True">
+            <Entry
+                HorizontalOptions="Fill"
+                Text="{x:Binding Item.Priority}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+
+        <cc:LabeledContentView
+            Title="Entity"
+            Grid.Row="4"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="False">
+            <Entry
+                Grid.Row="2"
+                Text="{x:Binding Item.Entity}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Name"
+            Grid.Row="5"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="False">
+            <Entry
+                Text="{x:Binding Item.Name}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Alphabetic Code"
+            Grid.Row="6"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="False">
+            <Entry
+                Grid.Row="4"
+                Text="{x:Binding Item.AlphabeticCode}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Numeric Code"
+            Grid.Row="7"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="False">
+            <Entry
+                Grid.Row="5"
+                Text="{x:Binding Item.NumericCode}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Symbol"
+            Grid.Row="8"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="False">
+            <Entry
+                Grid.Row="6"
+                Text="{x:Binding Item.Symbol}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Minor Unit"
+            Grid.Row="9"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="False">
+            <Entry
+                Grid.Row="7"
+                Text="{x:Binding Item.MinorUnit}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView
+            Title="Number to Basic"
+            Grid.Row="10"
+            Grid.Column="0"
+            Grid.ColumnSpan="8"
+            ResetContentMargin="False">
+            <Entry
+                Grid.Row="8"
+                Text="{x:Binding Item.NumberToBasic}"
+                VerticalOptions="Center" />
+        </cc:LabeledContentView>
+    </Grid>
+
+</MVVMBaseView:BasePage>

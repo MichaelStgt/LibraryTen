@@ -1,0 +1,64 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Documents/" />
+  <Folder Name="/Documents/LibraryTen.Maui.Generators/">
+    <File Path="../020 Documents/LibraryTen.Maui.Generators/MAUI Automatic Font Management Guide.html" />
+  </Folder>
+  <Folder Name="/Documents/LibraryTen.VisualAssets/" />
+  <Folder Name="/Documents/LibraryTen.VisualAssets/Accessibility/">
+    <File Path="../../LibraryTen.VisualAssets/020 Documents/Accesibility/How To Design For Color Blindness.mhtml" />
+    <File Path="../../LibraryTen.VisualAssets/020 Documents/So gestalten Sie Designs für Farbenblinde.docx" />
+  </Folder>
+  <Folder Name="/Samples/">
+    <Project Path="../../Syncfusion/040 Projects/maui/samples/Gallery/Syncfusion.Maui.ControlsGallery.csproj">
+      <Build Solution="Debug|*" Project="false" />
+      <Deploy Solution="*|Any CPU" />
+      <Deploy Solution="Release|x64" />
+    </Project>
+    <Project Path="../030 Samples/ewerspej/maui-samples-main/MauiSamples/MauiSamples/MauiSamples.csproj">
+      <Build Solution="Debug|Any CPU" Project="false" />
+      <Deploy Solution="*|x64" />
+      <Deploy Solution="Release|Any CPU" />
+    </Project>
+    <Project Path="../030 Samples/Syncfusion/DateTimePickerSample/DateTimePickerSample.csproj">
+      <Deploy Solution="Debug|Any CPU" />
+    </Project>
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <Project Path="../../../011 WinUI/microsoft-ui-xaml-main/src/controls/dev/ComboBox/ComboBox.vcxitems" Id="00523caf-422a-4185-9392-d374b72a019a" />
+    <Project Path="../../../011 WinUI/microsoft-ui-xaml-main/src/controls/dev/CommonStyles/CommonStyles.vcxitems" Id="3a07fa59-c5c1-4b46-8b31-043f9ca91226" />
+    <Project Path="../../Syncfusion/040 Projects/maui/src/Syncfusion.Maui.Toolkit.csproj" />
+    <Project Path="../030 Samples/FunctionZero.ExpressionParserZero-master/Parser/ExpressionParserZero.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="../030 Samples/FunctionZero.Maui.zBind-master/Maui.zBind/Maui.zBind.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Project Path="../../LibraryTen.VisualAssets/040 Projects/LibraryTen.VisualAssets/LibraryTen.VisualAssets.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="../../MVVMBaseTen/040 Projects/MVVMBaseTen/MVVMBaseTen.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Build Solution="Debug|Any CPU" Project="false" />
+  </Project>
+  <Project Path="LibraryTen.LicenseLib/LibraryTen.LicenseLib.csproj" />
+  <Project Path="LibraryTen.LicenseTestApplication/LibraryTen.LicenseTestApplication.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="LibraryTen.LicenseTool/LibraryTen.LicenseTool.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="LibraryTen.Maui.Generators/LibraryTen.Maui.Generators.csproj" Id="a1cadf4b-3b61-46af-9293-aaf67fe65381" />
+  <Project Path="LibraryTen.Samples/LibraryTen.Samples.csproj" Id="34dd6cbf-acdc-4e30-bb14-d0ebdb642704">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="LibraryTen/LibraryTen.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Deploy Solution="*|Any CPU" />
+  </Project>
+</Solution>

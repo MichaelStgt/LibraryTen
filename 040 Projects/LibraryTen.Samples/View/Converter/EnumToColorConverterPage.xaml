@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.EnumToColorConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="Converter Sample"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <!--  x  -->
+        <!--  This style overrides the style of the switch to demonstrate the converter, but with a disabled switch in a different style then in Styles.xaml  -->
+        <!--<converter:InvertBooleanConverter x:Key="InvertedBoolConverter" />-->
+        <!--<converter:EnumToBoolConverter x:Key="MobileConverter">
+            <converter:EnumToBoolConverter.TrueValues>
+                <vm:MyDevicePlatform>Android</vm:MyDevicePlatform>
+                <vm:MyDevicePlatform>iOS</vm:MyDevicePlatform>
+            </converter:EnumToBoolConverter.TrueValues>
+        </converter:EnumToBoolConverter>-->
+        <!--<converter:EnumToBoolConverter x:Key="DesktopConverter">
+            <converter:EnumToBoolConverter.TrueValues>
+                <vm:MyDevicePlatform>MacCatalyst</vm:MyDevicePlatform>
+                <vm:MyDevicePlatform>WinUI</vm:MyDevicePlatform>
+            </converter:EnumToBoolConverter.TrueValues>
+        </converter:EnumToBoolConverter>-->
+        <!--  Converter, that uses parameter  -->
+        <!--<converter:EnumToBoolConverter x:Key="PlatformConverter" />-->
+
+        <converter:EnumToColorConverter
+            x:Key="EnumToColorConverter"
+            DefaultConvertReturnValue="{x:AppThemeBinding Light={x:StaticResource ErrorColor},
+                                                          Dark={x:StaticResource ErrorColor}}"
+            TrueColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                          Dark={x:StaticResource Primary}}">
+            <converter:EnumToColorConverter.TrueValues>
+                <vm:MyDevicePlatform>Android</vm:MyDevicePlatform>
+                <vm:MyDevicePlatform>iOS</vm:MyDevicePlatform>
+            </converter:EnumToColorConverter.TrueValues>
+        </converter:EnumToColorConverter>
+        <converter:EnumToObjectConverter
+            x:Key="EnumToObjectConverter"
+            DefaultConvertReturnValue="This is the Default Convert Return Value"
+            TrueValue="This is the object for the TrueValue">
+            <converter:EnumToObjectConverter.TrueValues>
+                <vm:MyDevicePlatform>Android</vm:MyDevicePlatform>
+                <vm:MyDevicePlatform>iOS</vm:MyDevicePlatform>
+            </converter:EnumToObjectConverter.TrueValues>
+        </converter:EnumToObjectConverter>
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Margin="12" Spacing="12">
+            <Label
+                HorizontalOptions="Center"
+                Text="{x:Binding Description}"
+                TextColor="{x:Binding SelectedPlatform,
+                                      Converter={x:StaticResource EnumToColorConverter}}" />
+
+            <Label Text="👇 Change the Picker value to see the Above Label TextColor and BoxView below change." />
+            <Label Text="{x:Binding SelectedPlatform, Converter={x:StaticResource EnumToObjectConverter}}" />
+
+            <Picker ItemsSource="{x:Binding Platforms}" SelectedItem="{x:Binding SelectedPlatform}" />
+            <Border
+                BackgroundColor="{x:Binding SelectedPlatform,
+                                            Converter={x:StaticResource EnumToColorConverter}}"
+                MinimumHeightRequest="100"
+                MinimumWidthRequest="100" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

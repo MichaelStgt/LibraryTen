@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.ColorsConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="BoolToObjectConverter Sample"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:MathExpressionConverter x:Key="MathExpressionConverter" />
+            <converter:ColorToRgbStringConverter x:Key="ColorToRgbStringConverter" />
+            <converter:ColorToRgbaStringConverter x:Key="ColorToRgbaStringConverter" />
+            <converter:ColorToHexRgbStringConverter x:Key="ColorToHexRgbStringConverter" />
+            <converter:ColorToHexRgbaStringConverter x:Key="ColorToHexRgbaStringConverter" />
+            <converter:ColorToCmykStringConverter x:Key="ColorToCmykStringConverter" />
+            <converter:ColorToCmykaStringConverter x:Key="ColorToCmykaStringConverter" />
+            <converter:ColorToHslStringConverter x:Key="ColorToHslStringConverter" />
+            <converter:ColorToHslaStringConverter x:Key="ColorToHslaStringConverter" />
+            <converter:ColorToPercentBlackKeyConverter x:Key="ColorToPercentBlackKeyConverter" />
+            <converter:ColorToByteAlphaConverter x:Key="ColorToByteAlphaConverter" />
+            <converter:ColorToByteRedConverter x:Key="ColorToByteRedConverter" />
+            <converter:ColorToByteGreenConverter x:Key="ColorToByteGreenConverter" />
+            <converter:ColorToByteBlueConverter x:Key="ColorToByteBlueConverter" />
+            <converter:ColorToPercentCyanConverter x:Key="ColorToPercentCyanConverter" />
+            <converter:ColorToPercentMagentaConverter x:Key="ColorToPercentMagentaConverter" />
+            <converter:ColorToPercentYellowConverter x:Key="ColorToPercentYellowConverter" />
+            <converter:ColorToDegreeHueConverter x:Key="ColorToDegreeHueConverter" />
+            <converter:ColorToBlackOrWhiteConverter x:Key="ColorToBlackOrWhiteConverter" />
+            <converter:ColorToColorForTextConverter x:Key="ColorToColorForTextConverter" />
+            <converter:ColorToGrayScaleColorConverter x:Key="ColorToGrayScaleColorConverter" />
+            <converter:ColorToInverseColorConverter x:Key="ColorToInverseColorConverter" />
+
+            <Style TargetType="Label">
+                <Setter Property="Margin" Value="12,1" />
+            </Style>
+            <Style TargetType="Border">
+                <Setter Property="Margin" Value="12,1" />
+                <Setter Property="Padding" Value="4,2" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="Colors Converter Sample"
+            TextColor="{x:AppThemeBinding Light=Black,
+                                          Dark=White}" />
+    </Shell.TitleView>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="12"
+            x:DataType="{x:Type BoxView}"
+            Spacing="10">
+            <cc:LabeledContentView
+                Title="Choose a color"
+                Grid.Row="1"
+                Stroke="Transparent">
+                <cc:ExtendedPicker
+                    x:Name="ColorPicker"
+                    Margin="0"
+                    BackgroundColor="Transparent"
+                    HorizontalOptions="Fill"
+                    ItemDisplayBinding="{x:Binding Name}"
+                    ItemSelectedCommand="{x:Binding ColorSelectedCommand}"
+                    ItemsSource="{x:Binding ColorCombinationNames}"
+                    SelectedItem="{x:Binding SelectedColorCombination,
+                                             Mode=Default}"
+                    VerticalOptions="Fill" />
+            </cc:LabeledContentView>
+            <Border
+                x:Name="ColorBoxView"
+                Margin="12,4"
+                BackgroundColor="{x:Binding SelectedColor,
+                                            Mode=OneWay}"
+                HeightRequest="100">
+                <Grid
+                    ColumnDefinitions="1*"
+                    RowDefinitions="Auto, Auto">
+                    <!--
+                        Take care about binding the SelectedItem with Mode=Default or any other value than OneWayToSource,
+                        as this would cause a infinite loop;
+                    -->
+                    <!--<cc:LabeledContentView
+                        Title="Choose a color"
+                        Grid.Row="1"
+                        TextColor="{x:Binding Source={x:Reference ColorBoxView},
+                                              Path=BackgroundColor,
+                                              Converter={x:StaticResource ColorToInverseColorConverter}}">
+                        <cc:ExtendedPicker
+                            x:Name="ColorPicker33"
+                            Margin="0"
+                            BackgroundColor="Transparent"
+                            HorizontalOptions="Fill"
+                            ItemDisplayBinding="{x:Binding Name}"
+                            ItemSelectedCommand="{x:Binding ColorSelectedCommand}"
+                            ItemsSource="{x:Binding ColorCombinationNames}"
+                            SelectedItem="{x:Binding SelectedColorCombination,
+                                                     Mode=Default}"
+                            VerticalOptions="Fill" />
+                    </cc:LabeledContentView>-->
+                    <!--<cc:ExtendedPicker
+                        x:Name="ColorPicker22"
+                        Grid.Row="1"
+                        Margin="12,4"
+
+                        BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                            Dark={x:StaticResource Gray900}}"
+                        HorizontalOptions="Start"
+                        ItemSelectedCommand="{x:Binding ColorSelectedCommand}"
+                        ItemsSource="{x:Binding ColorNames}"
+                        SelectedIndex="{x:Binding SelectedColorIndex,
+                                                  Mode=OneWay}"
+                        VerticalOptions="Start" />-->
+                </Grid>
+            </Border>
+
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToRgbStringConverter}, StringFormat='The RGB value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToRgbaStringConverter}, StringFormat='The RGBA value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToHexRgbStringConverter}, StringFormat='The HEX value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToHexRgbaStringConverter}, StringFormat='The HEX RGBa value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToCmykStringConverter}, StringFormat='The CMYK value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToCmykaStringConverter}, StringFormat='The CMYKa value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToHslStringConverter}, StringFormat='The HSL value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToHslaStringConverter}, StringFormat='The HSLa value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToPercentBlackKeyConverter}, StringFormat='The Black key value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToByteAlphaConverter}, StringFormat='The byte alpha value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToByteRedConverter}, StringFormat='The byte red value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToByteGreenConverter}, StringFormat='The byte green value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToByteBlueConverter}, StringFormat='The byte blue value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToPercentCyanConverter}, StringFormat='The Percent Cyan value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToPercentMagentaConverter}, StringFormat='The Percent Magenta value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToPercentYellowConverter}, StringFormat='The Percent Yellow value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToDegreeHueConverter}, StringFormat='The Degree Hue value of selected color is: {0}'}" />
+            <Label Text="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor, Converter={x:StaticResource ColorToBlackOrWhiteConverter}, StringFormat='The color to monochrome black or white?: {0}'}" />
+
+            <Border BackgroundColor="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor}">
+                <Label
+                    Margin="0"
+                    BackgroundColor="{x:Binding Source={x:Reference ColorBoxView},
+                                                Path=BackgroundColor}"
+                    Text="{x:Binding Source={x:Reference ColorBoxView},
+                                     Path=BackgroundColor,
+                                     Converter={x:StaticResource ColorToColorForTextConverter},
+                                     StringFormat='The Color For Text is: {0}'}"
+                    TextColor="{x:Binding Source={x:Reference ColorBoxView},
+                                          Path=BackgroundColor,
+                                          Converter={x:StaticResource ColorToColorForTextConverter}}" />
+            </Border>
+            <Border BackgroundColor="{x:StaticResource Gray800}">
+                <Label
+                    Margin="0"
+                    Text="{x:Binding Source={x:Reference ColorBoxView},
+                                     Path=BackgroundColor,
+                                     Converter={x:StaticResource ColorToGrayScaleColorConverter},
+                                     StringFormat='The color to grayscale is: {0}'}"
+                    TextColor="{x:Binding Source={x:Reference ColorBoxView},
+                                          Path=BackgroundColor,
+                                          Converter={x:StaticResource ColorToGrayScaleColorConverter}}" />
+            </Border>
+            <Border BackgroundColor="{x:Binding Source={x:Reference ColorBoxView}, Path=BackgroundColor}">
+                <Label
+                    Margin="0"
+                    BackgroundColor="{x:Binding Source={x:Reference ColorBoxView},
+                                                Path=BackgroundColor}"
+                    Text="{x:Binding Source={x:Reference ColorBoxView},
+                                     Path=BackgroundColor,
+                                     Converter={x:StaticResource ColorToInverseColorConverter},
+                                     StringFormat='Inverse color is: {0}'}"
+                    TextColor="{x:Binding Source={x:Reference ColorBoxView},
+                                          Path=BackgroundColor,
+                                          Converter={x:StaticResource ColorToInverseColorConverter}}" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,5 @@
+﻿The files
+generic.xaml
+and themeresources.xaml
+are located in the folowing folder:
+C:\Program Files (x86)\Windows Kits\10\DesignTime\CommonConfiguration\Neutral\UAP\10.0.19041.0\Generic

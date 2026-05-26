@@ -1,0 +1,2 @@
+﻿Reimplement the Behavior file from Library to LibraryTen with the same content and create
+the corresponding TestPage with the same content as in Library.Samples.	

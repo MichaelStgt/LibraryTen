@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="LibraryTen.Samples.App"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:syncTheme="clr-namespace:Syncfusion.Maui.Toolkit.Themes;assembly=Syncfusion.Maui.Toolkit">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--<LightTheme />-->
+                <DarkTheme />
+                <!--<ResourceDictionary x:Name="ColorTheme" Source="{x:AppThemeBinding Light=LightTheme, Dark=DarkTheme}" />-->
+                <!--<ResourceDictionary x:Name="Colors" Source="Resources/Styles/ApplicationColors.xaml" />-->
+                <ApplicationColors />
+                <!--<Styles />-->
+                <ResourceDictionary
+                    x:Name="Styles"
+                    Source="Resources/Styles/Styles.xaml" />
+                <ResourceDictionary
+                    x:Name="FontIcons"
+                    Source="Resources/Styles/FontIcons.xaml" />
+                <ResourceDictionary
+                    x:Name="Converter"
+                    Source="Resources/Styles/Converter.xaml" />
+                <syncTheme:SyncfusionThemeResourceDictionary VisualTheme="CustomDarkTheme" />
+                <!--<ResourceDictionary>
+                    <Color x:Key="FlyoutBackground">#ff0000</Color>
+                    <Color x:Key="SfRadialGaugeRangePointerFillColor">LimeGreen</Color>
+                </ResourceDictionary>-->
+                <!--<syncTheme:SyncfusionThemeResourceDictionary VisualTheme="MaterialLight" />-->
+                <!--<syncTheme:SyncfusionThemeResourceDictionary VisualTheme="MaterialDark" />-->
+                <!--<syncTheme:SyncfusionThemeResourceDictionary VisualTheme="CustomDarkTheme" />-->
+                <!--<syncTheme:SyncfusionThemeResourceDictionary VisualTheme="{x:AppThemeBinding Light=syncTheme:MaterialLight, Dark=syncTheme:MaterialDark}" />-->
+
+                <!--<syncTheme:SyncfusionThemeResourceDictionary />-->
+                <!--<ResourceDictionary>
+                -->
+                <!--  The String is the 'Name of the Control' + LayoutTheme  -->
+                <!--
+                    The name of the specific Setting can be found in
+                    ..\Syncfusion\040 Projects\maui\src\Core\Theme\Resources\DefaultTheme.xaml
+                -->
+                <!--
+                    <x:String x:Key="SfTimePickerLayoutTheme">CommonTheme</x:String>
+                    <Color x:Key="SfTimePickerNormalBackground">#121212</Color>
+                    <Color x:Key="SfTimePickerSelectionBackground">#123240</Color>
+
+                    <x:String x:Key="SfTextInputLayoutTheme">CommonTheme</x:String>
+                    <Color x:Key="SfTextInputLayoutStroke">Yellow</Color>
+                    <Color x:Key="SfTextInputLayoutContainerBackground">Pink</Color>
+                </ResourceDictionary>-->
+
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

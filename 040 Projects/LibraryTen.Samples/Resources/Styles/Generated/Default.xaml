@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="Default000">#000000</Color>
+    <Color x:Key="Default010">#0C1419</Color>
+    <Color x:Key="Default020">#192833</Color>
+    <Color x:Key="Default030">#263C4C</Color>
+    <Color x:Key="Default040">#335066</Color>
+    <Color x:Key="Default050">#40647F</Color>
+    <Color x:Key="Default060">#4C7899</Color>
+    <Color x:Key="Default070">#598CB2</Color>
+    <Color x:Key="Default080">#66A0CC</Color>
+    <Color x:Key="Default090">#73B4E5</Color>
+    <Color x:Key="Default100">#80C8FF</Color>
+</ResourceDictionary>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.DateToStringConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:strings="clr-namespace:LibraryTen.Samples.Resources.Strings"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:Name="this"
+    x:DataType="vm:ConverterSampleViewModel">
+    <ContentPage.Resources>
+        <converter:DateToStringConverter x:Key="DateToStringConverter" />
+        <converter:DateToStringConverter
+            x:Key="DateToStringConverter2"
+            CultureInfo="{x:Binding CultureInfo}"
+            DateFormat="{x:Static strings:AppResources.ShortDatePattern}"
+            DefaultConvertReturnValue="Invalid Date" />
+        <converter:BooleanToTextDecorationsConverter x:Key="BooleanToTextDecorationsConverter" DefaultConvertReturnValue="Underline, Strikethrough" />
+        <converter:DateToStringConverter
+            x:Key="ViewModelDateTimeFormat"
+            CultureInfo="{x:Binding CultureInfo}"
+            DateFormat="{x:Binding DateTimePattern}"
+            DefaultConvertReturnValue="Invalid Date" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}"
+            TextDecorations="{x:Binding IsToggled,
+                                        Converter={x:StaticResource BooleanToTextDecorationsConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+
+    <Grid
+        Padding="12"
+        ColumnDefinitions="*, *"
+        ColumnSpacing="12"
+        HorizontalOptions="Fill"
+        RowDefinitions="Auto, Auto, Auto, Auto, Auto,Auto, *, Auto, Auto, *"
+        RowSpacing="12">
+        <Label
+            Grid.ColumnSpan="1"
+            Text="{x:Binding Description}"
+            TextDecorations="{x:Binding IsToggled,
+                                        Converter={converter:BooleanToTextDecorationsConverter DefaultConvertReturnValue='Strikethrough, Underline'}}" />
+        <Picker
+            x:Name="RegionPicker"
+            Grid.Row="1"
+            ItemsSource="{x:Binding Regions}"
+            MinimumHeightRequest="38"
+            SelectedIndexChanged="RegionPicker_SelectedIndexChanged"
+            SelectedItem="{x:Binding SelectedRegion}" />
+        <Picker
+            x:Name="PropertyPicker"
+            Grid.Row="2"
+            SelectedIndexChanged="PropertyPicker_SelectedIndexChanged" />
+        <Label x:Name="FullDateTimePatternLabel" Grid.Row="3" />
+        <ScrollView
+            Grid.Row="0"
+            Grid.RowSpan="5"
+            Grid.Column="1"
+            Orientation="Vertical">
+            <Editor
+                x:Name="DateTimeFormatInfo"
+                Grid.Row="0"
+                Grid.RowSpan="4"
+                Grid.Column="1"
+                AutoSize="Disabled"
+                FontSize="12"
+                VerticalOptions="Start" />
+        </ScrollView>
+
+        <Border
+            Grid.Row="5"
+            Grid.ColumnSpan="2"
+            Padding="0"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                Dark={x:StaticResource Primary}}">
+            <Grid
+                ColumnDefinitions="*,*, *, *, *, *, *"
+                ColumnSpacing="12"
+                RowDefinitions="Auto">
+                <Grid.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+                        <Setter Property="FontSize" Value="10" />
+                        <Setter Property="Margin" Value="8,4,8,4" />
+                        <Setter Property="HorizontalOptions" Value="End" />
+                        <Setter Property="HorizontalTextAlignment" Value="End" />
+                    </Style>
+                </Grid.Resources>
+                <Label
+                    HorizontalOptions="Start"
+                    HorizontalTextAlignment="Start"
+                    Text="Name" />
+                <Label
+                    Grid.Column="1"
+                    MaxLines="2"
+                    Text="BirthDate (converted, without any Property set)" />
+                <Label
+                    Grid.Column="2"
+                    MaxLines="3"
+                    Text="AppResources. ShortDatePattern, Property set once at Page initialization" />
+                <Label Grid.Column="3" Text="AppResources. ShortDatePattern, Property set each time the Date Value is converted" />
+                <Label Grid.Column="4" Text="With StringFormat" />
+
+                <Label Grid.Column="5" Text="ViewModel DateTimeFormat" />
+                <Label Grid.Column="6" Text="BindingContext. DateTimePattern" />
+            </Grid>
+        </Border>
+
+        <CollectionView
+            Grid.Row="6"
+            Grid.ColumnSpan="2"
+            ItemsSource="{x:Binding ItemCollection}"
+            SelectionMode="Single">
+            <!--<CollectionView.Header>
+                The Header is set above the CollectionView to Prevent it scrolls with the Items
+            </CollectionView.Header>-->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:BindingItem">
+                    <Border
+                        Padding="0"
+                        Background="Transparent"
+                        MinimumHeightRequest="60">
+                        <Grid ColumnDefinitions="*,*, *, *, *, *, *" RowDefinitions="Auto">
+                            <Grid.Resources>
+                                <Style TargetType="Label">
+                                    <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                    <Setter Property="Margin" Value="8,4,8,4" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="HorizontalOptions" Value="End" />
+                                    <Setter Property="HorizontalTextAlignment" Value="End" />
+                                </Style>
+                            </Grid.Resources>
+                            <Label
+                                x:Name="NameLabel"
+                                HorizontalOptions="Start"
+                                HorizontalTextAlignment="Start"
+                                Text="{x:Binding Name}" />
+                            <Label
+                                x:Name="DateLabel1"
+                                Grid.Column="1"
+                                Text="{x:Binding BirthDate,
+                                                 Converter={x:StaticResource DateToStringConverter}}" />
+                            <Label
+                                x:Name="DateLabel2"
+                                Grid.Column="2"
+                                Text="{x:Binding BirthDate,
+                                                 Converter={x:StaticResource DateToStringConverter2}}" />
+                            <Label
+                                x:Name="DateLabel3"
+                                Grid.Column="3"
+                                Text="{x:Binding BirthDate,
+                                                 Converter={converter:DateToStringConverter DateFormat={x:Static strings:AppResources.ShortDatePattern}}}" />
+                            <Label
+                                x:Name="DateLabel4"
+                                Grid.Column="4"
+                                Text="{x:Binding BirthDate,
+                                                 StringFormat={x:Static strings:AppResources.StringFormatShortDate}}" />
+
+                            <!--  this one won't update as the DateFormat is set inside the Resources at Page start  -->
+                            <Label
+                                x:Name="DateLabel5"
+                                Grid.Column="5"
+                                Text="{x:Binding BirthDate,
+                                                 Mode=OneWay,
+                                                 Converter={x:StaticResource ViewModelDateTimeFormat}}" />
+                            <Label
+                                x:Name="DateLabel6"
+                                Grid.Column="6"
+                                Text="{x:Binding BirthDate,
+                                                 Mode=OneWay,
+                                                 Converter={converter:DateToStringConverter DateFormat={x:Binding Source={x:Reference this},
+                                                                                                                  Path=BindingContext.DateTimePattern}}}" />
+                        </Grid>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="Background" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="Background" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                        <Setter TargetName="NameLabel" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel1" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel2" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel3" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel4" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel5" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel6" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <!--<VisualState Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Property="Background" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                        <Setter TargetName="NameLabel" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel1" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel2" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel3" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel4" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel5" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel6" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                    </VisualState.Setters>
+                                </VisualState>-->
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="7" Text="Using StringFormat instead of a converter:" />
+        <Border
+            Grid.Row="8"
+            Grid.ColumnSpan="2"
+            Padding="0"
+            BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                Dark={x:StaticResource Primary}}">
+            <Grid ColumnDefinitions="*, *, *, *, *, *" RowDefinitions="Auto">
+                <Grid.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffWhite}}" />
+                        <Setter Property="Margin" Value="8,4,8,4" />
+                        <Setter Property="FontSize" Value="10" />
+                        <Setter Property="HorizontalOptions" Value="End" />
+                        <Setter Property="HorizontalTextAlignment" Value="End" />
+                    </Style>
+                </Grid.Resources>
+                <Label
+                    HorizontalOptions="Start"
+                    HorizontalTextAlignment="Start"
+                    Text="Name" />
+                <Label
+                    Grid.Column="1"
+                    Padding="2"
+                    Text="AppResources. StringFormatShortDate" />
+                <Label
+                    Grid.Column="2"
+                    Padding="2"
+                    Text="AppResources. StringFormatLongDate" />
+                <Label
+                    Grid.Column="3"
+                    Padding="2"
+                    Text="AppResources. StringFormatFullDateTimePattern" />
+                <Label
+                    Grid.Column="4"
+                    Padding="2"
+                    Text="AppResources. StringFormatSortableDate" />
+                <Label
+                    Grid.Column="5"
+                    Padding="2"
+                    Text="AppResources. StringFormatSortableDateTime" />
+
+            </Grid>
+        </Border>
+        <CollectionView
+            Grid.Row="9"
+            Grid.ColumnSpan="2"
+            ItemsSource="{x:Binding ItemCollection}"
+            SelectionMode="Single">
+            <!--<CollectionView.Header>
+                The Header is set above the CollectionView to Prevent it scrolls with the Items
+            </CollectionView.Header>-->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:BindingItem">
+                    <Border
+                        Padding="0"
+                        Background="Transparent"
+                        MinimumHeightRequest="60">
+                        <Grid ColumnDefinitions="*,*, *, *, *, *" RowDefinitions="Auto">
+                            <Grid.Resources>
+                                <Style TargetType="Label">
+                                    <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+                                    <Setter Property="Margin" Value="8,4,8,4" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="HorizontalOptions" Value="End" />
+                                    <Setter Property="HorizontalTextAlignment" Value="End" />
+                                </Style>
+                            </Grid.Resources>
+                            <Label
+                                x:Name="NameLabel2"
+                                HorizontalOptions="Start"
+                                HorizontalTextAlignment="Start"
+                                Text="{x:Binding Name}" />
+                            <Label
+                                x:Name="DateLabel7"
+                                Grid.Column="1"
+                                Text="{x:Binding BirthDate,
+                                                 StringFormat={x:Static strings:AppResources.StringFormatShortDate}}" />
+                            <Label
+                                x:Name="DateLabel8"
+                                Grid.Column="2"
+                                Text="{x:Binding BirthDate,
+                                                 StringFormat={x:Static strings:AppResources.StringFormatLongDate}}" />
+                            <Label
+                                x:Name="DateLabel9"
+                                Grid.Column="3"
+                                Text="{x:Binding BirthDate,
+                                                 StringFormat={x:Static strings:AppResources.StringFormatFullDateTimePattern}}" />
+                            <Label
+                                x:Name="DateLabel10"
+                                Grid.Column="4"
+                                Text="{x:Binding BirthDate,
+                                                 StringFormat={x:Static strings:AppResources.StringFormatSortableDate}}" />
+                            <Label
+                                x:Name="DateLabel11"
+                                Grid.Column="5"
+                                Text="{x:Binding BirthDate,
+                                                 StringFormat={x:Static strings:AppResources.StringFormatSortableDateTime}}" />
+                        </Grid>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="Background" Value="{x:AppThemeBinding Light=Transparent, Dark=Transparent}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="Background" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                        <Setter TargetName="NameLabel2" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel7" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel8" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel9" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel10" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel11" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <!--<VisualState Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Property="Background" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource Primary}}" />
+                                        <Setter TargetName="NameLabel2" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel7" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel8" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel9" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel10" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                        <Setter TargetName="DateLabel11" Property="Label.TextColor" Value="{x:StaticResource OffWhite}" />
+                                    </VisualState.Setters>
+                                </VisualState>-->
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.SolidColorBrushesDemo"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:local="clr-namespace:LibraryTen.Samples"
+    Title="Solid Color Brushes"
+    BackgroundColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                        Dark={x:StaticResource OffBlack}}">
+    <Grid
+        Margin="12"
+        RowDefinitions="Auto, 1*">
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{x:Static local:SolidColorBrushColor.All}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout
+                    ItemSpacing="4"
+                    Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:SolidColorBrushColor">
+                    <Border
+                        BackgroundColor="{x:Binding Color}"
+                        HeightRequest="80">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8">
+                                <!--  x  -->
+                            </RoundRectangle>
+                        </Border.StrokeShape>
+
+                        <Grid
+                            Margin="8,2"
+                            ColumnDefinitions="0.5*, 0.1*">
+                            <Label
+                                Grid.Column="0"
+                                Text="{x:Binding Name}"
+                                TextColor="{x:Binding Color,
+                                                      Converter={converter:ColorToInverseColorConverter}}"
+                                VerticalOptions="Center" />
+                            <Entry
+                                Grid.Column="1"
+                                BackgroundColor="{x:Binding Color}"
+                                Text="{Binding Hex, Mode=TwoWay}"
+                                TextColor="{x:Binding Color,
+                                                      Converter={converter:ColorToInverseColorConverter}}"
+                                VerticalOptions="Center" />
+                            <!--</cc:LabeledContentView>-->
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

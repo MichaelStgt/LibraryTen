@@ -1,0 +1,281 @@
+﻿<maui:MauiWinUIApplication
+    x:Class="LibraryTen.Samples.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maui="using:Microsoft.Maui">
+    <maui:MauiWinUIApplication.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <!--  Region Default COLORS  -->
+                    <Color x:Key="Primary">#12a132</Color>
+                    <!--<Color x:Key="Primary">#bf0000</Color>-->
+                    <Color x:Key="PrimaryTransparent">#aa12a132</Color>
+                    <Color x:Key="Transparent">#00000000</Color>
+                    <Color x:Key="OffBlack">#141414</Color>
+                    <Color x:Key="OffWhite">#f6f6f6</Color>
+                    <Color x:Key="Black">#000000</Color>
+                    <Color x:Key="White">#ffffff</Color>
+                    <Color x:Key="ErrorColor">#b3261e</Color>
+                    <Color x:Key="Yellow">#ffff00</Color>
+                    <Color x:Key="Purple">#542345</Color>
+                    <Color x:Key="Gray050">#f1f1f1</Color>
+                    <Color x:Key="Gray100">#e1e1e1</Color>
+                    <Color x:Key="Gray200">#c8c8c8</Color>
+                    <Color x:Key="Gray300">#aCaCaC</Color>
+                    <Color x:Key="Gray400">#919191</Color>
+                    <Color x:Key="Gray500">#6e6e6e</Color>
+                    <Color x:Key="Gray600">#404040</Color>
+                    <Color x:Key="Gray700">#323232</Color>
+                    <Color x:Key="Gray800">#282828</Color>
+                    <Color x:Key="Gray900">#212121</Color>
+                    <Color x:Key="Gray950">#141414</Color>
+                    <!--  EndRegion Default COLORS  -->
+                    <!--  EndRegion Primary Color Brushes  -->
+                    <!--  Region Checked  -->
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="PrimaryTransparentBrush" Color="{StaticResource PrimaryTransparent}" />
+                    <SolidColorBrush x:Key="TransparentBrush" Color="{StaticResource Transparent}" />
+                    <SolidColorBrush x:Key="SelectionHighlightBrush" Color="{StaticResource Gray600}" />
+
+                    <SolidColorBrush x:Key="ErrorColorBrush" Color="{StaticResource ErrorColor}" />
+                    <SolidColorBrush x:Key="FlyoutBackgroundBrush" Color="{StaticResource OffBlack}" />
+                    <SolidColorBrush x:Key="NormalBorderBrush" Color="{StaticResource Gray800}" />
+                    <SolidColorBrush x:Key="PointerOverBorderBrush" Color="{StaticResource Gray600}" />
+                    <SolidColorBrush x:Key="PressedBorderBrush" Color="{StaticResource Gray500}" />
+                    <SolidColorBrush x:Key="SelectedBackgroundBrush" Color="{StaticResource Gray900}" />
+                    <SolidColorBrush x:Key="DisabledBorderBrush" Color="{StaticResource Gray900}" />
+                    <SolidColorBrush x:Key="FocusedBorderBrush" Color="{StaticResource PrimaryTransparent}" />
+                    <SolidColorBrush x:Key="PointerOverBackgroundBrush" Color="{StaticResource Gray900}" />
+                    <SolidColorBrush x:Key="NormalForegroundBrush" Color="{StaticResource OffWhite}" />
+                    <SolidColorBrush x:Key="ReversedForegroundBrush" Color="{StaticResource OffBlack}" />
+                    <SolidColorBrush x:Key="PointerOverForegroundBrush" Color="{StaticResource OffWhite}" />
+                    <StaticResource x:Key="TimePickerFlyoutPresenterHighlightForegroundColor" ResourceKey="{StaticResource OffBlack}" />
+                    <!--  EndRegion Checked  -->
+                    <!--  Region Primary Color Brushes  -->
+
+
+
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <!--  Region Light COLORS  -->
+                    <Color x:Key="Primary">#216638</Color>
+                    <Color x:Key="PrimaryTransparent">#aa216638</Color>
+                    <Color x:Key="Transparent">#00ffffff</Color>
+                    <Color x:Key="OffBlack">#121212</Color>
+                    <Color x:Key="OffWhite">#f6f6f6</Color>
+                    <Color x:Key="Black">#000000</Color>
+                    <Color x:Key="White">#ffffff</Color>
+                    <Color x:Key="ErrorColor">#b3261e</Color>
+                    <Color x:Key="Yellow">#ffff00</Color>
+                    <Color x:Key="Purple">#542345</Color>
+                    <Color x:Key="Gray050">#f1f1f1</Color>
+                    <Color x:Key="Gray100">#e1e1e1</Color>
+                    <Color x:Key="Gray200">#c8c8c8</Color>
+                    <Color x:Key="Gray300">#aCaCaC</Color>
+                    <Color x:Key="Gray400">#919191</Color>
+                    <Color x:Key="Gray500">#6e6e6e</Color>
+                    <Color x:Key="Gray600">#404040</Color>
+                    <Color x:Key="Gray700">#323232</Color>
+                    <Color x:Key="Gray800">#292929</Color>
+                    <Color x:Key="Gray900">#212121</Color>
+                    <Color x:Key="Gray950">#141414</Color>
+                    <!--  EndRegion Light COLORS  -->
+                    <!--  Region Checked  -->
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="PrimaryTransparentBrush" Color="{StaticResource PrimaryTransparent}" />
+                    <SolidColorBrush x:Key="TransparentBrush" Color="{StaticResource Transparent}" />
+                    <SolidColorBrush x:Key="SelectionHighlightBrush" Color="{StaticResource Gray400}" />
+                    <SolidColorBrush x:Key="ErrorColorBrush" Color="{StaticResource ErrorColor}" />
+                    <SolidColorBrush x:Key="FlyoutBackgroundBrush" Color="{StaticResource OffWhite}" />
+                    <SolidColorBrush x:Key="NormalBorderBrush" Color="{StaticResource Gray200}" />
+                    <SolidColorBrush x:Key="PointerOverBorderBrush" Color="{StaticResource Gray400}" />
+                    <SolidColorBrush x:Key="PressedBorderBrush" Color="{StaticResource Gray500}" />
+                    <SolidColorBrush x:Key="SelectedBackgroundBrush" Color="{StaticResource Gray100}" />
+                    <SolidColorBrush x:Key="DisabledBorderBrush" Color="{StaticResource Gray100}" />
+                    <SolidColorBrush x:Key="FocusedBorderBrush" Color="{StaticResource PrimaryTransparent}" />
+                    <SolidColorBrush x:Key="PointerOverBackgroundBrush" Color="{StaticResource Gray100}" />
+                    <SolidColorBrush x:Key="NormalForegroundBrush" Color="{StaticResource OffBlack}" />
+                    <SolidColorBrush x:Key="ReversedForegroundBrush" Color="{StaticResource OffWhite}" />
+                    <SolidColorBrush x:Key="PointerOverForegroundBrush" Color="{StaticResource OffBlack}" />
+                    <StaticResource x:Key="TimePickerFlyoutPresenterHighlightForegroundColor" ResourceKey="{StaticResource OffWhite}" />
+                    <!--  EndRegion Checked  -->
+                    <!--  Region Primary Color Brushes  -->
+                    <!--  EndRegion Primary Color Brushes  -->
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <!--  Region High Contrast COLORS  -->
+                    <!--<Color x:Key="Primary">#009E73</Color>-->
+                    <Color x:Key="Primary">#0072B2</Color>
+                    <Color x:Key="Transparent">#00000000</Color>
+                    <Color x:Key="Black">#000000</Color>
+                    <Color x:Key="White">#ffffff</Color>
+                    <Color x:Key="OffBlack">#121212</Color>
+                    <Color x:Key="OffWhite">#f6f6f6</Color>
+                    <Color x:Key="ErrorColor">#b3261e</Color>
+                    <Color x:Key="Yellow">#ffff00</Color>
+                    <Color x:Key="Purple">#542345</Color>
+                    <Color x:Key="Gray050">#f1f1f1</Color>
+                    <Color x:Key="Gray100">#e1e1e1</Color>
+                    <Color x:Key="Gray200">#c8c8c8</Color>
+                    <Color x:Key="Gray300">#aCaCaC</Color>
+                    <Color x:Key="Gray400">#919191</Color>
+                    <Color x:Key="Gray500">#6e6e6e</Color>
+                    <Color x:Key="Gray600">#404040</Color>
+                    <Color x:Key="Gray700">#323232</Color>
+                    <Color x:Key="Gray800">#292929</Color>
+                    <Color x:Key="Gray900">#212121</Color>
+                    <Color x:Key="Gray950">#141414</Color>
+                    <!--  EndRegion High Contrast COLORS  -->
+                    <!--  These are the original Brush Resources defined for Hight Contrast  -->
+                    <!--  Region Checked  -->
+
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="PrimaryTransparentBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="TransparentBrush" Color="{StaticResource Transparent}" />
+                    <SolidColorBrush x:Key="SelectionHighlightBrush" Color="{StaticResource Gray500}" />
+                    <SolidColorBrush x:Key="ErrorColorBrush" Color="{StaticResource ErrorColor}" />
+                    <SolidColorBrush x:Key="FlyoutBackgroundBrush" Color="{StaticResource OffWhite}" />
+                    <SolidColorBrush x:Key="NormalBorderBrush" Color="{StaticResource Gray500}" />
+                    <SolidColorBrush x:Key="PointerOverBorderBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="PressedBorderBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="SelectedBackgroundBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="DisabledBorderBrush" Color="{StaticResource Gray200}" />
+                    <SolidColorBrush x:Key="FocusedBorderBrush" Color="{StaticResource Primary}" />
+                    <SolidColorBrush x:Key="PointerOverBackgroundBrush" Color="{StaticResource Gray300}" />
+                    <SolidColorBrush x:Key="NormalForegroundBrush" Color="{StaticResource Gray600}" />
+                    <SolidColorBrush x:Key="ReversedForegroundBrush" Color="{StaticResource OffBlack}" />
+                    <SolidColorBrush x:Key="PointerOverForegroundBrush" Color="{StaticResource OffBlack}" />
+                    <StaticResource x:Key="TimePickerFlyoutPresenterHighlightForegroundColor" ResourceKey="{StaticResource OffBlack}" />
+                    <!--  EndRegion Checked  -->
+                    <!--  Region Primary Color Brushes  -->
+                    <!--  EndRegion Primary Color Brushes  -->
+
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <CornerRadius x:Key="ControlCornerRadius">4,4,4,4</CornerRadius>
+            <!--
+                These resources set the Background of all TextBoxes in different states, but we should
+                set this in the Styles.xaml of the .net Maui App
+            -->
+
+            <!--  Region TextBox Resources  -->
+            <!--  The Border around visual Elements like the TextBox  -->
+            <!--<Thickness x:Key="TextControlBorderThemeThickness">0.5,0.5,0.5,0.5</Thickness>-->
+            <Thickness x:Key="TextControlBorderThemeThickness">1,1,1,1</Thickness>
+            <!--  Region This defines the Border around the TextBox when focused  -->
+            <Thickness x:Key="TextControlBorderThemeThicknessFocused">1,1,1,1</Thickness>
+            <!--<StaticResource
+                x:Key="TextControlBackgroundFocused"
+                ResourceKey="ErrorColorBrush" />-->
+
+            <!--  EndRegion This defines the Border around the TextBox when focused  -->
+
+            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="NormalBorderBrush" />
+
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="PointerOverBorderBrush" />
+            <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="DisabledBorderBrush" />
+
+            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="FocusedBorderBrush" />
+            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="SelectionHighlightBrush" />
+            <!--  EndRegion TextBox Resources  -->
+
+            <!--  Region Date- and TimePicker Resources  -->
+            <Thickness x:Key="TimePickerFlyoutPresenterItemPadding">0,8,0,8</Thickness>
+            <Thickness x:Key="TimePickerHostPadding">0,8,0,8</Thickness>
+            <Thickness x:Key="DatePickerBorderThemeThickness">1,1,1,1</Thickness>
+            <Thickness x:Key="CalendarDatePickerBorderThemeThickness">1,1,1,1</Thickness>
+            <!--  Region This defines the Colors of the ListViewItem  -->
+
+            <CornerRadius x:Key="ListViewItemCornerRadius">2</CornerRadius>
+            <!--<Thickness x:Key="FocusVisualMargin">8</Thickness>-->
+
+            <StaticResource x:Key="ListViewItemBackgroundSelected" ResourceKey="TransparentBrush" />
+
+            <StaticResource x:Key="ListViewItemBackgroundPointerOver" ResourceKey="PointerOverBackgroundBrush" />
+
+            <StaticResource x:Key="ListViewItemSelectionIndicatorBrush" ResourceKey="NormalBorderBrush" />
+
+            <StaticResource x:Key="ListViewItemSelectionIndicatorPointerOverBrush" ResourceKey="PointerOverBorderBrush" />
+            <!--  EndRegion This defines the Colors of the ListViewItem  -->
+            <!--  Region BorderBrushes  -->
+
+            <StaticResource x:Key="TimePickerSpacerFill" ResourceKey="NormalBorderBrush" />
+            <StaticResource x:Key="TimePickerFlyoutPresenterSpacerFill" ResourceKey="NormalBorderBrush" />
+            <StaticResource x:Key="TimePickerFlyoutPresenterBorderBrush" ResourceKey="NormalBorderBrush" />
+            <StaticResource x:Key="TimePickerButtonBorderBrushPointerOver" ResourceKey="PointerOverBorderBrush" />
+            <StaticResource x:Key="TimePickerButtonBorderBrushPressed" ResourceKey="PressedBorderBrush" />
+            <StaticResource x:Key="TimePickerButtonBorderBrushDisabled" ResourceKey="DisabledBorderBrush" />
+
+            <StaticResource x:Key="DatePickerButtonBorderBrush" ResourceKey="PointerOverBorderBrush" />
+            <StaticResource x:Key="DatePickerButtonBorderBrushPointerOver" ResourceKey="PointerOverBorderBrush" />
+            <StaticResource x:Key="CalendarDatePickerBorderBrush" ResourceKey="NormalBorderBrush" />
+            <StaticResource x:Key="CalendarDatePickerBorderBrushPointerOver" ResourceKey="PointerOverBorderBrush" />
+            <StaticResource x:Key="CalendarDatePickerBorderBrushPressed" ResourceKey="PressedBorderBrush" />
+            <StaticResource x:Key="CalendarDatePickerBorderBrushDisabled" ResourceKey="DisabledBorderBrush" />
+
+            <!--  EndRegion BorderBrushes  -->
+            <!--  Region Background, Foreground and Fill Brushes  -->
+            <StaticResource x:Key="TimePickerFlyoutPresenterHighlightFill" ResourceKey="PrimaryBrush" />
+
+            <StaticResource x:Key="TimePickerFlyoutPresenterBackground" ResourceKey="FlyoutBackgroundBrush" />
+
+            <StaticResource x:Key="DatePickerFlyoutPresenterBackground" ResourceKey="FlyoutBackgroundBrush" />
+
+            <StaticResource x:Key="DatePickerButtonBackground" ResourceKey="PrimaryBrush" />
+            <StaticResource x:Key="DateTimePickerFlyoutButtonBackgroundPointerOver" ResourceKey="PointerOverBackgroundBrush" />
+            <StaticResource x:Key="LoopingSelectorUpDownButtonBackground" ResourceKey="PointerOverBackgroundBrush" />
+
+            <StaticResource x:Key="LoopingSelectorUpDownButtonForeground" ResourceKey="NormalForegroundBrush" />
+            <StaticResource x:Key="LoopingSelectorUpDownButtonForegroundPointerOver" ResourceKey="NormalForegroundBrush" />
+            <!--  EndRegion Region Background, Foreground and Fill Brushes  -->
+
+            <!--  EndRegion Date- and TimePicker Resources  -->
+
+            <!--  Region ComboBox (Picker) Resources  -->
+
+            <Thickness x:Key="ComboBoxBorderThemeThickness">1,1,1,1</Thickness>
+
+            <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="NormalBorderBrush" />
+            <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="PointerOverBorderBrush" />
+
+            <StaticResource x:Key="ComboBoxBorderBrushPressed" ResourceKey="PressedBorderBrush" />
+
+            <StaticResource x:Key="ComboBoxBorderBrushDisabled" ResourceKey="DisabledBorderBrush" />
+            <!--  2025.11.24 This is the Selected Item in the ComboBox DropDown  -->
+            <StaticResource x:Key="ComboBoxItemBackgroundSelected" ResourceKey="SelectedBackgroundBrush" />
+
+            <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="FlyoutBackgroundBrush" />
+            <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="NormalBorderBrush" />
+            <StaticResource x:Key="ComboBoxItemPillFillBrush" ResourceKey="PrimaryBrush" />
+            <!--<StaticResource
+                x:Key="ComboBoxItemBackground"
+                ResourceKey="FlyoutBackgroundBrush" />-->
+            <!--  EndRegion ComboBox (Picker) Resources  -->
+
+            <!--  Region CalendarView Resources  -->
+            <StaticResource x:Key="CalendarViewBackground" ResourceKey="FlyoutBackgroundBrush" />
+            <StaticResource x:Key="CalendarViewBorderBrush" ResourceKey="NormalBorderBrush" />
+            <StaticResource x:Key="CalendarViewSelectedForeground" ResourceKey="PrimaryBrush" />
+            <StaticResource x:Key="CalendarViewSelectedBorderBrush" ResourceKey="PrimaryTransparentBrush" />
+
+            <StaticResource x:Key="CalendarViewSelectedHoverForeground" ResourceKey="PrimaryBrush" />
+            <StaticResource x:Key="CalendarViewTodayBackground" ResourceKey="PrimaryBrush" />
+            <StaticResource x:Key="CalendarViewTodayHoverBackground" ResourceKey="PrimaryTransparentBrush" />
+            <StaticResource x:Key="CalendarViewTodayPressedBackground" ResourceKey="PrimaryTransparentBrush" />
+            <StaticResource x:Key="CalendarViewTodayForeground" ResourceKey="ReversedForegroundBrush" />
+            <StaticResource x:Key="CalendarViewBlackoutForeground" ResourceKey="ReversedForegroundBrush" />
+            <!--  The Today Styles, if Today is blacked out  -->
+            <!--<FontWeight x:Key="CalendarViewTodayFontWeight">Bold</FontWeight>-->
+            <StaticResource x:Key="CalendarViewTodayBlackoutBackground" ResourceKey="PrimaryTransparentBrush" />
+
+
+            <!--  New Styles  -->
+            <StaticResource x:Key="CalendarViewSelectedHoverBorderBrush" ResourceKey="PrimaryBrush" />
+
+            <StaticResource x:Key="CalendarViewHoverBorderBrush" ResourceKey="PointerOverBorderBrush" />
+            <!--  EndRegion CalendarView Resources  -->
+        </ResourceDictionary>
+    </maui:MauiWinUIApplication.Resources>
+</maui:MauiWinUIApplication>

@@ -1,0 +1,38 @@
+cd "C:\Repos\040 MauiNet10\LibraryTen"
+
+# Remove wrongly initialized nested repo
+if (Test-Path ".\040 Projects\.git") { Remove-Item ".\040 Projects\.git" -Recurse -Force }
+
+# Create gitignore at the real repo root
+@'
+# Build output
+[Bb]in/
+[Oo]bj/
+**/[Bb]in/
+**/[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Test output
+TestResults/
+'@ | Set-Content ".gitignore"
+
+# Initialize repo at the correct root if needed
+if (-not (Test-Path ".\.git")) { git init }
+
+# If bin/obj were already tracked before, remove them from Git index
+git rm -r --cached . 2>$null
+
+# Re-add using .gitignore rules
+git add .
+git commit -m "Initial commit"
+git branch -M main
+
+# Reset remote if needed
+git remote remove origin 2>$null
+git remote add origin https://github.com/MichaelStgt/LibraryTen.git
+
+git push -u origin main

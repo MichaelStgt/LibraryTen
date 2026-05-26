@@ -1,0 +1,51 @@
+<ContentPage
+    x:Class="LibraryTen.LicenseTool.View.LicensePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodel="clr-namespace:LibraryTen.LicenseTool.ViewModel"
+    x:Name="PageRoot"
+    Title="License Creator"
+    x:DataType="viewmodel:LicensePageViewModel">
+    <Shell.TitleView>
+        <Label
+            LineBreakMode="TailTruncation"
+            MaxLines="1"
+            Style="{x:StaticResource ShellTitleView}"
+            Text="{x:Binding Title,
+                             Source={x:Reference PageRoot}}" />
+    </Shell.TitleView>
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="16">
+        <Entry
+            Placeholder="Customer Name"
+            Text="{x:Binding CustomerName}" />
+
+        <Entry
+            IsPassword="True"
+            Placeholder="Secret Key"
+            Text="{x:Binding SecretKey}" />
+
+        <DatePicker Date="{x:Binding ExpiryDate}" />
+
+        <Button
+            Command="{x:Binding GenerateLicenseCommand}"
+            Text="Generate License" />
+
+        <Label
+            LineBreakMode="WordWrap"
+            Text="{x:Binding StatusMessage}"
+            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                          Dark={x:StaticResource Gray400}}" />
+
+        <HorizontalStackLayout>
+            <Switch
+                IsToggled="{x:Binding UseSaveDialog}"
+                MinimumWidthRequest="0" />
+            <Label
+                Text="Use Save As dialog"
+                VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

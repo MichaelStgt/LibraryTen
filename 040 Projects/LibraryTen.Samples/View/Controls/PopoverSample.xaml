@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.PopoverSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:popover="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ControlsSampleViewModel">
+    <Shell.TitleView>
+        <Label Style="{x:StaticResource TitleLabelStyle}" Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <VerticalStackLayout Spacing="24">
+        <Label Text="{x:Binding Description}" />
+        <Button
+            Grid.Row="1"
+            Grid.Column="1"
+            FontSize="14"
+            HorizontalOptions="Center"
+            Text="Show popover"
+            VerticalOptions="Center">
+            <popover:Popover.AttachedPopover>
+                <popover:Popover x:Name="ButtonPopover" HorizontalOptions="Start">
+                    <Border>
+                        <Grid
+                            Padding="12"
+                            BackgroundColor="{x:AppThemeBinding Dark={x:StaticResource Primary},
+                                                                Light={x:StaticResource PrimaryDark}}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1*" />
+                                <RowDefinition Height="1*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <Label
+                                FontAttributes="Bold"
+                                Text="Star this repo"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                            <Button
+                                x:Name="PopoutButtonButton"
+                                Grid.Row="1"
+                                BackgroundColor="{x:AppThemeBinding Dark={x:StaticResource Gray900},
+                                                                    Light={x:StaticResource Gray050}}"
+                                Clicked="PopoutButtonButton_Clicked"
+                                Text="Click me and look what happens"
+                                TextColor="{x:AppThemeBinding Dark={x:StaticResource OffWhite},
+                                                              Light={x:StaticResource OffBlack}}" />
+                        </Grid>
+                    </Border>
+                </popover:Popover>
+            </popover:Popover.AttachedPopover>
+        </Button>
+        <Label
+            HorizontalOptions="Center"
+            HorizontalTextAlignment="Center"
+            Text="Test">
+            <popover:Popover.AttachedPopover>
+                <popover:Popover x:Name="LabelPopover" HorizontalOptions="End">
+                    <Border>
+                        <Grid
+                            Padding="12"
+                            BackgroundColor="{x:AppThemeBinding Dark={x:StaticResource Primary},
+                                                                Light={x:StaticResource PrimaryDark}}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1*" />
+                                <RowDefinition Height="1*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <Label
+                                FontAttributes="Bold"
+                                Text="I'm Attached to a Label"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                            <Button
+                                x:Name="PopoutLabelButton"
+                                Grid.Row="1"
+                                BackgroundColor="{x:AppThemeBinding Dark={x:StaticResource Gray900},
+                                                                    Light={x:StaticResource Gray050}}"
+                                Clicked="PopoutLabelButton_Clicked"
+                                Text="Click me and look what happens"
+                                TextColor="{x:AppThemeBinding Dark={x:StaticResource OffWhite},
+                                                              Light={x:StaticResource OffBlack}}" />
+                        </Grid>
+                    </Border>
+                </popover:Popover>
+            </popover:Popover.AttachedPopover>
+        </Label>
+
+        <Button
+            x:Name="ContextMenuButton"
+            Grid.Row="1"
+            Grid.Column="1"
+            FontSize="14"
+            HorizontalOptions="Center"
+            Text="Show popover"
+            VerticalOptions="Center">
+            <!--  Command="{x:Binding ShowContextMenuCommand}"  -->
+            <popover:Popover.AttachedPopover>
+                <popover:Popover
+                    x:Name="ContextMenuButtonPopover"
+                    HorizontalOptions="Start"
+                    IsVisible="{x:Binding IsContextButtonVisible,
+                                          Mode=TwoWay}">
+                    <Border>
+                        <Grid
+                            Padding="12"
+                            BackgroundColor="{x:AppThemeBinding Dark={x:StaticResource Gray900},
+                                                                Light={x:StaticResource Gray050}}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1*" />
+                                <RowDefinition Height="1*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <Label
+                                FontAttributes="Bold"
+                                Text="Star this repo"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                            <Button
+                                x:Name="ContextMenuButtonButton"
+                                Grid.Row="1"
+                                BackgroundColor="{x:AppThemeBinding Dark={x:StaticResource Gray800},
+                                                                    Light={x:StaticResource Gray050}}"
+                                Command="{x:Binding HideContextMenuCommand}"
+                                Text="Click me and look what happens"
+                                TextColor="{x:AppThemeBinding Dark={x:StaticResource OffWhite},
+                                                              Light={x:StaticResource OffBlack}}" />
+                        </Grid>
+                    </Border>
+                </popover:Popover>
+            </popover:Popover.AttachedPopover>
+        </Button>
+        <cc:ContextMenuButton
+            FlyoutBackground="{x:AppThemeBinding Dark={x:StaticResource Gray800},
+                                                 Light={x:StaticResource Gray200}}"
+            HorizontalOptions="Center"
+            Text="Test context menu"
+            VerticalOptions="Center">
+            <cc:ContextMenuButton.MenuItems>
+                <cc:ContextMenuItem
+                    Command="{x:Binding FirstContextMenuCommand,
+                                        Mode=Default}"
+                    CommandParameter="{x:Binding .,
+                                                 Mode=Default}"
+                    Text="First Try"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffWhite}}" />
+                <cc:ContextMenuItem
+                    Command="{x:Binding SecondContextMenuCommand,
+                                        Mode=Default}"
+                    Text="Second Try"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffWhite}}" />
+            </cc:ContextMenuButton.MenuItems>
+        </cc:ContextMenuButton>
+        <cc:ContextMenuButton
+            ContentPadding="12,4"
+            FlyoutBackground="{x:AppThemeBinding Dark={x:StaticResource Gray800},
+                                                 Light={x:StaticResource Gray200}}"
+            FlyoutBorderColor="Red"
+            HorizontalOptions="Start"
+            Text="Test context menu"
+            VerticalOptions="Center">
+            <cc:ContextMenuButton.MenuItems>
+                <cc:ContextMenuItem
+                    Command="{x:Binding FirstContextMenuCommand,
+                                        Mode=Default}"
+                    CommandParameter="{x:Binding .,
+                                                 Mode=Default}"
+                    Text="First Try"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffWhite}}" />
+                <cc:ContextMenuItem
+                    Command="{x:Binding SecondContextMenuCommand,
+                                        Mode=Default}"
+                    Text="Second Try"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffWhite}}" />
+            </cc:ContextMenuButton.MenuItems>
+        </cc:ContextMenuButton>
+        <cc:ContextMenuButton
+            FlyoutBackground="{x:AppThemeBinding Dark={x:StaticResource Gray800},
+                                                 Light={x:StaticResource Gray200}}"
+            HorizontalOptions="End"
+            Text="Test context menu"
+            VerticalOptions="Center">
+            <cc:ContextMenuButton.MenuItems>
+                <cc:ContextMenuItem
+                    Command="{x:Binding FirstContextMenuCommand,
+                                        Mode=Default}"
+                    CommandParameter="{x:Binding .,
+                                                 Mode=Default}"
+                    Text="First Try"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffWhite}}" />
+                <cc:ContextMenuItem
+                    Command="{x:Binding SecondContextMenuCommand,
+                                        Mode=Default}"
+                    Text="Second Try"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                                  Dark={x:StaticResource OffWhite}}" />
+            </cc:ContextMenuButton.MenuItems>
+        </cc:ContextMenuButton>
+    </VerticalStackLayout>
+</ContentPage>

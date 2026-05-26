@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.VerticalStackLayoutDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="VerticalStackLayout demo">
+    <VerticalStackLayout
+        Margin="20"
+        HorizontalOptions="Center"
+        Spacing="10"
+        VerticalOptions="Center">
+        <!--<Label Text="VerticalStackLayout"
+               FontSize="50"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />-->
+        <Label Text="Primary colors" />
+        <Rectangle
+            Fill="Red"
+            HeightRequest="30"
+            WidthRequest="300" />
+        <Rectangle
+            Fill="Yellow"
+            HeightRequest="30"
+            WidthRequest="300" />
+        <Rectangle
+            Fill="Blue"
+            HeightRequest="30"
+            WidthRequest="300" />
+        <Label Text="Secondary colors" />
+        <Rectangle
+            Fill="Green"
+            HeightRequest="30"
+            WidthRequest="300" />
+        <Rectangle
+            Fill="Orange"
+            HeightRequest="30"
+            WidthRequest="300" />
+        <Rectangle
+            Fill="Purple"
+            HeightRequest="30"
+            WidthRequest="300" />
+    </VerticalStackLayout>
+</ContentPage>

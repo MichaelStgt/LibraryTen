@@ -1,0 +1,1104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.SimplyfiedControlGalleryView"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:drawable="clr-namespace:LibraryTen.VisualAssets.Drawables"
+    x:DataType="MauiControlSamplesViewModel">
+
+    <ContentPage.Resources>
+        <drawable:GraphicsDrawable x:Key="drawable" />
+        <Style
+            x:Key="ControlDescriptionLabel"
+            TargetType="Label">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Margin" Value="24,8" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:DynamicResource PrimaryAccentColor}}" />
+        </Style>
+        <Style TargetType="StackLayout">
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Spacing" Value="14" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <ControlTemplate x:Key="RadioButtonTemplate">
+            <Border
+                HeightRequest="32"
+                HorizontalOptions="Start"
+                Stroke="Transparent"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="2"
+                VerticalOptions="Start"
+                WidthRequest="180">
+                <Grid
+                    Margin="4"
+                    ColumnDefinitions="Auto, *"
+                    WidthRequest="160">
+                    <Grid
+                        Margin="0,0,8,0"
+                        HeightRequest="24"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start"
+                        WidthRequest="24">
+                        <Ellipse
+                            HeightRequest="24"
+                            HorizontalOptions="Center"
+                            Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                       Dark={x:StaticResource OffWhite}}"
+                            StrokeThickness="1"
+                            VerticalOptions="Center"
+                            WidthRequest="24" />
+
+                        <Ellipse
+                            x:Name="CheckEllipse"
+                            Fill="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                     Dark={x:StaticResource PrimaryAccentColor}}"
+                            HeightRequest="16"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="16" />
+                    </Grid>
+                    <ContentPresenter
+                        Grid.Column="1"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center" />
+                </Grid>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CheckedStates">
+                            <VisualState x:Name="Checked">
+                                <VisualState.Setters>
+                                    <!--<Setter Property="Stroke" Value="#FF3300" />-->
+                                    <Setter TargetName="CheckEllipse" Property="Opacity" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Unchecked">
+                                <VisualState.Setters>
+                                    <!--<Setter Property="BackgroundColor" Value="#F3F2F1" />-->
+                                    <!--<Setter Property="Stroke" Value="#F3F2F1" />-->
+                                    <Setter TargetName="CheckEllipse" Property="Opacity" Value="0" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Border>
+        </ControlTemplate>
+
+        <!--  This would assign the RadioButtonTemplate to all RadioButtons in this page, but for demonstration purposes we will assign it only to some of the RadioButtons in the page.  -->
+        <!--<Style TargetType="RadioButton">
+            <Setter Property="ControlTemplate" Value="{x:StaticResource RadioButtonTemplate}" />
+        </Style>-->
+    </ContentPage.Resources>
+    <ScrollView>
+        <StackLayout>
+            <!--  Region ActivityIndicator  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="ActivityIndicator - Show that the app is busy" />
+            <StackLayout>
+                <ActivityIndicator
+                    IsRunning="{x:Binding IsRunning}"
+                    Color="{x:StaticResource Primary}" />
+                <Button
+                    Command="{x:Binding StartStopCommand}"
+                    Text="Start - Stop" />
+            </StackLayout>
+            <!--  EndRegion ActivityIndicator  -->
+
+            <!--  Region Border  -->
+
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Border - Draw a border or background around a control" />
+
+            <Border
+                Padding="16,8"
+                Background="{x:AppThemeBinding Light={x:StaticResource Primary},
+                                               Dark={x:StaticResource Primary}}"
+                HeightRequest="100"
+                HorizontalOptions="Center"
+                Stroke="{x:StaticResource ErrorColor}"
+                StrokeThickness="1"
+                VerticalOptions="Center"
+                WidthRequest="200">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="40,0,0,40" />
+                </Border.StrokeShape>
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalOptions="Center"
+                    Text=".NET MAUI"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+            </Border>
+            <!--  EndRegion Border  -->
+
+            <!--  Region  BoxView  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="BoxView - Display a colored rectangle" />
+
+
+            <BoxView
+                HeightRequest="150"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                WidthRequest="150"
+                Color="{x:StaticResource Primary}" />
+            <!--  EndRegion  BoxView  -->
+
+            <!--  Region Button  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Button - Initiate a command" />
+            <StackLayout>
+
+                <Button
+                    BorderWidth="1"
+                    Command="{x:Binding CountCommand}"
+                    HorizontalOptions="Center"
+                    Text="Click Me!"
+                    VerticalOptions="Center" />
+                <Label
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    Text="{x:Binding CounterText}"
+                    VerticalOptions="Center" />
+
+            </StackLayout>
+            <!--  EndRegion Button  -->
+
+            <!--  Region CarouselView - Not in this Page, as here we do only display simple controls  -->
+
+            <!--<StackLayout >
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="CarouselView - Present data in a carousel layout" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type CarouselViewDemoPage}"
+                    Text="CarouselView" />
+            </StackLayout>-->
+            <!--  EndRegion CarouselView  -->
+
+            <!--  Region CheckBox  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="CheckBox (bool) - Select a Boolean value" />
+            <VerticalStackLayout Spacing="0">
+
+                <CheckBox
+                    x:Name="CheckboxSample"
+                    HorizontalOptions="Center"
+                    IsChecked="{x:Binding IsRunning}"
+                    VerticalOptions="Start" />
+
+                <Label
+                    HorizontalOptions="Center"
+                    Text="CheckBox is now False"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                  Dark={x:StaticResource PrimaryAccentColor}}"
+                    VerticalOptions="Start">
+                    <Label.Triggers>
+                        <DataTrigger
+                            x:DataType="CheckBox"
+                            Binding="{x:Binding Source={x:Reference CheckboxSample},
+                                                Path=IsChecked}"
+                            TargetType="Label"
+                            Value="True">
+                            <Setter Property="Text" Value="CheckBox is now True" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </VerticalStackLayout>
+            <!--  EndRegion CheckBox  -->
+
+            <!--  Region CollectionView  -->
+            <!--<StackLayout >
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="CollectionView - Select from a list of data items" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type CollectionViewDemoPage}"
+                    Text="CollectionView" />
+            </StackLayout>-->
+            <!--  EndRegion CollectionView  -->
+
+            <!--  Region ContentPage  -->
+            <!--<StackLayout >
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="ContentPage - Present a normal page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type ContentPageDemoPage}"
+                    Text="ContentPage" />
+            </StackLayout>-->
+            <!--  EndRegion ContentPage  -->
+
+            <!--  Region ContentView  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="ContentView - Host a single child" />
+            <!--<StackLayout>-->
+            <ContentView
+                Margin="10"
+                Padding="25"
+                BackgroundColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                    Dark={x:StaticResource Primary}}"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill">
+                <Label
+                    Text="The ContentView (colored Primary in this example) might not seem very useful because it can have a single child (in this example a Label) and doesn't do much else. But ContentView is sometimes a convenient way of providing a background color or giving a little margin to its child through its own Padding property."
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource OffWhite},
+                                                  Dark={x:StaticResource OffWhite}}" />
+            </ContentView>
+
+            <!--  EndRegion ContentView  -->
+
+            <!--  Region DatePicker  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="DatePicker - Select a date" />
+            <DatePicker
+                Margin="12,0"
+                Format="D"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+            <!--  EndRegion DatePicker  -->
+
+            <!--  Region Editor  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Editor (multiple lines) - Edit a body of text" />
+            <Editor
+                Margin="48,4"
+                Text="{x:Binding EditorSampleText}"
+                VerticalOptions="Fill" />
+
+            <!--  EndRegion Editor  -->
+
+            <!--  Region Ellipse  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Ellipse - Display an ellipse or circle" />
+            <StackLayout>
+
+                <Ellipse
+                    Fill="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                             Dark={x:StaticResource PrimaryAccentColor}}"
+                    HeightRequest="50"
+                    HorizontalOptions="Center"
+                    WidthRequest="150" />
+                <Ellipse
+                    HeightRequest="150"
+                    HorizontalOptions="Center"
+                    Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                               Dark={x:StaticResource PrimaryAccentColor}}"
+                    StrokeThickness="1"
+                    WidthRequest="150" />
+            </StackLayout>
+            <!--  EndRegion Ellipse  -->
+
+            <!--  Region Entry  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Entry (single line) - Edit a single line of text" />
+            <VerticalStackLayout
+                Margin="24,4"
+                Padding="24"
+                HorizontalOptions="Fill"
+                Spacing="4">
+                <Entry
+                    HorizontalOptions="Fill"
+                    Keyboard="Email"
+                    Placeholder="Enter email address"
+                    VerticalOptions="Center" />
+                <Entry
+                    IsPassword="True"
+                    Keyboard="Text"
+                    Placeholder="Enter password"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    Keyboard="Telephone"
+                    Placeholder="Enter phone number"
+                    VerticalOptions="Center" />
+                <Entry
+                    Keyboard="Numeric"
+                    Placeholder="Enter a number"
+                    VerticalOptions="Center" />
+            </VerticalStackLayout>
+            <!--  EndRegion Entry  -->
+
+            <!--  Region EntryCell  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="EntryCell - Display an Entry in a ListView or TableView" />
+                <TableView
+                    Margin="12,0"
+                    Intent="Form">
+                    <TableRoot>
+                        <TableSection>
+                            <EntryCell
+                                Label="Entry Cell"
+                                Placeholder="Type text here" />
+                        </TableSection>
+                    </TableRoot>
+                </TableView>
+            </StackLayout>-->
+            <!--  EndRegion EntryCell  -->
+
+            <!--  Region FlexLayout  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="FlexLayout - Arrange children in a stack or a wrapped stack" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type FlexLayoutDemoPage}"
+                    Text="FlexLayout" />
+            </StackLayout>-->
+            <!--  EndRegion FlexLayout  -->
+
+            <!--  Region FlyoutPage  -->
+            <!--<StackLayout>
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="FlyoutPage - Present two pages with a list and an item" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type FlyoutPageDemoPage}"
+                    Text="FlyoutPage" />
+            </StackLayout>-->
+            <!--  EndRegion FlyoutPage  -->
+
+            <!--  Region GraphicsView  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="GraphicsView - Draw 2D graphics on a canvas" />
+            <!--<StackLayout>-->
+
+            <GraphicsView
+                Drawable="{x:StaticResource drawable}"
+                HeightRequest="200"
+                WidthRequest="200" />
+
+            <!--  EndRegion GraphicsView  -->
+
+            <!--  Region Grid  -->
+            <!--<StackLayout>
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="Grid - Arrange children in a grid" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type GridDemoPage}"
+                    Text="Grid" />
+            </StackLayout>-->
+            <!--  EndRegion Grid  -->
+
+            <!--  Region HorizontalStackLayout  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="HorizontalStackLayout - Arrange children in a horizontal stack" />
+            <!--<StackLayout>-->
+            <!--<Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type HorizontalStackLayoutDemoPage}"
+                    Text="HorizontalStackLayout" />-->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="12">
+                <Rectangle
+                    Fill="Red"
+                    HeightRequest="30"
+                    WidthRequest="30" />
+                <Label
+                    FontSize="20"
+                    Text="Red" />
+                <Rectangle
+                    Fill="Green"
+                    HeightRequest="30"
+                    WidthRequest="30" />
+                <Label
+                    FontSize="20"
+                    Text="Green" />
+                <Rectangle
+                    Fill="Blue"
+                    HeightRequest="30"
+                    WidthRequest="30" />
+                <Label
+                    FontSize="20"
+                    Text="Blue" />
+            </HorizontalStackLayout>
+
+            <!--  EndRegion HorizontalStackLayout  -->
+
+            <!--  Region ImageButton  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="ImageButton - Initiate a command" />
+            <StackLayout>
+
+                <ImageButton
+                    Background="Transparent"
+                    Command="{x:Binding CountCommand}"
+                    HorizontalOptions="Center"
+                    Source="dotnet_bot.png"
+                    VerticalOptions="Center" />
+                <!--  Clicked="OnImageButtonClicked"  -->
+                <Label
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    Text="{x:Binding CounterText}"
+                    VerticalOptions="Center" />
+            </StackLayout>
+            <!--  EndRegion ImageButton  -->
+
+            <!--  Region ImageCell  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="ImageCell - Display a bitmap in a ListView or TableView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type ImageCellDemoPage}"
+                    Text="ImageCell" />
+                <TableView
+                    Margin="12,0"
+                    Intent="Form">
+                    <TableRoot>
+                        <TableSection>
+                            <ImageCell
+                                Detail="This is some detail text"
+                                ImageSource="icon.png"
+                                Text="This is an ImageCell" />
+                        </TableSection>
+                    </TableRoot>
+                </TableView>
+            </StackLayout>-->
+            <!--  EndRegion ImageCell  -->
+
+            <!--  Region Image  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Image - Display a bitmap" />
+            <!--<StackLayout>-->
+            <!--<Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type ImageDemoPage}"
+                    Text="Image" />-->
+            <Image
+                HeightRequest="200"
+                HorizontalOptions="Center"
+                Source="https://aka.ms/campus.jpg"
+                ToolTipProperties.Text="Click on the Image to View this image full size in a separate page"
+                VerticalOptions="Start"
+                WidthRequest="300">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{x:Binding NavigateCommand}"
+                        CommandParameter="{x:Type ImageDemoPage}">
+                        <!--  x  -->
+                    </TapGestureRecognizer>
+                </Image.GestureRecognizers>
+            </Image>
+
+            <!--  EndRegion Image  -->
+
+            <!--  Region IndicatorView  -->
+            <!--<StackLayout>
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="IndicatorView - Display indicators for each item in a CarouselView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type IndicatorViewDemoPage}"
+                    Text="IndicatorView" />
+            </StackLayout>-->
+            <!--  EndRegion IndicatorView  -->
+
+            <!--  Region Label  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Label - Display a text string" />
+            <!--<StackLayout>-->
+
+            <Label
+                Margin="24,4"
+                Text=".NET Multi-platform App UI (.NET MAUI) is a cross-platform natively backed UI toolkit abstraction that allows developers to easily create user interfaces that can be shared across Android, iOS, macOS,and Windows."
+                VerticalOptions="Fill" />
+
+            <!--  EndRegion Label  -->
+
+            <!--  Region Line  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Line - Display a line" />
+            <!--<StackLayout>-->
+            <Line
+                HorizontalOptions="Center"
+                Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                           Dark={x:StaticResource PrimaryAccentColor}}"
+                X1="40"
+                X2="0"
+                Y1="0"
+                Y2="120" />
+
+            <!--  EndRegion Line  -->
+
+            <!--  Region ListView  -->
+            <!--<StackLayout>
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="ListView - Select from a list of data items" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type ListViewDemoPage}"
+                    Text="ListView" />
+            </StackLayout>-->
+
+            <!--  NavigationPage  -->
+            <!--<StackLayout>
+                <Label Style="{x:StaticResource ControlDescriptionLabel}" Text="NavigationPage - Present a navigatable page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type NavigationPageDemoPage}"
+                    Text="NavigationPage" />
+            </StackLayout>-->
+            <!--  EndRegion ListView  -->
+
+            <!--  Region Path  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Path - Display curves and complex shapes" />
+            <!--<StackLayout>-->
+            <Path
+                Aspect="Uniform"
+                Data="M13.9,16.2                     L32,16.2 32,31.9 13.9,30.1Z                     M0,16.2                     L11.9,16.2 11.9,29.9 0,28.6Z                     M11.9,2                     L11.9,14.2 0,14.2 0,3.3Z                     M32,0                     L32,14.2 13.9,14.2 13.9,1.8Z"
+                HeightRequest="100"
+                HorizontalOptions="Center"
+                Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                           Dark={x:StaticResource PrimaryAccentColor}}"
+                WidthRequest="100" />
+
+            <!--  EndRegion Path  -->
+
+            <!--  Region Picker  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Picker - Select from a list of text items" />
+            <StackLayout>
+                <Picker
+                    Title="Color"
+                    Margin="12,0"
+                    SelectedIndexChanged="OnPickerSelectedIndexChanged"
+                    VerticalOptions="Center">
+                    <Picker.Items>
+                        <x:String>Aqua</x:String>
+                        <x:String>Black</x:String>
+                        <x:String>Blue</x:String>
+                        <x:String>Fuchsia</x:String>
+                        <x:String>Gray</x:String>
+                        <x:String>Green</x:String>
+                        <x:String>Lime</x:String>
+                        <x:String>Maroon</x:String>
+                        <x:String>Navy</x:String>
+                        <x:String>Olive</x:String>
+                        <x:String>Purple</x:String>
+                        <x:String>Red</x:String>
+                        <x:String>Silver</x:String>
+                        <x:String>Teal</x:String>
+                        <x:String>White</x:String>
+                        <x:String>Yellow</x:String>
+                    </Picker.Items>
+                </Picker>
+                <BoxView
+                    x:Name="BoxViewSample"
+                    HeightRequest="150"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Fill"
+                    WidthRequest="150" />
+            </StackLayout>
+            <!--  EndRegion Picker  -->
+
+            <!--  Region Polygon  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Polygon - Display a polygon" />
+            <!--<StackLayout>-->
+            <Polygon
+                Fill="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                         Dark={x:StaticResource PrimaryAccentColor}}"
+                HorizontalOptions="Center"
+                Points="0 48, 0 144, 96 150, 100 0, 192 0, 192 96, 50 96, 48 192, 150 200 144 48"
+                Stroke="{x:StaticResource ErrorColor}"
+                StrokeThickness="1" />
+
+            <!--  EndRegion Polygon  -->
+
+            <!--  Region Polyline  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Polyline - Display a series of connected straight lines" />
+            <StackLayout>
+
+                <Polyline
+                    HorizontalOptions="Center"
+                    Points="0,0 10,30, 15,0 18,60 23,30 35,30 40,0 43,60 48,30 100,30"
+                    Stroke="Red" />
+                <!--  this is a sample for a square 'Polyline'  -->
+                <!--  The pairs are starting - at x,y, ending at x,y  -->
+                <Polyline
+                    HorizontalOptions="Center"
+                    Points="0,0 30,0, 30,30, 30,30 , 30,30, 0,30, 0,0 , 0,0"
+                    Stroke="Red" />
+                <Grid
+                    ColumnDefinitions="1*"
+                    RowDefinitions="1*">
+                    <Polyline
+                        HorizontalOptions="Center"
+                        Points="0,0 30,0, 30,30, 30,30"
+                        Stroke="Red" />
+                    <Polyline
+                        HorizontalOptions="Center"
+                        Points="30,30, 0,30, 0,0 , 0,0"
+                        Stroke="Yellow" />
+                </Grid>
+
+            </StackLayout>
+            <!--  EndRegion Polyline  -->
+
+            <!--  Region ProgressBar  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="ProgressBar - Show the progress of a program task" />
+            <!--<StackLayout>-->
+
+            <ProgressBar
+                x:Name="progressBar"
+                Margin="24,0"
+                HorizontalOptions="Fill"
+                VerticalOptions="Center" />
+
+
+
+            <!--  EndRegion ProgressBar  -->
+
+            <!--  Region RadioButton  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="RadioButton" />
+            <StackLayout
+                Margin="48,4"
+                HorizontalOptions="Fill">
+
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    HorizontalOptions="Fill"
+                    RadioButtonGroup.GroupName="{x:Binding GroupName}"
+                    RadioButtonGroup.SelectedValue="{x:Binding SelectedValue}">
+                    <!--  RadioButtonGroup.GroupName="colors"  -->
+                    <Label
+                        HorizontalOptions="Start"
+                        Text="This sample is using the Control Template from the Page resources"
+                        TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                      Dark={x:StaticResource PrimaryAccentColor}}"
+                        VerticalOptions="Start" />
+                    <Label
+                        HorizontalOptions="Start"
+                        Text="What's your favorite color?"
+                        TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                      Dark={x:StaticResource PrimaryAccentColor}}"
+                        VerticalOptions="Start" />
+                    <RadioButton
+                        Content="Red"
+                        ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+                        Value="Red" />
+                    <RadioButton
+                        Content="Green"
+                        ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+                        Value="Green" />
+                    <RadioButton
+                        Content="Blue"
+                        ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+                        Value="Blue" />
+                    <!--<RadioButton
+                        Content="Other"
+                        ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+
+                        Value="Other" />-->
+                    <!--<Label x:Name="colorsLabel" Text="You have chosen:" />-->
+                    <Label
+                        x:Name="xyzSampleLabel"
+                        TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                      Dark={x:StaticResource PrimaryAccentColor}}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="You have chosen: " />
+                                <Span
+                                    Text="{x:Binding SelectedValue}"
+                                    TextColor="AliceBlue" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </StackLayout>
+                <!--<Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type RadioButtonDemoPage}"
+                    Text="RadioButton" />-->
+                <!--<Label Text="What's your favorite color?" />
+                <RadioButton
+                    CheckedChanged="OnColorsRadioButtonCheckedChanged"
+                    Content="Red"
+                    GroupName="colors"
+                    TextColor="Red" />
+                <RadioButton
+                    CheckedChanged="OnColorsRadioButtonCheckedChanged"
+                    Content="Green"
+                    GroupName="colors"
+                    TextColor="Green" />
+                <RadioButton
+                    CheckedChanged="OnColorsRadioButtonCheckedChanged"
+                    Content="Blue"
+                    GroupName="colors"
+                    TextColor="Blue" />
+                <Label x:Name="colorLabel" Text="You have chosen:" />-->
+
+                <Label
+                    HorizontalOptions="Start"
+                    Text="What's your favorite fruit?"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                  Dark={x:StaticResource PrimaryAccentColor}}" />
+                <RadioButton
+                    CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+                    Content="Apple"
+                    GroupName="fruits" />
+                <RadioButton
+                    CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+                    Content="Banana"
+                    GroupName="fruits" />
+                <RadioButton
+                    CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+                    Content="Pineapple"
+                    GroupName="fruits" />
+                <!--<RadioButton
+                    CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+                    Content="Other"
+                    GroupName="fruits" />-->
+                <Label
+                    x:Name="fruitLabel"
+                    Text="You have chosen:" />
+            </StackLayout>
+            <!--  EndRegion RadioButton  -->
+
+            <!--  Region Rectangle  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Rectangle - Display a rectangle or square" />
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="12">
+                <Rectangle
+                    Fill="Red"
+                    HeightRequest="50"
+                    HorizontalOptions="Center"
+                    WidthRequest="150" />
+                <Rectangle
+                    HeightRequest="150"
+                    HorizontalOptions="Center"
+                    Stroke="Red"
+                    StrokeThickness="4"
+                    WidthRequest="150" />
+            </HorizontalStackLayout>
+            <!--  EndRegion Rectangle  -->
+
+            <!--  Region RefreshView  -->
+            <!--<Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="RefreshView - Initiate a command" />-->
+            <!--<StackLayout>
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type RefreshViewDemoPage}"
+                    Text="RefreshView" />
+            </StackLayout>-->
+            <!--  EndRegion RefreshView  -->
+
+            <!--  Region RelativeLayout  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="RelativeLayout - Arrange children relative to each other" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type RelativeLayoutDemoPage}"
+                    Text="RelativeLayout" />
+            </StackLayout>-->
+            <!--  EndRegion RelativeLayout  -->
+
+            <!--  Region ScrollView  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="ScrollView - Scroll an item too large for the page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type ScrollViewDemoPage}"
+                    Text="ScrollView" />
+            </StackLayout>-->
+            <!--  EndRegion ScrollView  -->
+
+            <!--  Region SearchBar  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="SearchBar - Initiate a search" />
+            <StackLayout>
+
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type SearchBarDemoPage}"
+                    Text="SearchBar" />
+            </StackLayout>
+            <!--  EndRegion SearchBar  -->
+
+            <!--  Region Slider  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Slider (double) - Select a number from a continuous range" />
+            <StackLayout
+                Margin="24,4"
+                HorizontalOptions="Fill">
+                <Slider
+                    x:Name="slider"
+                    Maximum="100"
+                    Minimum="0"
+                    VerticalOptions="Start" />
+
+                <Label
+                    x:DataType="Slider"
+                    HorizontalOptions="Center"
+                    Text="{x:Binding Source={x:Reference slider},
+                                     Path=Value,
+                                     StringFormat='Slider value is {0:F1}'}"
+                    VerticalOptions="Start" />
+            </StackLayout>
+            <!--  EndRegion Slider  -->
+
+            <!--  Region StackLayout  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="StackLayout - Arrange children in a stack" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type StackLayoutDemoPage}"
+                    Text="StackLayout" />
+            </StackLayout>-->
+            <!--  EndRegion StackLayout  -->
+
+            <!--  Region Stepper  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Stepper (double) - Select a number from discrete increments" />
+            <HorizontalStackLayout
+                Margin="24,4"
+                HorizontalOptions="Center">
+                <Stepper
+                    x:Name="StepperSample"
+                    HorizontalOptions="Center"
+                    Increment="0.1"
+                    Maximum="10"
+                    Minimum="0"
+                    VerticalOptions="Center"
+                    Value="5.0" />
+                <Entry
+                    Margin="12,0"
+                    x:DataType="Stepper"
+                    HorizontalOptions="Fill"
+                    IsVisible="False"
+                    Text="{x:Binding Source={x:Reference StepperSample},
+                                     Path=Value,
+                                     StringFormat='Stepper value is {0:F1}'}"
+                    VerticalOptions="Center" />
+                <Label
+                    Margin="12,0"
+                    x:DataType="Stepper"
+                    HorizontalOptions="Center"
+                    Text="{x:Binding Source={x:Reference StepperSample},
+                                     Path=Value,
+                                     StringFormat='Stepper value is {0:F1}'}"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                  Dark={x:DynamicResource PrimaryAccentColor}}"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <!--  EndRegion Stepper  -->
+
+            <!--  Region SwipeView  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="SwipeView - Initiate a command" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type SwipeViewDemoPage}"
+                    Text="SwipeView" />
+            </StackLayout>-->
+            <!--  EndRegion SwipeView  -->
+
+            <!--  Region SwitchCell  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="SwitchCell - Display a Switch in a ListView or TableView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type SwitchCellDemoPage}"
+                    Text="SwitchCell" />
+                <TableView
+                    Margin="12,0"
+                    Intent="Form">
+                    <TableRoot>
+                        <TableSection>
+                            <SwitchCell Text="Switch Cell" />
+                        </TableSection>
+                    </TableRoot>
+                </TableView>
+            </StackLayout>-->
+            <!--  EndRegion SwitchCell  -->
+
+            <!--  Region Switch  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="Switch (bool) - Select a Boolean value" />
+            <StackLayout>
+                <Switch
+                    x:Name="switch"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+
+                <Label
+                    BackgroundColor="Transparent"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    Text="Switch is now False"
+                    VerticalOptions="Center">
+                    <Label.Triggers>
+                        <DataTrigger
+                            x:DataType="Switch"
+                            Binding="{x:Binding Source={x:Reference switch},
+                                                Path=IsToggled}"
+                            TargetType="Label"
+                            Value="True">
+                            <Setter Property="Text" Value="Switch is now True" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </StackLayout>
+            <!--  EndRegion Switch  -->
+
+            <!--  Region TabbedPage  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="TabbedPage - Present a page with tabs" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type TabbedPageDemoPage}"
+                    Text="TabbedPage" />
+            </StackLayout>-->
+            <!--  EndRegion TabbedPage  -->
+
+            <!--  Region TableView for a form  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="TableView for a form - Show a table suitable for a form" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type TableViewFormDemoPage}"
+                    Text="TableView for a form" />
+            </StackLayout>-->
+            <!--  EndRegion TableView for a form  -->
+
+            <!--  Region TableView for a menu  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="TableView for a menu - Show a table suitable for a menu" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type TableViewMenuDemoPage}"
+                    Text="TableView for a menu" />
+            </StackLayout>-->
+            <!--  EndRegion TableView for a menu  -->
+
+            <!--  Region TextCell  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="TextCell - Display text in a ListView or TableView" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type TextCellDemoPage}"
+                    Text="TextCell" />
+            </StackLayout>-->
+            <!--  EndRegion TextCell  -->
+
+            <!--  Region TimePicker  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="TimePicker - Select a time" />
+            <TimePicker
+                Margin="12,0"
+                Format="T"
+                HorizontalOptions="Center"
+                VerticalOptions="Start" />
+            <!--  EndRegion TimePicker  -->
+
+            <!--  Region VerticalStackLayout  -->
+            <Label
+                Style="{x:StaticResource ControlDescriptionLabel}"
+                Text="VerticalStackLayout - Arrange children in a vertical stack" />
+
+            <VerticalStackLayout
+                Margin="20"
+                HorizontalOptions="Center"
+                Spacing="12"
+                VerticalOptions="Center">
+                <Label Text="Primary colors" />
+                <Rectangle
+                    Fill="Red"
+                    HeightRequest="30"
+                    WidthRequest="300" />
+                <Rectangle
+                    Fill="Yellow"
+                    HeightRequest="30"
+                    WidthRequest="300" />
+                <Rectangle
+                    Fill="Blue"
+                    HeightRequest="30"
+                    WidthRequest="300" />
+                <Label Text="Secondary colors" />
+                <Rectangle
+                    Fill="Green"
+                    HeightRequest="30"
+                    WidthRequest="300" />
+                <Rectangle
+                    Fill="Orange"
+                    HeightRequest="30"
+                    WidthRequest="300" />
+                <Rectangle
+                    Fill="Purple"
+                    HeightRequest="30"
+                    WidthRequest="300" />
+            </VerticalStackLayout>
+            <!--  EndRegion VerticalStackLayout  -->
+
+            <!--  Region WebView  -->
+            <!--<StackLayout>
+                <Label
+                    Style="{x:StaticResource ControlDescriptionLabel}"
+                    Text="WebView - Display a Web page" />
+                <Button
+                    Command="{x:Binding NavigateCommand}"
+                    CommandParameter="{x:Type WebViewDemoPage}"
+                    Text="WebView" />
+            </StackLayout>-->
+            <!--  EndRegion WebView  -->
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

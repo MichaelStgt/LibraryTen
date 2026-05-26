@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.WinUIResourcesTest"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:local="clr-namespace:LibraryTen.Samples.View"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    x:DataType="local:WinUIResourcesTest">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="12"
+            Spacing="12">
+            <!--  Title="Test the Time Picker"  -->
+            <cc:LabeledContentView BoundProperty="{x:Binding Time}">
+                <TimePicker
+                    Margin="4"
+                    Format="HH:mm"
+                    HorizontalOptions="Center"
+                    MinimumHeightRequest="{x:StaticResource ElementMinimumHeightRequest}"
+                    MinimumWidthRequest="44"
+                    Time="{x:Binding Time}"
+                    VerticalOptions="Fill" />
+                <!--  Time="23:30"  -->
+            </cc:LabeledContentView>
+            <!--  Title="Test the Disable Time Picker"  -->
+            <cc:LabeledContentView BoundPropertyName="Time">
+                <TimePicker
+                    Margin="4"
+                    Format="HH:mm"
+                    HorizontalOptions="Center"
+                    IsEnabled="False"
+                    MinimumHeightRequest="{x:StaticResource ElementMinimumHeightRequest}"
+                    MinimumWidthRequest="44"
+                    Time="{x:Binding Time}"
+                    VerticalOptions="Fill" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Date Picker">
+                <DatePicker
+                    Grid.Row="3"
+                    Margin="4"
+                    Date="2025.11.20"
+                    Format="YYYY.mm.dd"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Test the Disabled Date Picker">
+                <DatePicker
+                    Grid.Row="3"
+                    Margin="4"
+                    Date="2025.11.20"
+                    Format="YYYY.mm.dd"
+                    HorizontalOptions="Fill"
+                    IsEnabled="False"
+                    VerticalOptions="Fill" />
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Test the Picker">
+                <Picker
+                    x:Name="MainPicker"
+                    Grid.Row="1"
+                    Margin="4"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Baboon</x:String>
+                            <x:String>Capuchin Monkey</x:String>
+                            <x:String>Blue Monkey</x:String>
+                            <x:String>Squirrel Monkey</x:String>
+                            <x:String>Golden Lion Tamarin</x:String>
+                            <x:String>Howler Monkey</x:String>
+                            <x:String>Japanese Macaque</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </cc:LabeledContentView>
+            <cc:LabeledContentView Title="Test the Disabled Picker">
+                <Picker
+                    x:Name="MainPickerDisabled"
+                    Grid.Row="1"
+                    Margin="4"
+                    HorizontalOptions="Fill"
+                    IsEnabled="False"
+                    VerticalOptions="Center">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Baboon</x:String>
+                            <x:String>Capuchin Monkey</x:String>
+                            <x:String>Blue Monkey</x:String>
+                            <x:String>Squirrel Monkey</x:String>
+                            <x:String>Golden Lion Tamarin</x:String>
+                            <x:String>Howler Monkey</x:String>
+                            <x:String>Japanese Macaque</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </cc:LabeledContentView>
+            <cc:LabeledContentView
+                Title="Test the Labeled ContentView as well as the Entry Items"
+                ContentBackground="Transparent"
+                Stroke="Transparent">
+                <Grid
+                    ColumnDefinitions="1*"
+                    RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto"
+                    RowSpacing="12">
+                    <Entry Text="This is a Test, if the InputElement Border or Underline is removed" />
+                    <cc:ExtendedEntry
+                        Grid.Row="1"
+                        IsEnabled="False"
+                        Text="Disabled ExtendedEntry" />
+                    <cc:ExtendedEntry
+                        Grid.Row="2"
+                        Margin="1"
+                        Background="{x:StaticResource ErrorColor}"
+                        Text="ExtendedEntry with a Solid Color Brush (ErrorColor)"
+                        TextColor="Black" />
+                    <cc:ExtendedEntry
+                        Grid.Row="3"
+                        Background="{x:StaticResource ErrorColor}"
+                        IsEnabled="False"
+                        Text="ExtendedEntry with a Solid Color Brush (ErrorColor), but disabled"
+                        TextColor="Black" />
+                    <cc:ExtendedEntry
+                        Grid.Row="4"
+                        Background="{x:StaticResource GreenGradientBrush}"
+                        Text="ExtendedEntry with a Gradient Brush" />
+                    <cc:ExtendedEntry
+                        Grid.Row="5"
+                        Background="{x:DynamicResource GrayLightGradientBrush}"
+                        Text="ExtendedEntry with a Gradient Brush"
+                        TextColor="Black" />
+                    <cc:ExtendedEntry
+                        Grid.Row="6"
+                        Background="{x:DynamicResource GrayDarkGradientBrush}"
+                        Text="ExtendedEntry with a Gradient Brush" />
+
+                </Grid>
+            </cc:LabeledContentView>
+
+            <cc:LabeledContentView Title="Test the Picker Handler">
+                <Grid
+                    ColumnDefinitions="1*"
+                    RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+                    <Picker
+                        x:Name="Picker"
+                        Background="{x:StaticResource GreenGradientBrush}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Baboon</x:String>
+                                <x:String>Capuchin Monkey</x:String>
+                                <x:String>Blue Monkey</x:String>
+                                <x:String>Squirrel Monkey</x:String>
+                                <x:String>Golden Lion Tamarin</x:String>
+                                <x:String>Howler Monkey</x:String>
+                                <x:String>Japanese Macaque</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Picker
+                        x:Name="Picker2"
+                        Grid.Row="1"
+                        HorizontalOptions="Fill">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Baboon</x:String>
+                                <x:String>Capuchin Monkey</x:String>
+                                <x:String>Blue Monkey</x:String>
+                                <x:String>Squirrel Monkey</x:String>
+                                <x:String>Golden Lion Tamarin</x:String>
+                                <x:String>Howler Monkey</x:String>
+                                <x:String>Japanese Macaque</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                </Grid>
+            </cc:LabeledContentView>
+            <Button
+                x:Name="CounterBtn"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Center"
+                SemanticProperties.Hint="Counts the number of times you click"
+                Text="Click me" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

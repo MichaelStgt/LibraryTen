@@ -1,0 +1,551 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!--<TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>-->
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>LibraryTen.VisualAssets</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>LibraryTen.VisualAssets</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.libraryten.visualassets</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+		<WindowsPackageType>None</WindowsPackageType>
+
+		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>-->
+		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>-->
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">27.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#121212" />
+		<!--<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\geminiappiconfg.svg" Color="#121212" />-->
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#121212" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Include="Resources\Images\Monkeys\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<!--<ItemGroup>
+		<None Include="@(IconFontDefinition)" Pack="true" PackagePath="buildTransitive/Fonts/%(FileName)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="IconFont.Maui.SourceGenerator" Version="1.4.0" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+	</ItemGroup>-->
+
+	<!-- Steps to use the Auto Generated Font Entries -->
+
+	<!-- Step 1: Add Project Reference (exactly like this including the OutputItemType="Analyzer" ReferenceOutputAssembly="false") -->
+	<Import Project="IconFont.props" />
+	<!-- Project References -->
+	<ItemGroup>
+		<None Include="IconFont.props" Pack="true" PackagePath="build" />
+		<None Include="IconFont.props" Pack="true" PackagePath="build/IconFont.Maui.FluentIcons.props" />
+		<ProjectReference Include="..\..\..\LibraryTen\040 Projects\LibraryTen.Maui.Generators\LibraryTen.Maui.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="..\..\..\LibraryTen\040 Projects\LibraryTen\LibraryTen.csproj" />
+		<ProjectReference Include="..\..\..\MVVMBaseTen\040 Projects\MVVMBaseTen\MVVMBaseTen.csproj" />
+		<!--<ProjectReference Include="..\..\030 Samples\IconFont.Maui.FluentIcons-main\src\IconFont.Maui.FluentIcons\IconFont.Maui.FluentIcons.csproj" />-->
+
+	</ItemGroup>
+	<!-- Step 2: Include all Folders containing Font Files. Set the individal Build Action to "MauiFont", but remove every entry here where the file 
+	is added by VS -->
+	<ItemGroup>
+		<MauiFont Include="Resources\Fonts\*" />
+		<MauiFont Include="Resources\Fonts\MaterialSymbols\*" />
+	</ItemGroup>
+
+	<!-- Step 3: Import the LibraryTen.Maui.Generators.targets, VS indentifies the Font Files as source to generate 
+	into FontDefinions.g.cs -->
+	<Import Project="..\..\..\LibraryTen\040 Projects\LibraryTen.Maui.Generators\build\LibraryTen.Maui.Generators.targets" />
+
+	<!-- Step 4: Set the Properties which Fonts to use as Default, which FontWeight to load and what Property to strip -->
+	<PropertyGroup>
+		<FontDefaultName>Roboto</FontDefaultName>
+		<FontGenSuffix>Resources</FontGenSuffix>
+		<FontGenFilter>Bold,Regular,Medium,Thin,Icons,Brands,</FontGenFilter>
+		<FontGenStripWords>Regular,-</FontGenStripWords>
+	</PropertyGroup>
+
+	<!-- Step 5: Define the Settings to include in the generated FontDefinitions file -->
+	<ItemGroup>
+		<CompilerVisibleProperty Include="FontDefaultName" />
+		<CompilerVisibleProperty Include="RootNamespace" />
+		<CompilerVisibleProperty Include="FontGenSuffix" />
+		<CompilerVisibleProperty Include="FontGenFilter" />
+		<CompilerVisibleProperty Include="FontGenStripWords" />
+	</ItemGroup>
+
+	<!-- Step 6: Comment or remove any entry to include Font Files as Additional Files -->
+	<!--<ItemGroup>
+		<AdditionalFiles Include="Resources\Fonts\MaterialDesignIcons.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\MaterialSymbols\MaterialSymbolsOutlinedBold.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\MaterialSymbols\MaterialSymbolsOutlinedExtraLight.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\MaterialSymbols\MaterialSymbolsOutlinedLight.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\MaterialSymbols\MaterialSymbolsOutlinedMedium.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\MaterialSymbols\MaterialSymbolsOutlinedRegular.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\MaterialSymbols\MaterialSymbolsOutlinedSemiBold.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\MaterialSymbols\MaterialSymbolsOutlinedThin.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoBlack.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoBold.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoExtraBold.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoMedium.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoMonoBold.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoMonoMedium.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoMonoRegular.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoMonoThin.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoRegular.ttf" />
+		<AdditionalFiles Include="Resources\Fonts\RobotoThin.ttf" />
+	</ItemGroup>-->
+	<ItemGroup>
+		<AndroidResource Remove="_Archive\**" />
+		<Compile Remove="_Archive\**" />
+		<EmbeddedResource Remove="_Archive\**" />
+		<MauiCss Remove="_Archive\**" />
+		<MauiXaml Remove="_Archive\**" />
+		<None Remove="_Archive\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="Helpers\ExtensionMethods\StringExtensions.cs" />
+		<Compile Remove="Resources\FontDefinitions.cs" />
+		<Compile Remove="Resources\MaterialDesignIcons.cs" />
+		<Compile Remove="Resources\Styles\ApplicationColors.Save.xaml.cs" />
+		<Compile Remove="ViewModel\BaseViewModel.cs" />
+		<Compile Remove="View\MauiControlGallery\MainPage.xaml.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Remove="Platforms\Windows\Theme\generic.fromproject.xaml" />
+		<MauiXaml Remove="Platforms\Windows\Theme\generic.xaml" />
+		<MauiXaml Remove="Platforms\Windows\Theme\themeresources.xaml" />
+		<MauiXaml Remove="Resources\Styles\ApplicationColors.Save.xaml" />
+		<MauiXaml Remove="View\MauiControlGallery\MainPage.xaml" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Platforms\Windows\Theme\generic.xaml.txt" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.70" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.70" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Resources\AppResources.Designer.cs">
+		  <DependentUpon>AppResources.resx</DependentUpon>
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		</Compile>
+		<Compile Update="Resources\Styles\CreditCardColors.xaml.cs">
+		  <DependentUpon>CreditCardColors.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Styles\ApplicationColors.xaml.cs">
+			<DependentUpon>ApplicationColors.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\SimplyfiedControlGalleryView.xaml.cs">
+		  <DependentUpon>SimplyfiedControlGalleryView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="View\DefaultMauiControlSamples.xaml.cs">
+			<DependentUpon>DefaultMauiControlSamples.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Update="MainWindow.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\CreditCardColors.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\ApplicationColors.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\FontIcons.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\Styles.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\CreditCard\CreditCardPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\CreditCard\CreditCardView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\AbsoluteLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ActivityIndicatorDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\DefaultControls\BlazorWebViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\BorderDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\BoxViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ButtonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\CarouselViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\CheckBoxPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\CollectionViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ContentPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ContentViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\DatePickerDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\SimplyfiedControlGalleryView.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\DefaultMauiControlSamples.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\EditorDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\EllipseDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\EntryCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\EntryDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\FlexLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\FlyoutPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\GraphicsViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\GridDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\HorizontalStackLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ImageButtonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ImageCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ImageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\IndicatorViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\LabelDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\LineDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ListViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\NavigationPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\PathDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\PickerDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\PolygonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\PolylineDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ProgressBarDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\RadioButtonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\RectangleDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\RefreshViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\RelativeLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\ScrollViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\SearchBarDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\SliderDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\StackLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\StepperDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\SwipeViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\SwitchCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\SwitchDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\TabbedPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\TableViewFormDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\TableViewMenuDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\TextCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\TimePickerDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\VerticalStackLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="View\MauiControlGallery\WebViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Helpers\ExtensionMethods\" />
+		<Folder Include="Resources\Fonts\Archiv\" />
+		<Folder Include="Resources\Styles\Syncfusion\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiFont Include="Resources\Fonts\Archiv\FluentSystemIcons-Resizable.ttf" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Resources\AppResources.resx">
+	    <CustomToolNamespace></CustomToolNamespace>
+	    <LastGenOutput>AppResources.Designer.cs</LastGenOutput>
+	    <Generator>PublicResXFileCodeGenerator</Generator>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="View\DefaultControls\AbsoluteLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ActivityIndicatorDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\BlazorWebViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\BorderDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\BoxViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ButtonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\CarouselViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\CheckBoxPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\CollectionViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ContentPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ContentViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\DatePickerDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\EditorDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\EllipseDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\EntryCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\EntryDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\FlexLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\FlyoutPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\GraphicsViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\GridDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\HorizontalStackLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ImageButtonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ImageCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ImageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\IndicatorViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\LabelDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\LineDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ListViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\MainPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\NavigationPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\PathDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\PickerDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\PolygonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\PolylineDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ProgressBarDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\RadioButtonDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\RectangleDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\RefreshViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\RelativeLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\ScrollViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\SearchBarDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\SliderDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\StackLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\StepperDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\SwipeViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\SwitchCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\SwitchDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\TabbedPageDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\TableViewFormDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\TableViewMenuDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\TextCellDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\TimePickerDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\VerticalStackLayoutDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="View\DefaultControls\WebViewDemoPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System.Math Function Reference for ReFlow</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+
+        h1 {
+            color: #2e7d32; /* Green Accent */
+            border-bottom: 2px solid #2e7d32;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #1b5e20; /* Darker Green for subheaders */
+            margin-top: 30px;
+            border-left: 5px solid #4caf50;
+            padding-left: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #2e7d32; /* Green Header */
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #e8f5e9; /* Light Green Hover */
+        }
+
+        code {
+            background-color: #f1f8e9; /* Very Light Green code bg */
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #d81b60; /* Pinkish contrast for code text */
+            font-size: 0.9em;
+        }
+
+        .note {
+            background-color: #e8f5e9;
+            border-left: 6px solid #4caf50;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .return-val {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>System.Math Reference for ReFlow Calculator</h1>
+
+    <div class="note">
+        <strong>Developer Note:</strong> Most <code>System.Math</code> functions operate on <code>double</code>. 
+        Since ReFlow uses <code>decimal</code> for precision, you will generally need to cast inputs to double 
+        for the calculation and cast the result back to decimal.
+        <br>
+        <br>
+        <em>Implementation Pattern:</em> <code>(decimal)Math.Function((double)myDecimalValue);</code>
+    </div>
+
+    <h2>1. Basic Operations</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="20%">Method</th>
+                <th width="40%">Description</th>
+                <th width="40%">Usage & Expected Return</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Math.Abs(x)</code></td>
+                <td>Returns the absolute value (magnitude) of a number. Removes the negative sign.</td>
+                <td>Usage: <code>Math.Abs(-123.45)</code><br>
+                    Return: <span class="return-val">123.45</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Sqrt(x)</code></td>
+                <td>Returns the square root of a specified number.</td>
+                <td>Usage: <code>Math.Sqrt(25)</code><br>
+                    Return: <span class="return-val">5</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Sign(x)</code></td>
+                <td>Returns an integer indicating the sign: -1 (negative), 0 (zero), or 1 (positive).</td>
+                <td>Usage: <code>Math.Sign(-50)</code><br>
+                    Return: <span class="return-val">-1</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Max(x, y)</code></td>
+                <td>Returns the larger of two numbers.</td>
+                <td>Usage: <code>Math.Max(5, 10)</code><br>
+                    Return: <span class="return-val">10</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Min(x, y)</code></td>
+                <td>Returns the smaller of two numbers.</td>
+                <td>Usage: <code>Math.Min(5, 10)</code><br>
+                    Return: <span class="return-val">5</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Clamp(val, min, max)</code></td>
+                <td>Restricts a value to be within a specific range (inclusive).</td>
+                <td>Usage: <code>Math.Clamp(15, 0, 10)</code><br>
+                    Return: <span class="return-val">10</span> (Capped at Max)
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Powers & Logarithms (Scientific)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="20%">Method</th>
+                <th width="40%">Description</th>
+                <th width="40%">Usage & Expected Return</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Math.Pow(x, y)</code></td>
+                <td>Returns <code>x</code> raised to the power of <code>y</code>.</td>
+                <td>Usage: <code>Math.Pow(2, 3)</code><br>
+                    Return: <span class="return-val">8</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Exp(x)</code></td>
+                <td>Returns <strong>e</strong> raised to the specified power.</td>
+                <td>Usage: <code>Math.Exp(1)</code><br>
+                    Return: <span class="return-val">2.71828...</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Log(x)</code></td>
+                <td>Returns the natural logarithm (base <strong>e</strong>).</td>
+                <td>Usage: <code>Math.Log(2.71828)</code><br>
+                    Return: <span class="return-val">~1</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Log10(x)</code></td>
+                <td>Returns the base 10 logarithm.</td>
+                <td>Usage: <code>Math.Log10(1000)</code><br>
+                    Return: <span class="return-val">3</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Trigonometry</h2>
+    <div class="note" style="border-left-color: #2e7d32;">
+        <strong>Important:</strong> C# Trigonometry functions expect angles in <strong>Radians</strong>.<br>
+        To convert Degrees to Radians: <code>radians = degrees * (Math.PI / 180)</code>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th width="20%">Method</th>
+                <th width="40%">Description</th>
+                <th width="40%">Usage & Expected Return</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Math.Sin(a)</code></td>
+                <td>Returns the sine of the angle (in radians).</td>
+                <td>Usage: <code>Math.Sin(Math.PI / 2)</code><br>
+                    Return: <span class="return-val">1</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Cos(a)</code></td>
+                <td>Returns the cosine of the angle (in radians).</td>
+                <td>Usage: <code>Math.Cos(Math.PI)</code><br>
+                    Return: <span class="return-val">-1</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Tan(a)</code></td>
+                <td>Returns the tangent of the angle (in radians).</td>
+                <td>Usage: <code>Math.Tan(0)</code><br>
+                    Return: <span class="return-val">0</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Asin(d)</code></td>
+                <td>Inverse Sine. Returns the angle in radians.</td>
+                <td>Usage: <code>Math.Asin(1)</code><br>
+                    Return: <span class="return-val">1.5707... (PI/2)</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Acos(d)</code></td>
+                <td>Inverse Cosine. Returns the angle in radians.</td>
+                <td>Usage: <code>Math.Acos(-1)</code><br>
+                    Return: <span class="return-val">3.1415... (PI)</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Atan(d)</code></td>
+                <td>Inverse Tangent. Returns the angle in radians.</td>
+                <td>Usage: <code>Math.Atan(1)</code><br>
+                    Return: <span class="return-val">0.7853... (PI/4)</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Rounding & Precision</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="20%">Method</th>
+                <th width="40%">Description</th>
+                <th width="40%">Usage & Expected Return</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Math.Round(x, d)</code></td>
+                <td>Rounds a value to <code>d</code> decimal places.</td>
+                <td>Usage: <code>Math.Round(3.14159, 2)</code><br>
+                    Return: <span class="return-val">3.14</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Floor(x)</code></td>
+                <td>Rounds DOWN to the nearest integer.</td>
+                <td>Usage: <code>Math.Floor(3.95)</code><br>
+                    Return: <span class="return-val">3</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Ceiling(x)</code></td>
+                <td>Rounds UP to the nearest integer.</td>
+                <td>Usage: <code>Math.Ceiling(3.05)</code><br>
+                    Return: <span class="return-val">4</span>
+                </td>
+            </tr>
+            <tr>
+                <td><code>Math.Truncate(x)</code></td>
+                <td>Removes all decimal places (no rounding).</td>
+                <td>Usage: <code>Math.Truncate(3.99)</code><br>
+                    Return: <span class="return-val">3</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

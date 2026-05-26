@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LibraryTen.LicenseTool.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LibraryTen.LicenseTool"
+    xmlns:view="clr-namespace:LibraryTen.LicenseTool.View"
+    Title="LibraryTen.LicenseTool"
+    Shell.FlyoutBehavior="Flyout">
+
+    <ShellContent
+        Title="Customers List Page"
+        ContentTemplate="{x:DataTemplate view:CustomerListPage}"
+        Route="CustomerListPage" />
+
+    <ShellContent
+        Title="License Page"
+        ContentTemplate="{x:DataTemplate view:LicensePage}"
+        Route="LicensePage" />
+
+</Shell>

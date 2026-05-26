@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAUI Automatic Font Management Guide</title>
+    <style>
+        :root {
+            --primary-color: #007000; /* Dark Green for Dark Mode */
+            --text-color: #E0E0E0;
+            --bg-color: #121212;
+            --container-bg: #1E1E1E;
+            --code-bg: #2D2D2D;
+            --code-text: #f8f8f2;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #086408; /* Light Blue */
+            margin-top: 30px;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        h3 {
+            color: #B0B0B0;
+            margin-top: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .note {
+            background-color: #162636; /* Dark Blue tint */
+            border-left: 4px solid #64B5F6;
+            padding: 15px;
+            margin: 20px 0;
+            color: #E3F2FD;
+        }
+
+        .warning {
+            background-color: #2F2800; /* Dark Yellow tint */
+            border-left: 4px solid #FFD54F;
+            padding: 15px;
+            margin: 20px 0;
+            color: #FFF8E1;
+        }
+
+        code {
+            background-color: #333;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #FF80AB; /* Pinkish accent */
+        }
+
+        pre {
+            background-color: #000;
+            color: var(--code-text);
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+
+            /* Syntax Highlighting Simulation for Dark Mode */
+            pre .keyword {
+                color: #569CD6;
+            }
+
+            pre .string {
+                color: #CE9178;
+            }
+
+            pre .comment {
+                color: #6A9955;
+            }
+
+        .step {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #121212;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        ul {
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #90CAF9;
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>MAUI Automatic Font Management</h1>
+        <p>This document details how to implement a Roslyn Source Generator to automatically register fonts and generate type-safe XAML accessors for .NET MAUI applications.</p>
+
+        <div class="note">
+            <strong>Goal:</strong> Transform manual font registration (magic strings) into auto-generated, compile-time validated properties like <code>{x:Static fonts:FontDefinitions.RobotoBoldFontFamily}</code>.
+        </div>
+
+        <h2>Phase 1: Create the Generator Project</h2>
+        <p>The generator must live in its own separate project.</p>
+
+        <h3>1. Project Setup</h3>
+        <p>Create a new <strong>Class Library</strong> project (e.g., <code>LibraryTen.Maui.Generators</code>).</p>
+        <p>Edit the <code>.csproj</code> file to target <code>netstandard2.0</code> and include the required Roslyn packages:</p>
+
+        <pre>&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;netstandard2.0&lt;/TargetFramework&gt;
+    &lt;EnforceExtendedAnalyzerRules&gt;true&lt;/EnforceExtendedAnalyzerRules&gt;
+    &lt;IsRoslynComponent&gt;true&lt;/IsRoslynComponent&gt;
+    &lt;LangVersion&gt;latest&lt;/LangVersion&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" PrivateAssets="all" /&gt;
+    &lt;PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.4" PrivateAssets="all" /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;</pre>
+
+        <h3>2. The Generator Code</h3>
+        <p>Create a file named <code>FontGenerator.cs</code> with the following code. This logic handles finding files, filtering, stripping keywords, resolving default fonts, and sorting.</p>
+
+<pre>using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Diagnostics;
+using System.Collections.Immutable;
+using System.IO;
+using System.Text;
+using System.Linq;
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+
+namespace LibraryTen.Maui.Generators
+{
+    [Generator]
+    public class FontGenerator : IIncrementalGenerator
+    {
+        public void Initialize(IncrementalGeneratorInitializationContext context)
+        {
+            var fontFiles = context.AdditionalTextsProvider
+                .Where(file => file.Path.EndsWith(".ttf") || file.Path.EndsWith(".otf"));
+
+            var compilationAndFiles = fontFiles.Collect().Combine(context.AnalyzerConfigOptionsProvider);
+
+            context.RegisterSourceOutput(compilationAndFiles, (spc, source) =>
+            {
+                var (files, optionsProvider) = source;
+                var globalOptions = optionsProvider.GlobalOptions;
+
+                // --- 1. READ CONFIGURATION ---
+                if (!globalOptions.TryGetValue("build_property.RootNamespace", out var rootNamespace) || string.IsNullOrWhiteSpace(rootNamespace))
+                    rootNamespace = "MauiApp"; 
+
+                globalOptions.TryGetValue("build_property.FontGenSuffix", out var nsSuffix);
+                globalOptions.TryGetValue("build_property.FontGenFilter", out var filterRaw);
+                globalOptions.TryGetValue("build_property.FontGenStripWords", out var stripRaw);
+                globalOptions.TryGetValue("build_property.FontDefaultName", out var defaultFontName);
+
+                string[] filters = string.IsNullOrWhiteSpace(filterRaw) 
+                    ? Array.Empty&lt;string&gt;() 
+                    : filterRaw.Split(new[] { ',', '|', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+                string[] stripWords = string.IsNullOrWhiteSpace(stripRaw)
+                    ? Array.Empty&lt;string&gt;()
+                    : stripRaw.Split(new[] { ',', '|', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+                // --- 2. PRE-PROCESS DATA ---
+                var processedFonts = new List&lt;(string FileName, string PropertyName, string FilePath)&gt;();
+
+                foreach (var file in files)
+                {
+                    string fileName = Path.GetFileName(file.Path);
+                    string fileNameWithoutExt = Path.GetFileNameWithoutExtension(file.Path);
+
+                    // A. FILTER
+                    if (filters.Length > 0)
+                    {
+                        bool match = false;
+                        foreach(var f in filters)
+                        {
+                            if (fileNameWithoutExt.IndexOf(f.Trim(), StringComparison.OrdinalIgnoreCase) >= 0) {
+                                match = true; break;
+                            }
+                        }
+                        if (!match) continue; 
+                    }
+
+                    // B. STRIP
+                    string tempName = fileNameWithoutExt;
+                    foreach (var word in stripWords)
+                    {
+                        tempName = Regex.Replace(tempName, Regex.Escape(word.Trim()), "", RegexOptions.IgnoreCase);
+                    }
+
+                    // C. REPLACE DEFAULT
+                    if (!string.IsNullOrWhiteSpace(defaultFontName) && 
+                        tempName.StartsWith(defaultFontName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        var regex = new Regex("^" + Regex.Escape(defaultFontName), RegexOptions.IgnoreCase);
+                        tempName = regex.Replace(tempName, "Default");
+                    }
+
+                    // D. SANITIZE
+                    string finalPropertyName = SanitizeIdentifier(tempName);
+                    
+                    if (string.IsNullOrWhiteSpace(finalPropertyName)) 
+                        finalPropertyName = SanitizeIdentifier(fileNameWithoutExt);
+
+                    finalPropertyName += "FontFamily";
+
+                    processedFonts.Add((fileNameWithoutExt, finalPropertyName, file.Path));
+                }
+
+                // --- 3. SORTING (User Requested) ---
+                var sortedFonts = processedFonts.OrderBy(x => x.PropertyName).ToList();
+
+                // --- 4. GENERATE CODE ---
+                if (sortedFonts.Count == 0) return;
+
+                var fullNamespace = rootNamespace;
+                if (!string.IsNullOrWhiteSpace(nsSuffix)) fullNamespace += $".{nsSuffix}";
+                fullNamespace += ".Generated";
+
+                var sb = new StringBuilder();
+                sb.AppendLine("// &lt;auto-generated /&gt;");
+                sb.AppendLine("using Microsoft.Maui.Hosting;");
+                sb.AppendLine($"namespace {fullNamespace}");
+                sb.AppendLine("{");
+
+                // Static Class
+                sb.AppendLine("    public static class FontDefinitions");
+                sb.AppendLine("    {");
+                foreach (var font in sortedFonts)
+                {
+                    sb.AppendLine($"        public static string {font.PropertyName} => \"{font.FileName}\";");
+                }
+                sb.AppendLine("    }"); 
+
+                // Extension Method
+                sb.AppendLine("    public static class FontAppExtensions");
+                sb.AppendLine("    {");
+                sb.AppendLine("        public static MauiAppBuilder ConfigureAutoFonts(this MauiAppBuilder builder)");
+                sb.AppendLine("        {");
+                sb.AppendLine("            builder.ConfigureFonts(fonts =>");
+                sb.AppendLine("            {");
+                foreach (var font in sortedFonts)
+                {
+                    sb.AppendLine($"                fonts.AddFont(\"{Path.GetFileName(font.FilePath)}\", FontDefinitions.{font.PropertyName});");
+                }
+                sb.AppendLine("            });");
+                sb.AppendLine("            return builder;");
+                sb.AppendLine("        }");
+                sb.AppendLine("    }"); 
+
+                sb.AppendLine("}"); 
+
+                spc.AddSource("FontDefinitions.g.cs", sb.ToString());
+            });
+        }
+
+        private static string SanitizeIdentifier(string input)
+        {
+            return new string(input.Where(c => char.IsLetterOrDigit(c)).ToArray());
+        }
+    }
+}</pre>
+
+        <h2>Phase 2: Integrate into the App</h2>
+        <p>Modify the consuming MAUI App's <code>.csproj</code> file. This requires specific settings to bridge the gap between MAUI Fonts and Source Generators.</p>
+
+        <h3>1. Add Reference & Configuration</h3>
+        <p>Add these blocks to your App's project file:</p>
+
+<pre>&lt;!-- CONFIGURATION SETTINGS --&gt;
+&lt;PropertyGroup&gt;
+    &lt;!-- Suffix for the generated namespace --&gt;
+    &lt;FontGenSuffix&gt;Resources&lt;/FontGenSuffix&gt; 
+    
+    &lt;!-- Font name to replace with 'Default' in code (e.g. Roboto-Bold -> DefaultBold) --&gt;
+    &lt;FontDefaultName&gt;Roboto&lt;/FontDefaultName&gt;
+    
+    &lt;!-- Words to remove from property names (e.g. OpenSans-Regular -> OpenSans) --&gt;
+    &lt;FontGenStripWords&gt;Regular|Medium|-&lt;/FontGenStripWords&gt;
+    
+    &lt;!-- Optional: Filter to process only specific files --&gt;
+    &lt;FontGenFilter&gt;&lt;/FontGenFilter&gt; 
+&lt;/PropertyGroup&gt;
+
+&lt;!-- EXPOSE SETTINGS TO GENERATOR --&gt;
+&lt;ItemGroup&gt;
+    &lt;CompilerVisibleProperty Include="RootNamespace" /&gt;
+    &lt;CompilerVisibleProperty Include="FontGenSuffix" /&gt;
+    &lt;CompilerVisibleProperty Include="FontGenFilter" /&gt;
+    &lt;CompilerVisibleProperty Include="FontGenStripWords" /&gt;
+    &lt;CompilerVisibleProperty Include="FontDefaultName" /&gt;
+&lt;/ItemGroup&gt;
+
+&lt;!-- REFERENCE THE GENERATOR --&gt;
+&lt;ItemGroup&gt;
+    &lt;ProjectReference Include="..\LibraryTen.Maui.Generators\LibraryTen.Maui.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" /&gt;
+&lt;/ItemGroup&gt;</pre>
+
+        <h3>2. The "Bridge" Logic (Crucial)</h3>
+        <p>Do NOT set Build Actions manually in Visual Studio properties. Instead, use this specific MSBuild setup to ensure files are treated as both <code>MauiFont</code> and <code>AdditionalFiles</code>.</p>
+        <p><strong>Replace your existing Font ItemGroups with this:</strong></p>
+
+<pre>&lt;!-- 1. Define source of truth: Files in folder are MauiFonts --&gt;
+&lt;ItemGroup&gt;
+    &lt;MauiFont Include="Resources\Fonts\*" /&gt;
+&lt;/ItemGroup&gt;
+
+&lt;!-- 2. Automatically copy them to AdditionalFiles for the Generator --&gt;
+&lt;ItemGroup&gt;
+    &lt;AdditionalFiles Include="@(MauiFont)" /&gt;
+&lt;/ItemGroup&gt;</pre>
+
+        <h2>Phase 3: Usage</h2>
+
+        <h3>1. Registration</h3>
+        <p>In <code>MauiProgram.cs</code>, call the generated extension method. You may need to import the generated namespace (e.g., <code>YourApp.Resources.Generated</code>).</p>
+<pre>var builder = MauiApp.CreateBuilder();
+builder
+    .UseMauiApp&lt;App&gt;()
+    .ConfigureAutoFonts(); // Auto-generated method</pre>
+
+        <h3>2. XAML Usage</h3>
+        <p>Use the generated static properties to enforce type safety.</p>
+<pre>&lt;ContentPage xmlns:res="clr-namespace:YourApp.Resources.Generated" ...&gt;
+    &lt;Label Text="Hello"
+           FontFamily="{x:Static res:FontDefinitions.DefaultBoldFontFamily}" /&gt;
+&lt;/ContentPage&gt;</pre>
+
+        <h2>Troubleshooting</h2>
+        <div class="warning">
+            <p><strong>Issue:</strong> "ConfigureAutoFonts" is not found, or changes to fonts aren't reflecting.</p>
+            <p><strong>Solution:</strong> Source Generators can be cached aggressively by Visual Studio.</p>
+            <ol>
+                <li>Close Visual Studio.</li>
+                <li>Delete the <code>bin</code> and <code>obj</code> folders in both the Generator project and the App project.</li>
+                <li>Rebuild the Generator project first.</li>
+                <li>Rebuild the App project.</li>
+            </ol>
+        </div>
+    </div>
+
+</body>
+</html>

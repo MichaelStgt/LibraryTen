@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.TabViewSample2"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ControlsSampleViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+
+    <!--<Shell.TitleView>
+        <Grid
+            BackgroundColor="Transparent"
+            ColumnDefinitions="0,*"
+            RowDefinitions="1*">
+            <Label
+                Grid.Column="1"
+                Margin="12"
+                FontAttributes="Bold"
+                HorizontalOptions="Start"
+                HorizontalTextAlignment="Start"
+                Text="{x:Binding Title}"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                              Dark={x:StaticResource Primary}}" />
+        </Grid>
+    </Shell.TitleView>-->
+    <ContentPage.Resources>
+        <Style
+            x:Key="TabItemStyle"
+            TargetType="cc:TabItem">
+            <Setter Property="IndicatorColor" Value="Blue" />
+        </Style>
+        <Style TargetType="cc:TabItemIndicator">
+            <Setter Property="IndicatorColor" Value="Magenta" />
+        </Style>
+
+    </ContentPage.Resources>
+    <cc:TabView
+        CharacterSpacing="1"
+        FontAttributes="None"
+        FontSize="12"
+        IndicatorCornerRadius="0"
+        IndicatorHeightRequest="4"
+        IsSelectedIndicatorOpacity="1"
+        IsUnselectedIndicatorOpacity="0.5"
+        SelectedIndex="0"
+        SelectionBackgroundColor="#222222"
+        TitleMargin="8,4">
+        <cc:TabItem
+            Title="TabItem XXX"
+            ImageSource="{x:StaticResource CloseIcon}"
+            IndicatorColor="Green">
+            <Grid
+                Margin="12"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="Tab Item 000 content" />
+                <Label
+                    Grid.Row="2"
+                    Text="{x:Binding Title}" />
+            </Grid>
+        </cc:TabItem>
+        <cc:TabItem Title="TabItem 001">
+            <!--  Style="{x:StaticResource TabItemStyle}"  -->
+            <Grid
+                Margin="12"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="{x:Binding Title}" />
+                <Label
+                    Grid.Row="2"
+                    Text="Tab Item 001 content" />
+            </Grid>
+            <!--  x  -->
+        </cc:TabItem>
+        <cc:TabItem Title="TabItem 002">
+            <Grid
+                Margin="12"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="{x:Binding Title}" />
+                <Label
+                    Grid.Row="2"
+                    Text="Tab Item 002 content" />
+            </Grid>
+            <!--  x  -->
+        </cc:TabItem>
+    </cc:TabView>
+</ContentPage>

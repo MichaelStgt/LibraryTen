@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.FormatDateUtilityPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources.Strings"
+    xmlns:viewmodel="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="{x:Binding Title}"
+    x:DataType="viewmodel:FormatDateUtilityViewModel">
+    <ScrollView
+        HorizontalOptions="Fill"
+        Orientation="Vertical"
+        VerticalOptions="Fill">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="1*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+            <!--<cc:BorderlessEntry
+                x:Name="ValueBorderlessEntry"
+                IsEnabled="True"
+                Placeholder="Value"
+                Text="{x:Binding Value}"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+            <cc:CustomEntry
+                x:Name="ValueCustomEntry"
+                Grid.Row="1"
+                BorderColor="Red"
+                BorderThickness="1,1,1,2"
+                IsEnabled="True"
+                Placeholder="Value"
+                Text="{x:Binding Value}"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+            <cc:CustomEntryBox
+                x:Name="ValueCustomEntryBox"
+                Grid.Row="2"
+                BorderColor="Red"
+                BorderThickness="1,1,1,2"
+                IsEnabled="True"
+                Text="{x:Binding Value}"
+                VerticalOptions="Center" />-->
+            <Grid
+                Grid.Row="5"
+                Padding="12,4"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+
+                    <RowDefinition Height="Auto" />
+                    <!--<RowDefinition Height="Auto" />-->
+                    <RowDefinition Height="2*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <!--<ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />-->
+                    <!--<ColumnDefinition Width="1*" />-->
+                </Grid.ColumnDefinitions>
+                <cc:LabeledContentView
+                    Title="{x:Static resources:AppResources.Value}"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="4"
+                    Background="Transparent"
+                    BackgroundColor="Transparent"
+                    ResetContentMargin="False">
+                    <Entry
+                        x:Name="ValueEntry"
+                        IsEnabled="True"
+                        Placeholder="Value"
+                        Text="{x:Binding Value}"
+                        VerticalOptions="Center"
+                        VerticalTextAlignment="Center" />
+                </cc:LabeledContentView>
+                <Button
+                    x:Name="ApplyFormat"
+                    Grid.Row="0"
+                    Grid.Column="4"
+                    Grid.ColumnSpan="4"
+                    Margin="12,4,12,0"
+                    Padding="8"
+                    Command="{x:Binding ApplyFormatCommand}"
+                    HorizontalOptions="Fill"
+                    Text="Apply Format"
+                    VerticalOptions="End" />
+                <cc:LabeledContentView
+                    Title="{x:Static resources:AppResources.CustomFormatString}"
+                    Grid.Row="1"
+                    Grid.ColumnSpan="4"
+                    Background="Transparent"
+                    BackgroundColor="Transparent"
+                    ResetContentMargin="False">
+                    <Entry
+                        x:Name="CustomFormatStringEntry"
+                        IsEnabled="True"
+                        Placeholder="{x:Static resources:AppResources.CustomFormatString}"
+                        Text="{x:Binding CustomFormatString}"
+                        VerticalOptions="Center"
+                        VerticalTextAlignment="Center" />
+                </cc:LabeledContentView>
+                <DatePicker
+                    x:Name="ValueDatePicker"
+                    Grid.Row="2"
+                    Grid.ColumnSpan="4"
+                    Margin="12,4"
+                    Date="{x:Binding Date,
+                                     Mode=TwoWay}" />
+
+                <Picker
+                    x:Name="CulturePicker"
+                    Title="Culture"
+                    Grid.Row="3"
+                    Grid.ColumnSpan="4"
+                    Margin="12,4"
+                    HorizontalOptions="Fill"
+                    ItemsSource="{x:Binding CultureCollection}"
+                    SelectedItem="{x:Binding SelectedCulture,
+                                             Mode=TwoWay}">
+                    <!--
+                        SelectedIndex="{x:Binding SelectedCultureIndex,
+                        Mode=OneWay}"
+                    -->
+                    <!--  x  -->
+                </Picker>
+                <Picker
+                    x:Name="FormatPicker"
+                    Title="Format"
+                    Grid.Row="4"
+                    Grid.RowSpan="1"
+                    Grid.ColumnSpan="4"
+                    Margin="12,4"
+                    HorizontalOptions="Fill"
+                    ItemsSource="{x:Binding FormatCollection}"
+                    SelectedItem="{x:Binding SelectedFormat,
+                                             Mode=TwoWay}" />
+                <Border
+                    Grid.Row="5"
+                    Grid.ColumnSpan="8"
+                    Margin="12"
+                    Stroke="{x:StaticResource Primary}"
+                    StrokeShape="RoundRectangle, 4"
+                    StrokeThickness="1">
+                    <Label
+                        x:Name="ResultLabel"
+                        FontAttributes="Bold"
+                        FontSize="24"
+                        HorizontalOptions="Center"
+                        Text="{x:Binding Result,
+                                         Mode=TwoWay}"
+                        TextColor="{x:StaticResource Primary}"
+                        VerticalOptions="Start"
+                        VerticalTextAlignment="Center" />
+                </Border>
+
+                <VerticalStackLayout
+                    Grid.Row="6"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="4"
+                    Margin="4"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill">
+                    <Label
+                        x:Name="DateTimeFormatDescriptionLabel"
+                        Grid.Row="0"
+                        FontAttributes="None"
+                        HorizontalOptions="Fill"
+                        LineBreakMode="CharacterWrap"
+                        VerticalOptions="Fill"
+                        VerticalTextAlignment="Start">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="Description: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span Text="{x:Binding DateTimeFormat.Description, Mode=OneWay}" />
+                                <!--<Span Text="{x:Static x:Environment.NewLine}" />-->
+
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="More Info: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span Text="{x:Binding DateTimeFormat.MoreInfo, Mode=OneWay}" />
+                                <!--<Span Text="{x:Static x:Environment.NewLine}" />-->
+
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="Sample: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span Text="{x:Binding DateTimeFormat.Sample, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+                <!--<Label
+                    x:Name="DateTimeFormatMoreInfoLabel"
+                    Grid.Row="1"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="More Info: " />
+                            <Span Text="{x:Binding DateTimeFormat.MoreInfo, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>-->
+                <!--<Label
+                    x:Name="DateTimeFormatSampleLabel"
+                    Grid.Row="2"
+                    FontAttributes="None"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    VerticalTextAlignment="Start">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Sample: " />
+                            <Span Text="{x:Binding DateTimeFormat.Sample, Mode=OneWay}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </VerticalStackLayout>-->
+
+                <!--<Grid
+                Grid.Row="6"
+                Grid.Column="0"
+                VerticalOptions="Fill">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>-->
+                <VerticalStackLayout
+                    x:Name="DateTimeFormatContainer"
+                    Grid.Row="6"
+                    Grid.Column="4"
+                    Grid.ColumnSpan="4"
+                    Margin="4"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Fill">
+
+                    <Label
+                        x:Name="DateTimeFormatInfoLongDatePatternLabel"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="None"
+                        HorizontalOptions="Fill"
+                        LineBreakMode="CharacterWrap"
+                        VerticalOptions="Fill"
+                        VerticalTextAlignment="Start">
+                        <!--
+                            Text="{x:Binding DateTimeFormatInfo.LongDatePattern,
+                            Mode=OneWay}"
+                        -->
+                        <Label.GestureRecognizers>
+                            <!--<TapGestureRecognizer Command="{x:Binding FormatPatternTappedCommand}" CommandParameter="{x:Binding Text, Source={x:Reference DateTimeFormatInfoLongDatePatternLabel}}" />-->
+                            <TapGestureRecognizer Command="{x:Binding FormatPatternTappedCommand}" CommandParameter="{x:Binding DateTimeFormatInfo.LongDatePattern, Mode=OneWay}" />
+                        </Label.GestureRecognizers>
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <!--<Span
+                                FontAttributes="Bold"
+                                Text="LongDatePattern: "
+                                TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="LongDatePatternSpan" Text="{x:Binding DateTimeFormatInfo.LongDatePattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+
+                                <!--  CultureName  -->
+                                <!--<Span FontAttributes="Bold" Text="CultureName: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="CultureNameSpan" Text="{x:Binding DateTimeFormatInfo.CultureName, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  Culture  -->
+                                <!--<Span FontAttributes="Bold" Text="Culture: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="CultureSpan" Text="{x:Binding DateTimeFormatInfo.Culture, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  LanguageName  -->
+                                <!--<Span FontAttributes="Bold" Text="LanguageName: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="LanguageNameSpan" Text="{x:Binding DateTimeFormatInfo.LanguageName, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  InvariantInfo  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="InvariantInfo: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="InvariantInfoSpan" Text="{x:Binding DateTimeFormatInfo.InvariantInfo, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  CurrentInfo  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="CurrentInfo: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="CurrentInfoSpan" Text="{x:Binding DateTimeFormatInfo.CurrentInfo, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  AMDesignator  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="AMDesignator: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="AMDesignatorSpan" Text="{x:Binding DateTimeFormatInfo.AMDesignator, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  Calendar  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="Calendar: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="CalendarSpan" Text="{x:Binding DateTimeFormatInfo.Calendar, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  OptionalCalendars  -->
+                                <!--<Span FontAttributes="Bold" Text="OptionalCalendars: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="OptionalCalendarsSpan" Text="{x:Binding DateTimeFormatInfo.OptionalCalendars, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  EraNames  -->
+                                <!--<Span FontAttributes="Bold" Text="EraNames: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="EraNamesSpan" Text="{x:Binding DateTimeFormatInfo.EraNames, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  AbbreviatedEraNames  -->
+                                <!--<Span FontAttributes="Bold" Text="AbbreviatedEraNames: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="AbbreviatedEraNamesSpan" Text="{x:Binding DateTimeFormatInfo.AbbreviatedEraNames, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  AbbreviatedEnglishEraNames  -->
+                                <!--<Span FontAttributes="Bold" Text="AbbreviatedEnglishEraNames: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="AbbreviatedEnglishEraNamesSpan" Text="{x:Binding DateTimeFormatInfo.AbbreviatedEnglishEraNames, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  DateSeparator  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="DateSeparator: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="DateSeparatorSpan" Text="{x:Binding DateTimeFormatInfo.DateSeparator, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  FirstDayOfWeek  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="FirstDayOfWeek: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="FirstDayOfWeekSpan" Text="{x:Binding DateTimeFormatInfo.FirstDayOfWeek, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  CalendarWeekRule  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="CalendarWeekRule: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="CalendarWeekRuleSpan" Text="{x:Binding DateTimeFormatInfo.CalendarWeekRule, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  FullDateTimePattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="FullDateTimePattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="FullDateTimePatternSpan" Text="{x:Binding DateTimeFormatInfo.FullDateTimePattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  LongDatePattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="LongDatePattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="LongDatePatternSpan" Text="{x:Binding DateTimeFormatInfo.LongDatePattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  LongTimePattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="LongTimePattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="LongTimePatternSpan" Text="{x:Binding DateTimeFormatInfo.LongTimePattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  MonthDayPattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="MonthDayPattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="MonthDayPatternSpan" Text="{x:Binding DateTimeFormatInfo.MonthDayPattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  PMDesignator  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="PMDesignator: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="PMDesignatorSpan" Text="{x:Binding DateTimeFormatInfo.PMDesignator, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  RFC1123Pattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="RFC1123Pattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="RFC1123PatternSpan" Text="{x:Binding DateTimeFormatInfo.RFC1123Pattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  ShortDatePattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="ShortDatePattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="ShortDatePatternSpan" Text="{x:Binding DateTimeFormatInfo.ShortDatePattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  ShortTimePattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="ShortTimePattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="ShortTimePatternSpan" Text="{x:Binding DateTimeFormatInfo.ShortTimePattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  SortableDateTimePattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="SortableDateTimePattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="SortableDateTimePatternSpan" Text="{x:Binding DateTimeFormatInfo.SortableDateTimePattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  GeneralShortTimePattern  -->
+                                <!--<Span FontAttributes="Bold" Text="GeneralShortTimePattern: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="GeneralShortTimePatternSpan" Text="{x:Binding DateTimeFormatInfo.GeneralShortTimePattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  GeneralLongTimePattern  -->
+                                <!--<Span FontAttributes="Bold" Text="GeneralLongTimePattern: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="GeneralLongTimePatternSpan" Text="{x:Binding DateTimeFormatInfo.GeneralLongTimePattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  DateTimeOffsetPattern  -->
+                                <!--<Span FontAttributes="Bold" Text="DateTimeOffsetPattern: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="DateTimeOffsetPatternSpan" Text="{x:Binding DateTimeFormatInfo.DateTimeOffsetPattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  TimeSeparator  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="TimeSeparator: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="TimeSeparatorSpan" Text="{x:Binding DateTimeFormatInfo.TimeSeparator, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  UniversalSortableDateTimePattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="UniversalSortableDateTimePattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="UniversalSortableDateTimePatternSpan" Text="{x:Binding DateTimeFormatInfo.UniversalSortableDateTimePattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  YearMonthPattern  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="YearMonthPattern: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="YearMonthPatternSpan" Text="{x:Binding DateTimeFormatInfo.YearMonthPattern, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  AbbreviatedDayNames  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="AbbreviatedDayNames: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="AbbreviatedDayNamesSpan" Text="{x:Binding DateTimeFormatInfo.AbbreviatedDayNames, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  ShortestDayNames  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="ShortestDayNames: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="ShortestDayNamesSpan" Text="{x:Binding DateTimeFormatInfo.ShortestDayNames, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  DayNames  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="DayNames: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="DayNamesSpan" Text="{x:Binding DateTimeFormatInfo.DayNames, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  AbbreviatedMonthNames  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="AbbreviatedMonthNames: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="AbbreviatedMonthNamesSpan" Text="{x:Binding DateTimeFormatInfo.AbbreviatedMonthNames, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  MonthNames  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="MonthNames: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="MonthNamesSpan" Text="{x:Binding DateTimeFormatInfo.MonthNames, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  HasSpacesInMonthNames  -->
+                                <!--<Span FontAttributes="Bold" Text="HasSpacesInMonthNames: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="HasSpacesInMonthNamesSpan" Text="{x:Binding DateTimeFormatInfo.HasSpacesInMonthNames, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  HasSpacesInDayNames  -->
+                                <!--<Span FontAttributes="Bold" Text="HasSpacesInDayNames: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="HasSpacesInDayNamesSpan" Text="{x:Binding DateTimeFormatInfo.HasSpacesInDayNames, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  AllYearMonthPatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="AllYearMonthPatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="AllYearMonthPatternsSpan" Text="{x:Binding DateTimeFormatInfo.AllYearMonthPatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  AllShortDatePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="AllShortDatePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="AllShortDatePatternsSpan" Text="{x:Binding DateTimeFormatInfo.AllShortDatePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  AllShortTimePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="AllShortTimePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="AllShortTimePatternsSpan" Text="{x:Binding DateTimeFormatInfo.AllShortTimePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  AllLongDatePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="AllLongDatePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="AllLongDatePatternsSpan" Text="{x:Binding DateTimeFormatInfo.AllLongDatePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  AllLongTimePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="AllLongTimePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="AllLongTimePatternsSpan" Text="{x:Binding DateTimeFormatInfo.AllLongTimePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  UnclonedYearMonthPatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="UnclonedYearMonthPatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="UnclonedYearMonthPatternsSpan" Text="{x:Binding DateTimeFormatInfo.UnclonedYearMonthPatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  UnclonedShortDatePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="UnclonedShortDatePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="UnclonedShortDatePatternsSpan" Text="{x:Binding DateTimeFormatInfo.UnclonedShortDatePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  UnclonedLongDatePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="UnclonedLongDatePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="UnclonedLongDatePatternsSpan" Text="{x:Binding DateTimeFormatInfo.UnclonedLongDatePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  UnclonedShortTimePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="UnclonedShortTimePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="UnclonedShortTimePatternsSpan" Text="{x:Binding DateTimeFormatInfo.UnclonedShortTimePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  UnclonedLongTimePatterns  -->
+                                <!--<Span FontAttributes="Bold" Text="UnclonedLongTimePatterns: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="UnclonedLongTimePatternsSpan" Text="{x:Binding DateTimeFormatInfo.UnclonedLongTimePatterns, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  IsReadOnly  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="IsReadOnly: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="IsReadOnlySpan" Text="{x:Binding DateTimeFormatInfo.IsReadOnly, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  NativeCalendarName  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="NativeCalendarName: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="NativeCalendarNameSpan" Text="{x:Binding DateTimeFormatInfo.NativeCalendarName, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  AbbreviatedMonthGenitiveNames  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="AbbreviatedMonthGenitiveNames: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="AbbreviatedMonthGenitiveNamesSpan" Text="{x:Binding DateTimeFormatInfo.AbbreviatedMonthGenitiveNames, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  MonthGenitiveNames  -->
+                                <Span
+                                    FontAttributes="Bold"
+                                    Text="MonthGenitiveNames: "
+                                    TextColor="{x:StaticResource Gray100}" />
+                                <Span x:Name="MonthGenitiveNamesSpan" Text="{x:Binding DateTimeFormatInfo.MonthGenitiveNames, Mode=OneWay}" />
+                                <Span Text="{x:Static x:Environment.NewLine}" />
+                                <!--  DecimalSeparator  -->
+                                <!--<Span FontAttributes="Bold" Text="DecimalSeparator: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="DecimalSeparatorSpan" Text="{x:Binding DateTimeFormatInfo.DecimalSeparator, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  FullTimeSpanPositivePattern  -->
+                                <!--<Span FontAttributes="Bold" Text="FullTimeSpanPositivePattern: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="FullTimeSpanPositivePatternSpan" Text="{x:Binding DateTimeFormatInfo.FullTimeSpanPositivePattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  FullTimeSpanNegativePattern  -->
+                                <!--<Span FontAttributes="Bold" Text="FullTimeSpanNegativePattern: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="FullTimeSpanNegativePatternSpan" Text="{x:Binding DateTimeFormatInfo.FullTimeSpanNegativePattern, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  CompareInfo  -->
+                                <!--<Span FontAttributes="Bold" Text="CompareInfo: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="CompareInfoSpan" Text="{x:Binding DateTimeFormatInfo.CompareInfo, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  FormatFlags  -->
+                                <!--<Span FontAttributes="Bold" Text="FormatFlags: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="FormatFlagsSpan" Text="{x:Binding DateTimeFormatInfo.FormatFlags, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  HasForceTwoDigitYears  -->
+                                <!--<Span FontAttributes="Bold" Text="HasForceTwoDigitYears: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="HasForceTwoDigitYearsSpan" Text="{x:Binding DateTimeFormatInfo.HasForceTwoDigitYears, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+                                <!--  HasYearMonthAdjustment  -->
+                                <!--<Span FontAttributes="Bold" Text="HasYearMonthAdjustment: " TextColor="{x:StaticResource Gray100}" />
+                            <Span x:Name="HasYearMonthAdjustmentSpan" Text="{x:Binding DateTimeFormatInfo.HasYearMonthAdjustment, Mode=OneWay}" />
+                            <Span Text="{x:Static x:Environment.NewLine}" />-->
+
+                                <!--
+                                    04:30:46:075	PropertyName: CultureName, PropertyType: System.String
+                                    04:30:46:075	PropertyName: Culture, PropertyType: System.Globalization.CultureInfo
+                                    04:30:46:075	PropertyName: LanguageName, PropertyType: System.String
+                                    04:30:46:075	PropertyName: InvariantInfo, PropertyType: System.Globalization.DateTimeFormatInfo
+                                    04:30:46:075	PropertyName: CurrentInfo, PropertyType: System.Globalization.DateTimeFormatInfo
+                                    04:30:46:075	PropertyName: AMDesignator, PropertyType: System.String
+                                    04:30:46:075	PropertyName: Calendar, PropertyType: System.Globalization.Calendar
+                                    04:30:46:075	PropertyName: OptionalCalendars, PropertyType: System.Globalization.CalendarId[]
+                                    04:30:46:075	PropertyName: EraNames, PropertyType: System.String[]
+                                    04:30:46:075	PropertyName: AbbreviatedEraNames, PropertyType: System.String[]
+                                    04:30:46:075	PropertyName: AbbreviatedEnglishEraNames, PropertyType: System.String[]
+                                    04:30:46:075	PropertyName: DateSeparator, PropertyType: System.String
+                                    04:30:46:075	PropertyName: FirstDayOfWeek, PropertyType: System.DayOfWeek
+                                    04:30:46:075	PropertyName: CalendarWeekRule, PropertyType: System.Globalization.CalendarWeekRule
+                                    04:30:46:075	PropertyName: FullDateTimePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: LongDatePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: LongTimePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: MonthDayPattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: PMDesignator, PropertyType: System.String
+                                    04:30:46:075	PropertyName: RFC1123Pattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: ShortDatePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: ShortTimePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: SortableDateTimePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: GeneralShortTimePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: GeneralLongTimePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: DateTimeOffsetPattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: TimeSeparator, PropertyType: System.String
+                                    04:30:46:075	PropertyName: UniversalSortableDateTimePattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: YearMonthPattern, PropertyType: System.String
+                                    04:30:46:075	PropertyName: AbbreviatedDayNames, PropertyType: System.String[]
+                                    04:30:46:075	PropertyName: ShortestDayNames, PropertyType: System.String[]
+                                    04:30:46:075	PropertyName: DayNames, PropertyType: System.String[]
+                                    04:30:46:075	PropertyName: AbbreviatedMonthNames, PropertyType: System.String[]
+                                    04:30:46:075	PropertyName: MonthNames, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: HasSpacesInMonthNames, PropertyType: System.Boolean
+                                    04:30:46:336	PropertyName: HasSpacesInDayNames, PropertyType: System.Boolean
+                                    04:30:46:336	PropertyName: AllYearMonthPatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: AllShortDatePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: AllShortTimePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: AllLongDatePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: AllLongTimePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: UnclonedYearMonthPatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: UnclonedShortDatePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: UnclonedLongDatePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: UnclonedShortTimePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: UnclonedLongTimePatterns, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: IsReadOnly, PropertyType: System.Boolean
+                                    04:30:46:336	PropertyName: NativeCalendarName, PropertyType: System.String
+                                    04:30:46:336	PropertyName: AbbreviatedMonthGenitiveNames, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: MonthGenitiveNames, PropertyType: System.String[]
+                                    04:30:46:336	PropertyName: DecimalSeparator, PropertyType: System.String
+                                    04:30:46:336	PropertyName: FullTimeSpanPositivePattern, PropertyType: System.String
+                                    04:30:46:336	PropertyName: FullTimeSpanNegativePattern, PropertyType: System.String
+                                    04:30:46:336	PropertyName: CompareInfo, PropertyType: System.Globalization.CompareInfo
+                                    04:30:46:336	PropertyName: FormatFlags, PropertyType: System.Globalization.DateTimeFormatFlags
+                                    04:30:46:336	PropertyName: HasForceTwoDigitYears, PropertyType: System.Boolean
+                                    04:30:46:336	PropertyName: HasYearMonthAdjustment, PropertyType: System.Boolean
+                                -->
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>

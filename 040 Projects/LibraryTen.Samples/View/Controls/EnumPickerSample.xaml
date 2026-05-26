@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.EnumPickerSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:lc="clr-namespace:LibraryTen.Samples.Controls"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ControlsSampleViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <VerticalStackLayout Padding="12">
+        <cc:LabeledContentView Title="EnumPicker 1">
+            <cc:EnumPicker
+                x:Name="EnumPickerTest1"
+                EnumType="{x:Type model:PaymentState}"
+                SelectedItem="{Binding SelectedPaymentState, Mode=TwoWay}"
+                UseDisplayOrder="True" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView Title="EnumPicker 2">
+            <cc:EnumPicker
+                x:Name="EnumPickerTest2"
+                EnumType="{x:Type model:PaymentState}"
+                SelectedItem="{Binding SelectedPaymentState, Mode=TwoWay}"
+                UseDisplayOrder="False" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView Title="EnumPicker 3">
+            <cc:EnumPicker
+                x:Name="EnumPickerTest3"
+                EnumDisplayMember="Name"
+                EnumType="{x:Type model:PaymentState}"
+                SelectedItem="{Binding SelectedPaymentState, Mode=TwoWay}"
+                UseDisplayOrder="True" />
+        </cc:LabeledContentView>
+        <cc:LabeledContentView Title="EnumPicker 4">
+            <cc:EnumPicker
+                x:Name="EnumPickerTest4"
+                EnumDisplayMember="Description"
+                EnumType="{x:Type model:PaymentState}"
+                SelectedItem="{Binding SelectedPaymentState, Mode=TwoWay}"
+                UseDisplayOrder="True" />
+        </cc:LabeledContentView>
+
+        <cc:LabeledContentView Title="EnumPicker 5 (Will change its order once the button is clicked)">
+            <cc:EnumPicker
+                x:Name="EnumPickerTest5"
+                EnumDisplayMember="Description"
+                EnumType="{x:Type model:PaymentState}"
+                SelectedItem="{Binding SelectedPaymentState, Mode=TwoWay}"
+                UseDisplayOrder="True" />
+        </cc:LabeledContentView>
+
+        <Button
+            Margin="12"
+            Clicked="OnChangeEnumPickerTest5Clicked"
+            Text="Change ItemOrder" />
+    </VerticalStackLayout>
+</ContentPage>

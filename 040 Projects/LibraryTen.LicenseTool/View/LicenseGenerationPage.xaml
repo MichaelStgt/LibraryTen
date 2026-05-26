@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.LicenseTool.View.LicenseGenerationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodel="clr-namespace:LibraryTen.LicenseTool.ViewModel"
+    x:Name="PageRoot"
+    Title="License Generation Page xxx"
+    x:DataType="viewmodel:LicenseGenerationViewModel">
+    <Shell.TitleView>
+        <Label
+            LineBreakMode="TailTruncation"
+            MaxLines="1"
+            Style="{x:StaticResource ShellTitleView}"
+            Text="{x:Binding Title,
+                             Source={x:Reference PageRoot}}" />
+    </Shell.TitleView>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="16">
+
+            <!--<Label
+                FontAttributes="Bold"
+                FontSize="24"
+                Text="Generate License" />-->
+
+            <Picker
+                Title="Select Customer"
+                x:DataType="viewmodel:LicenseGenerationViewModel"
+                ItemDisplayBinding="{x:Binding Name}"
+                ItemsSource="{x:Binding Customers}"
+                SelectedItem="{x:Binding SelectedCustomer}" />
+
+            <DatePicker Date="{x:Binding ExpiryDate}" />
+
+            <HorizontalStackLayout>
+                <Switch
+                    IsToggled="{x:Binding UseSaveDialog}"
+                    MinimumWidthRequest="0"
+                    VerticalOptions="Center" />
+                <Label
+                    Text="Use Save-As dialog"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+
+            <Button
+                Command="{x:Binding GenerateLicenseCommand}"
+                Text="Generate License and File" />
+
+            <Label
+                Text="{x:Binding StatusMessage}"
+                TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                              Dark={x:StaticResource Gray400}}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

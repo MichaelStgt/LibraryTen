@@ -1,0 +1,35 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Github Powershell command.txt" />
+    <Project Path="../../MVVMBaseTen/040 Projects/MVVMBaseTen/MVVMBaseTen.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="../../Syncfusion/040 Projects/maui/src/Syncfusion.Maui.Toolkit.csproj" />
+  </Folder>
+  <Project Path="LibraryTen.LicenseLib/LibraryTen.LicenseLib.csproj" />
+  <Project Path="LibraryTen.LicenseTestApplication/LibraryTen.LicenseTestApplication.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="LibraryTen.LicenseTool/LibraryTen.LicenseTool.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="LibraryTen.Maui.Generators/LibraryTen.Maui.Generators.csproj" Id="a1cadf4b-3b61-46af-9293-aaf67fe65381" />
+  <Project Path="LibraryTen.Samples/LibraryTen.Samples.csproj" Id="34dd6cbf-acdc-4e30-bb14-d0ebdb642704">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="LibraryTen.VisualAssets/LibraryTen.VisualAssets.csproj">
+    <Deploy Solution="Debug|Any CPU" />
+  </Project>
+  <Project Path="LibraryTen/LibraryTen.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Deploy Solution="*|Any CPU" />
+  </Project>
+  <Properties Name="ExtensibilityGlobals" Scope="PostLoad">
+    <Property Name="FileExplorer" Value="Documents\" />
+  </Properties>
+</Solution>

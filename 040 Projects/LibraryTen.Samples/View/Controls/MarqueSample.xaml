@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.MarqueSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ControlsSampleViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <VerticalStackLayout>
+        <cc:MarqueeView x:Name="MarqueeContainerTest">
+            <Label
+                FontSize="24"
+                HorizontalOptions="Start"
+                HorizontalTextAlignment="Start"
+                Text="This is the content of the new control" />
+        </cc:MarqueeView>
+        <cc:MarqueeView
+            x:Name="MarqueeViewTest"
+            Speed="200">
+            <Label
+                FontSize="24"
+                HorizontalOptions="Start"
+                HorizontalTextAlignment="Start"
+                Text="This is the content of the new Marquee View" />
+        </cc:MarqueeView>
+        <Grid
+            ColumnDefinitions="Auto"
+            HorizontalOptions="Center"
+            RowDefinitions="*">
+            <cc:MarqueeView
+                x:Name="MarqueeViewTest3"
+                Background="Blue"
+                IsClippedToBounds="True"
+                IsRunning="True"
+                Speed="200">
+                <Label
+                    FontSize="24"
+                    HorizontalOptions="Start"
+                    HorizontalTextAlignment="Start"
+                    Text="This is the content of the new Marquee View" />
+            </cc:MarqueeView>
+        </Grid>
+
+        <Button
+            x:Name="StartButton"
+            Clicked="StartButton_Clicked"
+            Text="Start Animation" />
+        <Button
+            x:Name="StopButton"
+            Clicked="StopButton_Clicked"
+            Text="Stop Animation" />
+    </VerticalStackLayout>
+</ContentPage>

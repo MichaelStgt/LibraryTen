@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="LibraryTen.LicenseTestApplication.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LibraryTen.LicenseTestApplication"
+    xmlns:view="clr-namespace:LibraryTen.LicenseTestApplication.View"
+    x:DataType="local:AppShell"
+    Title="Library.LicenseTestApplication"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.FlyoutFooter>
+        <Border
+            Margin="2"
+            Stroke="{x:StaticResource Gray600}"
+            StrokeShape="RoundRectangle, 2,2,2,2"
+            StrokeThickness="1">
+            <Grid
+                Padding="10"
+                BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                    Dark={x:StaticResource Gray950}}"
+                ColumnDefinitions="*"
+                RowDefinitions="Auto, Auto">
+                <Label
+                    x:Name="LicenseFooterLabel"
+                    TextColor="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                  Dark={x:StaticResource Primary}}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{x:Binding OpenLicenseDetailsCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Button
+                    Grid.Row="1"
+                    Margin="8"
+                    Clicked="Button_Clicked"
+                    Text="Update License" />
+            </Grid>
+        </Border>
+    </Shell.FlyoutFooter>
+
+    <ShellContent
+        Title="Main Page"
+        ContentTemplate="{DataTemplate view:MainPage}"
+        Route="MainPage" />
+    <!--<ShellContent
+        ContentTemplate="{DataTemplate view:LicenseDetailsPage}"
+        Route="//LicenseDetailsPage"
+        Title="License Detail Page" />-->
+    <!--<ShellContent
+        Title="Test Licensing"
+        ContentTemplate="{DataTemplate view:LicenseSetupPage}"
+        Route="//LicenseSetupPage" />-->
+
+</Shell>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.ColorSamplesGalleryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="Colors Stuff Gallery Page"
+    x:DataType="vm:ColorSamplesViewModel">
+
+    <ContentPage.Resources>
+
+        <Style
+            BasedOn="{x:StaticResource DefaultBorderStyle}"
+            TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray100}, Dark={x:StaticResource Gray900}}" />
+            <Setter Property="Margin" Value="8,4" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+        <Style
+            x:Key="HeaderLabelStyle"
+            TargetType="Label">
+            <Setter Property="FontFamily" Value="{x:Static resources:FontDefinitions.DefaultBlackFontFamily}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+
+        </Style>
+        <Style
+            x:Key="TypeLabelStyle"
+            TargetType="Label">
+            <Setter Property="FontFamily" Value="{x:Static resources:FontDefinitions.DefaultRegularFontFamily}" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="TextColor" Value="{x:AppThemeBinding Light={x:StaticResource OffBlack}, Dark={x:StaticResource OffWhite}}" />
+
+        </Style>
+    </ContentPage.Resources>
+    <CollectionView
+        Margin="12"
+        ItemsSource="{x:Binding ItemCollection}">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout
+                ItemSpacing="4"
+                Orientation="Vertical" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="model:SampleItem">
+                <Border>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{x:Binding Source={RelativeSource AncestorType={x:Type vm:ColorSamplesViewModel}},
+                                                Path=PageSelectedCommand}"
+                            CommandParameter="{x:Binding .}" />
+                        <!--  CommandParameter="{x:Binding PageName}"  -->
+                    </Border.GestureRecognizers>
+                    <Grid
+                        ColumnDefinitions="*, Auto"
+                        RowDefinitions="Auto, Auto, Auto">
+                        <Label
+                            Style="{x:StaticResource HeaderLabelStyle}"
+                            Text="{x:Binding Name}" />
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="0,4"
+                            Style="{x:StaticResource TypeLabelStyle}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="TypeName" />
+                                    <Span Text=" (" />
+                                    <Span Text="{x:Binding TypeName}" />
+                                    <Span Text=")" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            Style="{x:StaticResource TypeLabelStyle}"
+                            Text="{x:Binding Description}" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+
+</ContentPage>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.TabViewSample1"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:view="clr-namespace:LibraryTen.Samples.View"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ControlsSampleViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+
+    <cc:TabView
+        IndicatorColor="Green"
+        IndicatorCornerRadius="12"
+        SelectedIndex="0"
+        SelectionBackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray050},
+                                                     Dark={x:StaticResource Gray950}}">
+        <cc:TabItem
+            Title="Cancel"
+            ImageSource="{x:StaticResource CancelIcon}"
+            IndicatorColor="Silver">
+            <Grid
+                Margin="0"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*,Auto, Auto"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="Tab Item 000 content" />
+                <Label
+                    Grid.Row="2"
+                    Text="{x:Binding Title}" />
+                <cc:LabeledCheckBox
+                    x:Name="SampleCheckBox"
+                    Grid.Row="3"
+                    OffContent="XYZ"
+                    OnContent="ABC" />
+                <cc:LabeledCheckBox
+                    x:Name="SampleCheckBox2"
+                    Grid.Row="4">
+                    <cc:LabeledCheckBox.OnContent>
+                        <Label
+                            Margin="0"
+                            Background="Red"
+                            Text="I am the Red Label" />
+                    </cc:LabeledCheckBox.OnContent>
+                    <cc:LabeledCheckBox.OffContent>
+                        <Label
+                            Margin="0"
+                            Background="Blue"
+                            Text="I am the Blue Label" />
+                    </cc:LabeledCheckBox.OffContent>
+                </cc:LabeledCheckBox>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource OffBlack}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray050}, Dark={x:StaticResource Gray950}}" />
+                                <Setter Property="Padding" Value="24" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </cc:TabItem>
+        <cc:TabItem
+            Title="Settings"
+            IndicatorColor="Yellow">
+            <cc:TabItem.ImageSource>
+                <FontImageSource
+                    FontFamily="{x:Static resources:FontDefinitions.MaterialDesignIconsFontFamily}"
+                    Glyph="{x:Static resources:MaterialDesignIcons.SettingsHelper}"
+                    Size="{x:StaticResource LargeFontSize}"
+                    Color="{x:AppThemeBinding Light={x:StaticResource OffBlack},
+                                              Dark={x:StaticResource OffWhite}}" />
+            </cc:TabItem.ImageSource>
+            <Grid
+                Margin="12"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="{x:Binding Title}" />
+                <Label
+                    Grid.Row="2"
+                    Text="Tab Item 001 content" />
+            </Grid>
+        </cc:TabItem>
+        <cc:TabItem Title="TabItem 002">
+            <Grid
+                Margin="12"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="{x:Binding Title}" />
+                <Label
+                    Grid.Row="2"
+                    Text="Tab Item 002 content" />
+            </Grid>
+            <!--  x  -->
+        </cc:TabItem>
+        <cc:TabItem
+            Title="TabItem 003 (invisible)"
+            IsVisible="False">
+            <Grid
+                Margin="12"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="{x:Binding Title}" />
+                <Label
+                    Grid.Row="2"
+                    Text="Tab Item 003 content" />
+            </Grid>
+            <!--  x  -->
+        </cc:TabItem>
+        <cc:TabItem IndicatorColor="Silver">
+            <Grid
+                Margin="0"
+                ColumnDefinitions="1*"
+                RowDefinitions="1*,1*,1*"
+                VerticalOptions="Fill">
+                <Label
+                    Grid.Row="1"
+                    Text="Tab Item 4 content" />
+                <Label
+                    Grid.Row="2"
+                    Text="{x:Binding Title}" />
+
+            </Grid>
+        </cc:TabItem>
+    </cc:TabView>
+</ContentPage>

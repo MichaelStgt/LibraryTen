@@ -1,0 +1,119 @@
+﻿// <copyright file="CustomEditorHandler.cs" company="Behr, Michael">
+// Copyright Behr, Michael.
+// All rights reserved.
+// Use of this code is subject to the terms of our license.
+// See license.txt file in the project root for full license information.
+// </copyright>
+
+
+namespace LibraryTen.Handler
+{
+#if ANDROID
+    using AndroidX.AppCompat.Widget;
+    using Android.Widget;
+#endif
+    using Microsoft.Maui.Handlers;
+    using Microsoft.Maui.Platform;
+
+    /// <summary>
+    /// The custom collection view Handler.
+    /// </summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows10.0.17763")]
+    [System.Runtime.Versioning.SupportedOSPlatform("android21.0")]
+    [System.Runtime.Versioning.SupportedOSPlatform("ios13.0")]
+    [System.Runtime.Versioning.SupportedOSPlatform("maccatalyst15.0")]
+    public class CustomEditorHandler : EditorHandler, ICustomInputElementHandler
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CustomEditorHandler"/> class.
+        /// </summary>
+        public CustomEditorHandler()
+        {
+            Microsoft.Maui.Handlers.EditorHandler.Mapper.ReplaceMapping<IEditor, Microsoft.Maui.Handlers.IEditorHandler>("UpdateBackground", (handler, view) =>
+            {
+#if WINDOWS
+                Editor e = (Editor)handler.VirtualView;
+
+                if (e != null && RemoveBorder)
+                {
+                    SetBorder(handler, e);
+                }
+
+                static void SetBorder(IEditorHandler handler, Editor e)
+                {
+                    if (handler.PlatformView is Microsoft.UI.Xaml.Controls.TextBox tb)
+                    {
+                        tb.BorderThickness = default;
+                        tb.CornerRadius = default;
+                        tb.BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(Colors.Transparent.ToWindowsColor());
+                    }
+                }
+#endif
+
+#if ANDROID
+
+                Editor e = (Editor)handler.VirtualView;
+                UpdateBackground(handler, e);
+                e.PropertyChanged += (s, args) =>
+                {
+                    if (args.PropertyName == nameof(e.BackgroundColor)
+                        || args.PropertyName == nameof(e.Background))
+                    {
+                        UpdateBackground(handler, e);
+                    }
+                };
+
+                return;
+
+                static void UpdateBackground(IEditorHandler handler, Editor e)
+                {
+                    if (e.Background is SolidColorBrush scb && scb.Color != default)
+                    {
+                        ApplyBackground(handler.PlatformView, scb.Color);
+                    }
+                    else
+                    {
+                        if (e.BackgroundColor is Color c && c != default)
+                        {
+                            ApplyBackground(handler.PlatformView, c);
+                            return;
+                        }
+
+                        ApplyBackground(handler.PlatformView, Colors.Transparent);
+                    }
+                }
+
+                static void ApplyBackground(EditText platformView, Color color)
+                {
+                    platformView.Background = null;
+                    platformView.SetBackgroundColor(color.ToPlatform());
+                    platformView.BackgroundTintList =
+                          Android.Content.Res.ColorStateList.ValueOf(color.ToPlatform());
+                    // return;
+                    // // Cache the current padding
+                    // var padLeft = platformView.PaddingLeft;
+                    // var padTop = platformView.PaddingTop;
+                    // var padRight = platformView.PaddingRight;
+                    // var padBottom = platformView.PaddingBottom;
+
+                    // platformView.SetPadding(padLeft, padTop / 4, padRight, padBottom / 4);
+                }
+#endif
+            });
+        }
+
+        #region Properties
+
+        /// <summary>
+        /// Gets or sets a value indicating whether to remove the border.
+        /// </summary>
+        /// <value>A bool</value>
+        public static bool RemoveBorder
+        {
+            get;
+            set;
+        } = false;
+
+        #endregion
+    }
+}

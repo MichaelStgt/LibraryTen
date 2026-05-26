@@ -1,0 +1,35 @@
+﻿Culture: de-DE - German (Germany)
+-- FullDateTimePattern: dddd, d. MMMM yyyy HH:mm:ss
+-- LongDatePattern: dddd, d. MMMM yyyy
+-- LongTimePattern: HH:mm:ss
+-- MonthDayPattern: d. MMMM
+RFC1123Pattern: ddd, dd MMM yyyy HH':'mm':'ss 'GMT'
+-- ShortDatePattern: dd.MM.yyyy
+-- ShortTimePattern: HH:mm
+-- SortableDateTimePattern: yyyy'-'MM'-'dd'T'HH':'mm':'ss
+UniversalSortableDateTimePattern: yyyy'-'MM'-'dd HH':'mm':'ss'Z'
+YearMonthPattern: MMMM yyyy
+
+Culture: en-US - English (United States)
+FullDateTimePattern: dddd, MMMM d, yyyy h:mm:ss tt
+-- LongDatePattern: dddd, MMMM d, yyyy
+-- LongTimePattern: h:mm:ss tt
+-- MonthDayPattern: MMMM d
+RFC1123Pattern: ddd, dd MMM yyyy HH':'mm':'ss 'GMT'
+-- ShortDatePattern: M/d/yyyy
+-- ShortTimePattern: h:mm tt
+SortableDateTimePattern: yyyy'-'MM'-'dd'T'HH':'mm':'ss
+UniversalSortableDateTimePattern: yyyy'-'MM'-'dd HH':'mm':'ss'Z'
+YearMonthPattern: MMMM yyyy
+
+Culture: fr-CA - French (Canada)
+FullDateTimePattern: dddd d MMMM yyyy HH 'h' mm 'min' ss 's'
+LongDatePattern: dddd d MMMM yyyy
+LongTimePattern: HH 'h' mm 'min' ss 's'
+MonthDayPattern: d MMMM
+RFC1123Pattern: ddd, dd MMM yyyy HH':'mm':'ss 'GMT'
+ShortDatePattern: yyyy-MM-dd
+ShortTimePattern: HH 'h' mm
+SortableDateTimePattern: yyyy'-'MM'-'dd'T'HH':'mm':'ss
+UniversalSortableDateTimePattern: yyyy'-'MM'-'dd HH':'mm':'ss'Z'
+YearMonthPattern: MMMM yyyy

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.StepperDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Stepper Demo">
+    <StackLayout>
+        <!--<Label Text="Stepper"
+               FontSize="50"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />-->
+
+        <Stepper
+            x:Name="stepper"
+            HorizontalOptions="Center"
+            Increment="0.1"
+            Maximum="10"
+            Minimum="0"
+            VerticalOptions="CenterAndExpand" />
+
+        <Label
+            x:DataType="Stepper"
+            FontSize="20"
+            HorizontalOptions="Center"
+            Text="{x:Binding Source={x:Reference stepper},
+                             Path=Value,
+                             StringFormat='Stepper value is {0:F1}'}"
+            VerticalOptions="CenterAndExpand" />
+    </StackLayout>
+</ContentPage>

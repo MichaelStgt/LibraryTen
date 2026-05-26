@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.SwipeViewDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:LibraryTen.VisualAssets.Model"
+    xmlns:views="clr-namespace:LibraryTen.VisualAssets.View"
+    x:Name="page"
+    Title="SwipeView Demo"
+    x:DataType="views:SwipeViewDemoPage">
+    <!--  x:DataType="MauiControlSamplesViewModel"  -->
+    <!--<StackLayout Margin="20">-->
+    <CollectionView
+        x:Name="collectionView"
+        ItemsSource="{x:Binding ViewModel.Monkeys}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Monkey">
+                <SwipeView>
+                    <SwipeView.LeftItems>
+                        <SwipeItems>
+                            <SwipeItem
+                                BackgroundColor="Red"
+                                Command="{x:Binding x:DataType='views:SwipeViewDemoPage',
+                                                    Source={x:Reference page},
+                                                    Path=ViewModel.DeleteCommand}"
+                                CommandParameter="{x:Binding .}"
+                                IconImageSource="delete.png"
+                                Text="Delete" />
+                        </SwipeItems>
+                    </SwipeView.LeftItems>
+                    <Grid Padding="12">
+                        <!--  BackgroundColor="White"  -->
+                        <!--<Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>-->
+                        <!--<Image
+                                Grid.RowSpan="2"
+                                Aspect="AspectFill"
+                                HeightRequest="60"
+                                Source="{x:Binding ImageUrl}"
+                                WidthRequest="60" />
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                Text="{x:Binding Name}" />
+                            <Label
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                FontAttributes="Italic"
+                                Text="{x:Binding Location}"
+                                VerticalOptions="End" />-->
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="70" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="140" />
+                        </Grid.ColumnDefinitions>
+                        <Image
+                            Grid.RowSpan="2"
+                            Aspect="AspectFill"
+                            HeightRequest="80"
+                            Source="{x:Binding ImageUrl}"
+                            WidthRequest="80" />
+                        <Label
+                            Grid.Column="1"
+                            FontSize="18"
+                            LineBreakMode="TailTruncation"
+                            Text="{x:Binding Name}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            FontAttributes="Italic"
+                            LineBreakMode="TailTruncation"
+                            Text="{x:Binding Location}"
+                            VerticalOptions="Start" />
+                    </Grid>
+                </SwipeView>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+
+</ContentPage>

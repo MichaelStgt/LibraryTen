@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.EventToCommandPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:behaviors="clr-namespace:LibraryTen.Behaviors;assembly=LibraryTen"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:Name="this"
+    x:DataType="vm:BehaviorSampleViewModel">
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}" />
+    </Shell.TitleView>
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="20">
+
+        <Label Text="This sample demonstrates how to use EventToCommandBehavior. Here we observe Clicked event of the button and trigger IncrementCommand from ViewModel." />
+
+        <Label Text="{x:Binding ClickCount, StringFormat='{0} clicks'}" />
+
+        <Button
+            x:Name="IncrementButton"
+            Text="Increment (No Args)">
+            <Button.Behaviors>
+                <behaviors:EventToCommandBehavior
+                    BindingContext="{x:Binding Path=BindingContext,
+                                               Source={x:Reference IncrementButton},
+                                               x:DataType=Button}"
+                    Command="{x:Binding IncrementCommand}"
+                    EventName="Clicked" />
+            </Button.Behaviors>
+        </Button>
+        <Button
+            x:Name="IncrementButton2"
+            Text="Increment (No Args, BindingContext='this')">
+            <Button.Behaviors>
+                <behaviors:EventToCommandBehavior
+                    BindingContext="{x:Binding Path=BindingContext,
+                                               Source={x:Reference this},
+                                               x:DataType=ContentPage}"
+                    Command="{x:Binding IncrementCommand}"
+                    EventName="Clicked" />
+            </Button.Behaviors>
+        </Button>
+        <!--  This one won't work as the Command is part of the Binding Context and the BindingContext is not set by default on Behavior:  -->
+        <Button
+            x:Name="NoBindingContext"
+            Text="Increment (BindingContext='this' won't work)">
+            <Button.Behaviors>
+                <behaviors:EventToCommandBehavior
+                    Command="{x:Binding IncrementCommand}"
+                    EventName="Clicked" />
+            </Button.Behaviors>
+        </Button>
+        <Button
+            x:Name="EventArgsButton"
+            Text="Click Me (Pass event args)">
+            <Button.Behaviors>
+                <behaviors:EventToCommandBehavior
+                    x:TypeArguments="system:EventArgs"
+                    BindingContext="{x:Binding Path=BindingContext,
+                                               Source={x:Reference EventArgsButton},
+                                               x:DataType=Button}"
+                    Command="{x:Binding IncrementWithArgsCommand}"
+                    EventName="Clicked" />
+            </Button.Behaviors>
+        </Button>
+    </VerticalStackLayout>
+</ContentPage>

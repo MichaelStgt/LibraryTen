@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.MathExpressionConverterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="BoolToObjectConverter Sample"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <converter:MathExpressionConverter x:Key="MathExpressionConverter" />
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="MathExpressionConverter Sample"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="20">
+        <Label
+            HorizontalOptions="Center"
+            Text="This sample demonstrates the use of the MathExpressionConverter. It utilizes the converter to perform various math operations on the steppers value." />
+
+        <Label
+            HorizontalOptions="Center"
+            Text="{x:Binding SliderValue}" />
+
+        <Stepper
+            HorizontalOptions="Center"
+            Increment="1"
+            Maximum="100"
+            Minimum="1"
+            Value="{x:Binding SliderValue}" />
+        <Label HorizontalOptions="Center">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="Divided by 2 equals: " />
+                    <Span Text="{x:Binding SliderValue, Converter={x:StaticResource MathExpressionConverter}, ConverterParameter='x/2'}" />
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+
+        <Label HorizontalOptions="Center">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="Multiplied by 5 equals: " />
+                    <Span Text="{x:Binding SliderValue, Converter={x:StaticResource MathExpressionConverter}, ConverterParameter='x*5'}" />
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+    </VerticalStackLayout>
+    <!--<ContentPage.ToolbarItems>
+    -->
+    <!--<ToolbarItem
+            Clicked="OnToggleValueClicked"
+            Text="{x:Binding IsToggled,
+                             Converter={x:StaticResource SelectionTextConverter}}" />-->
+    <!--
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter}}" />
+    </ContentPage.ToolbarItems>-->
+    <!--<VerticalStackLayout
+        Padding="12"
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+        <Label
+            Margin="4"
+            Text="The Value of the SelectionTextConverter" />
+        <Label
+            Margin="4"
+            HorizontalOptions="Center"
+            HorizontalTextAlignment="Center"
+            Text="{x:Binding IsToggled,
+                             Converter={x:StaticResource SelectionTextConverter}}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}"
+            VerticalOptions="Center"
+            VerticalTextAlignment="Center" />
+        <Button
+            BackgroundColor="{x:Binding IsToggled,
+                                        Converter={x:StaticResource ButtonBackgroundConverter}}"
+            Clicked="OnToggleToolbarItemClicked"
+            Text="Toggle the Toolbar Item!" />
+    </VerticalStackLayout>-->
+
+</ContentPage>

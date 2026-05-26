@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.RectangleDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Rectangle Demo">
+    <StackLayout
+        HorizontalOptions="Center"
+        Spacing="6"
+        VerticalOptions="Center">
+        <Rectangle
+            Fill="Red"
+            HeightRequest="50"
+            HorizontalOptions="Center"
+            WidthRequest="150" />
+        <Rectangle
+            HeightRequest="150"
+            HorizontalOptions="Center"
+            Stroke="Red"
+            StrokeThickness="4"
+            WidthRequest="150" />
+    </StackLayout>
+</ContentPage>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.LicenseTestApplication.View.LicenseDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodel="clr-namespace:LibraryTen.LicenseTestApplication.ViewModel"
+    Title="License Details"
+    x:DataType="viewmodel:LicenseDetailsViewModel">
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="18">
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="20"
+                Text="License Information" />
+
+            <Label
+                FontAttributes="Bold"
+                Text="Customer Name:" />
+            <Label Text="{x:Binding CustomerName}" />
+
+            <Label
+                FontAttributes="Bold"
+                Text="Expires On:" />
+            <Label Text="{x:Binding ExpiryDate}" />
+
+            <Label
+                FontAttributes="Bold"
+                Text="Days Remaining:" />
+            <Label Text="{x:Binding DaysLeft}" />
+
+            <Label
+                FontAttributes="Bold"
+                Text="Status:" />
+            <Label
+                Text="{x:Binding StatusText}"
+                TextColor="{x:Binding StatusColor}" />
+
+            <Label
+                FontAttributes="Bold"
+                Text="License File:" />
+            <Label
+                LineBreakMode="WordWrap"
+                Text="{x:Binding FilePath}" />
+
+            <Button
+                BackgroundColor="IndianRed"
+                Command="{x:Binding ReplaceLicenseCommand}"
+                Text="Replace License"
+                TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

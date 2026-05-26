@@ -1,0 +1,45 @@
+<Project>
+	<!--<PropertyGroup>
+		<IconFontFile>FluentSystemIcons-Regular.ttf</IconFontFile>
+		<IconFontAlias>FluentIcons</IconFontAlias>
+		<IconFontClass>FluentIconsRegular</IconFontClass>
+		<IconFontNamespace>$(RootNamespace).Resources</IconFontNamespace>
+	</PropertyGroup>-->
+
+	<PropertyGroup>
+		<IconFontFile>Resources/Fonts/MaterialSymbols/MaterialSymbolsOutlinedRegular.ttf</IconFontFile>
+		<IconFontAlias>MaterialSymbols</IconFontAlias>
+		<IconFontClass>MaterialSymbols</IconFontClass>
+		<IconFontNamespace>$(RootNamespace).Resources</IconFontNamespace>
+	</PropertyGroup>
+
+	<!-- Multi-font support: define one or more IconFontDefinition items. -->
+	<!--<ItemGroup>
+		<IconFontDefinition Include="Resources/Fonts/MaterialSymbols/MaterialSymbolsOutlinedRegular.ttf">
+			<FontAlias>MaterialSymbolsXXX</FontAlias>
+			<FontClass>MaterialSymbolsXXX</FontClass>
+			<FontNamespace>$(RootNamespace).Resources</FontNamespace>
+		</IconFontDefinition>
+		<IconFontDefinition Include="Resources/Fonts/FluentSystemIcons-Regular.ttf">
+			<FontAlias>FluentIcons</FontAlias>
+			<FontClass>FluentIconsRegular</FontClass>
+			<FontNamespace>$(RootNamespace).Resources</FontNamespace>
+		</IconFontDefinition>
+
+		<IconFontDefinition Include="Resources/Fonts/FluentSystemIcons-Filled.ttf">
+			<FontAlias>FluentIconsFilled</FontAlias>
+			<FontClass>FluentIconsFilled</FontClass>
+			<FontNamespace>$(RootNamespace).Resources</FontNamespace>
+		</IconFontDefinition>
+		<IconFontDefinition Include="Resources/Fonts/FluentSystemIcons-Light.ttf">
+			<FontAlias>FluentIconsLight</FontAlias>
+			<FontClass>FluentIconsLight</FontClass>
+			<FontNamespace>$(RootNamespace).Resources</FontNamespace>
+		</IconFontDefinition>
+		<IconFontDefinition Include="Resources/Fonts/FluentSystemIcons-Resizable.ttf">
+			<FontAlias>FluentIconsResizable</FontAlias>
+			<FontClass>FluentIconsResizable</FontClass>
+			<FontNamespace>$(RootNamespace).Resources</FontNamespace>
+		</IconFontDefinition>
+	</ItemGroup>-->
+</Project>

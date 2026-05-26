@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="LibraryTen.LicenseTool.View.CustomerEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:LibraryTen.LicenseTool.Model"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:viewmodel="clr-namespace:LibraryTen.LicenseTool.ViewModel"
+    x:Name="PageRoot"
+    Title="Customer Edit Page"
+    x:DataType="viewmodel:CustomerEditViewModel">
+    <Shell.TitleView>
+        <Label
+            LineBreakMode="TailTruncation"
+            MaxLines="1"
+            Style="{x:StaticResource ShellTitleView}"
+            Text="{x:Binding Title,
+                             Source={x:Reference PageRoot}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SaveToolbarItem"
+            Command="{x:Binding SaveCommand}"
+            IconImageSource="{x:StaticResource ContentSaveIcon}"
+            Text="{x:OnPlatform Default='Save',
+                                WinUI=''}"
+            ToolTipProperties.Text="Save" />
+
+        <ToolbarItem
+            x:Name="GenerateToolbarItem"
+            Command="{x:Binding GenerateLicenseCommand}"
+            IconImageSource="{x:StaticResource CreationOutlineIcon}"
+            Text="{x:OnPlatform Default='Generate License',
+                                WinUI='Generate License'}"
+            ToolTipProperties.Text="Generate License" />
+    </ContentPage.ToolbarItems>
+    <!--    -->
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="16">
+
+            <Entry
+                Placeholder="Customer Name"
+                Text="{x:Binding Name}" />
+
+            <Entry
+                Placeholder="Email"
+                Text="{x:Binding Email}" />
+
+            <Editor
+                AutoSize="TextChanges"
+                HeightRequest="100"
+                Placeholder="Notes"
+                Text="{x:Binding Note}" />
+
+            <HorizontalStackLayout Spacing="14">
+                <Label
+                    Text="Default Expiry:"
+                    VerticalOptions="End" />
+                <Entry
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Keyboard="Numeric"
+                    MinimumHeightRequest="0"
+                    Text="{x:Binding DefaultExpiryMonths}"
+                    WidthRequest="80" />
+                <Label
+                    Text="months"
+                    VerticalOptions="End" />
+            </HorizontalStackLayout>
+
+            <toolkit:Expander
+                IsExpanded="{x:Binding LicenseHistoryExpanded}"
+                IsVisible="{x:Binding LicenseHistoryExpanded}">
+                <toolkit:Expander.Header>
+                    <Border BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100}, Dark={x:StaticResource Gray900}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="4,4,0,0" />
+                        </Border.StrokeShape>
+
+                        <Label
+                            Margin="8"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Text="License History  (Tap to expand or collapse)" />
+                    </Border>
+                </toolkit:Expander.Header>
+
+                <CollectionView
+                    ItemsSource="{x:Binding LicenseHistory}"
+                    SelectedItem="{x:Binding SelectedLicense,
+                                             Mode=TwoWay}"
+                    SelectionMode="Single">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="model:GeneratedLicense">
+                            <Grid
+                                ColumnDefinitions="1*"
+                                RowDefinitions="1*">
+                                <Border Margin="0,4">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="4" />
+                                    </Border.StrokeShape>
+
+                                    <Grid
+                                        Padding="12,4"
+                                        ColumnDefinitions="*, Auto, Auto"
+                                        RowDefinitions="Auto, Auto">
+
+                                        <!--<VerticalStackLayout Grid.Column="0">-->
+                                        <Label
+                                            FontAttributes="Bold"
+                                            Text="{x:Binding ExpiryDate}" />
+                                        <Label
+                                            Grid.Row="1"
+                                            FontSize="12"
+                                            LineBreakMode="MiddleTruncation"
+                                            Text="{x:Binding LicenseFilePath}"
+                                            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                                                          Dark={x:StaticResource Gray400}}" />
+                                        <!--</VerticalStackLayout>-->
+
+                                        <Button
+                                            Grid.Row="0"
+                                            Grid.RowSpan="2"
+                                            Grid.Column="1"
+                                            Margin="0,4,4,4"
+                                            Command="{x:Binding BindingContext.OpenFileCommand,
+                                                                Source={x:Reference PageRoot}}"
+                                            CommandParameter="{x:Binding}"
+                                            Text="Open"
+                                            VerticalOptions="End" />
+
+                                        <Button
+                                            Grid.Row="0"
+                                            Grid.RowSpan="2"
+                                            Grid.Column="2"
+                                            Margin="8,4,4,4"
+                                            Command="{x:Binding BindingContext.OpenFolderCommand,
+                                                                Source={x:Reference PageRoot}}"
+                                            CommandParameter="{x:Binding}"
+                                            Text="Folder"
+                                            VerticalOptions="End" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </toolkit:Expander>
+
+            <toolkit:Expander
+                IsExpanded="{x:Binding LicenseDetailsExpanded}"
+                IsVisible="{x:Binding LicenseDetailsExpanded}">
+                <toolkit:Expander.Header>
+                    <Border
+                        Margin="0"
+                        BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                            Dark={x:StaticResource Gray900}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="4,4,0,0" />
+                        </Border.StrokeShape>
+
+                        <Label
+                            Margin="8"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Text="License Details Details (Tap to expand or collapse)" />
+                    </Border>
+                </toolkit:Expander.Header>
+                <Border
+                    Margin="0"
+                    BackgroundColor="Transparent">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="0,0,4,4" />
+                    </Border.StrokeShape>
+                    <Grid
+                        Padding="8"
+                        ColumnDefinitions="Auto,12, 1*"
+                        HorizontalOptions="Fill"
+                        RowDefinitions="1*, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Text="Customer:"
+                            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                                          Dark={x:StaticResource Gray400}}" />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            FontAttributes="Bold"
+                            Text="{x:Binding LicenseCustomer}" />
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Text="Expiry Date:"
+                            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                                          Dark={x:StaticResource Gray400}}" />
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            Text="{x:Binding LicenseExpiry,
+                                             StringFormat='{0:yyyy-MM-dd}'}" />
+
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Text="Signature:"
+                            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                                          Dark={x:StaticResource Gray400}}" />
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="2"
+                            LineBreakMode="CharacterWrap"
+                            Text="{x:Binding LicenseSignature}" />
+                        <Label
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Text="File Name:"
+                            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                                          Dark={x:StaticResource Gray400}}" />
+                        <Label
+                            Grid.Row="4"
+                            Grid.Column="2"
+                            Text="{x:Binding LicenseFileName}" />
+
+                        <Label
+                            Grid.Row="5"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            FontAttributes="Bold"
+                            Text="Raw JSON:"
+                            TextColor="{x:AppThemeBinding Light={x:StaticResource Gray600},
+                                                          Dark={x:StaticResource Gray400}}" />
+                        <!--<ScrollView HeightRequest="120">-->
+                        <Label
+                            Grid.Row="5"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="1"
+                            FontSize="12"
+                            LineBreakMode="CharacterWrap"
+                            Text="{x:Binding LicenseRawJson}"
+                            TextColor="LightGray" />
+                        <!--</ScrollView>-->
+                        <Button
+                            Grid.Row="5"
+                            Grid.Column="2"
+                            Command="{x:Binding CopyJsonCommand}"
+                            HorizontalOptions="End"
+                            ImageSource="{x:StaticResource ContentCopyIcon}"
+                            Text="Copy to Clipboard"
+                            VerticalOptions="End" />
+                        <VerticalStackLayout
+                            Grid.ColumnSpan="3"
+                            HorizontalOptions="Start"
+                            Spacing="6">
+
+                            <!--<Label Text="Customer:" />
+                        <Label Text="{x:Binding LicenseCustomer}" />-->
+
+                            <!--<Label
+                            FontAttributes="Bold"
+                            Text="Expiry Date:" />
+                        <Label Text="{x:Binding LicenseExpiry, StringFormat='{0:yyyy-MM-dd}'}" />-->
+
+                            <!--<Label Text="Signature:" />
+                        <Label
+                            LineBreakMode="CharacterWrap"
+                            Text="{x:Binding LicenseSignature}" />
+                        <Label Text="File Name:" />
+                        <Label Text="{x:Binding LicenseFileName}" />-->
+                            <!--<Label
+                            FontAttributes="Bold"
+                            Text="Raw JSON:" />
+                            -->
+                            <!--<ScrollView HeightRequest="120">-->
+                            <!--
+                        <Label
+                            FontSize="12"
+                            LineBreakMode="CharacterWrap"
+                            Text="{x:Binding LicenseRawJson}"
+                            TextColor="LightGray" />
+                            -->
+                            <!--</ScrollView>-->
+                            <!--<ToolbarItem
+                            x:Name="CopyToClipboardToolbarItem"
+                            Command="{x:Binding CopyJsonCommand}"
+                            IconImageSource="{x:StaticResource ContentCopyIcon}"
+                            Text="{x:OnPlatform Default='Copy to clipboard',
+                                                WinUI='Copy to clipboard'}"
+                            ToolTipProperties.Text="Copy to clipboard" />-->
+                            <!--<Button
+                            Command="{x:Binding CopyJsonCommand}"
+                            ImageSource="{x:StaticResource ContentCopyIcon}"
+                            Text="Copy to Clipboard" />-->
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </toolkit:Expander>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

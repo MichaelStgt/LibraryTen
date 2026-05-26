@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.TableViewMenuDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:LibraryTen.VisualAssets.View"
+    Title="TableView for a menu Demo"
+    x:DataType="views:TableViewMenuDemoPage">
+    <StackLayout>
+        <Label
+            FontAttributes="Bold"
+            FontSize="30"
+            HorizontalOptions="Center"
+            Text="TableView Menu" />
+
+        <TableView Intent="Menu">
+            <TableRoot>
+                <TableSection Title="Views for Presentation">
+
+                    <TextCell
+                        Command="{x:Binding NavigateCommand}"
+                        CommandParameter="{x:Type views:LabelDemoPage}"
+                        Detail="Display a text string"
+                        Text="Label" />
+
+                    <TextCell
+                        Command="{x:Binding NavigateCommand}"
+                        CommandParameter="{x:Type views:ImageDemoPage}"
+                        Detail="Display a bitmap"
+                        Text="Image" />
+
+                    <TextCell
+                        Command="{x:Binding NavigateCommand}"
+                        CommandParameter="{x:Type views:BoxViewDemoPage}"
+                        Detail="Display a colored rectangle"
+                        Text="BoxView" />
+
+                    <TextCell
+                        Command="{x:Binding NavigateCommand}"
+                        CommandParameter="{x:Type views:WebViewDemoPage}"
+                        Detail="Display a Web page"
+                        Text="WebView" />
+                </TableSection>
+            </TableRoot>
+        </TableView>
+    </StackLayout>
+</ContentPage>

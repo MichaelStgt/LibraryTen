@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="BlueGreenGray0">#000000</Color>
+    <Color x:Key="BlueGreenGray8">#001011</Color>
+    <Color x:Key="BlueGreenGray16">#012023</Color>
+    <Color x:Key="BlueGreenGray24">#023034</Color>
+    <Color x:Key="BlueGreenGray32">#034046</Color>
+    <Color x:Key="BlueGreenGray40">#045058</Color>
+    <Color x:Key="BlueGreenGray48">#056069</Color>
+    <Color x:Key="BlueGreenGray56">#06707B</Color>
+    <Color x:Key="BlueGreenGray64">#07808C</Color>
+    <Color x:Key="BlueGreenGray72">#08909E</Color>
+    <Color x:Key="BlueGreenGray80">#09A0B0</Color>
+    <Color x:Key="BlueGreenGray88">#0AB0C1</Color>
+    <Color x:Key="BlueGreenGray96">#0BC0D3</Color>
+</ResourceDictionary>

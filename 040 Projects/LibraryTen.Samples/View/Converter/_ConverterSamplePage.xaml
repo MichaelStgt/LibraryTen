@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.ConverterSamplePage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:LibraryTen.Converter;assembly=LibraryTen"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    xmlns:vm="clr-namespace:LibraryTen.Samples.ViewModel"
+    x:DataType="vm:ConverterSampleViewModel">
+
+    <!--  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"  -->
+    <ContentPage.Resources>
+        <!--  x  -->
+        <!--  This style overrides the style of the switch to demonstrate the converter, but with a disabled switch in a different style then in Styles.xaml  -->
+        <Style TargetType="Switch">
+            <Setter Property="OnColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource OffWhite}}" />
+            <Setter Property="ThumbColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource Primary}}" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="OnColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray300}, Dark={x:StaticResource Primary}}" />
+                                <Setter Property="ThumbColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray300}, Dark={x:StaticResource ErrorColor}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="On">
+                            <VisualState.Setters>
+                                <Setter Property="OnColor" Value="{x:AppThemeBinding Light={x:StaticResource PrimaryDark}, Dark={x:StaticResource OffWhite}}" />
+                                <Setter Property="ThumbColor" Value="{x:AppThemeBinding Light={x:StaticResource OffWhite}, Dark={x:StaticResource Primary}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Off">
+                            <VisualState.Setters>
+                                <Setter Property="ThumbColor" Value="{x:AppThemeBinding Light={x:StaticResource Gray400}, Dark={x:StaticResource Gray500}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+        <converter:InvertBooleanConverter x:Key="InvertedBoolConverter" />
+
+    </ContentPage.Resources>
+    <Shell.TitleView>
+        <Label
+            Style="{x:StaticResource TitleLabelStyle}"
+            Text="{x:Binding Title}"
+            TextColor="{x:Binding IsToggled,
+                                  Converter={x:StaticResource ButtonBackgroundConverter}}" />
+    </Shell.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="SelectToolbarItem"
+            Command="{x:Binding ToggleCommand}"
+            IconImageSource="{x:Binding IsToggled,
+                                        Mode=OneWay,
+                                        Converter={x:StaticResource SelectionIconConverter}}"
+            Order="Primary"
+            Text="{x:Binding IsToggled,
+                             Mode=OneWay,
+                             Converter={x:StaticResource SelectionTextConverter2}}" />
+
+    </ContentPage.ToolbarItems>
+    <Grid
+        Padding="12"
+        HorizontalOptions="Fill"
+        RowDefinitions="Auto, *"
+        RowSpacing="12"
+        VerticalOptions="Fill">
+        <Label Text="{x:Binding Description}" />
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="12"
+            HorizontalOptions="Fill"
+            Spacing="10"
+            VerticalOptions="Fill">
+
+            <!--<Label Text="The InvertedBoolConverter is a converter that allows users to convert a bool value binding to its inverted value." />-->
+
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Switch IsToggled="{x:Binding IsToggled, Mode=OneWayToSource}" />
+            </HorizontalStackLayout>
+            <Label Text="This switch is bound to the same Property, but is bound with the Mode=TwoWay." />
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+
+                <Switch IsToggled="{x:Binding IsToggled, Mode=TwoWay}" />
+            </HorizontalStackLayout>
+            <Label Text="The following switch represents the opposite bool of the above switch" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+
+                <Switch IsEnabled="False" IsToggled="{x:Binding IsToggled, Mode=OneWay, Converter={x:StaticResource InvertedBoolConverter}}" />
+
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

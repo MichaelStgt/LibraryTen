@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.PolygonDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Polygon Demo">
+    <Polygon
+        Fill="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                 Dark={x:StaticResource PrimaryAccentColor}}"
+        HorizontalOptions="Center"
+        Points="0 48, 0 144, 96 150, 100 0, 192 0, 192 96, 50 96, 48 192, 150 200 144 48"
+        Stroke="{x:StaticResource ErrorColor}"
+        StrokeThickness="1"
+        VerticalOptions="Center" />
+</ContentPage>
+

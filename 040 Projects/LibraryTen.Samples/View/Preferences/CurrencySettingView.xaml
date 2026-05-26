@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<MVVMBaseView:BasePage
+    x:Class="LibraryTen.Samples.View.CurrencySettingView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:MVVMBaseView="clr-namespace:MVVMBase.View;assembly=MVVMBaseTen"
+    xmlns:model="clr-namespace:LibraryTen.Samples.Model"
+    xmlns:sfPicker="clr-namespace:Syncfusion.Maui.Toolkit.Picker;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:viewmodel="clr-namespace:LibraryTen.Samples.ViewModel"
+    Title="Currency Settings"
+    x:DataType="viewmodel:CurrencySettingViewModel">
+    <!--
+        xmlns:sfInputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+        xmlns:syncfusion="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
+    -->
+    <!--<VerticalStackLayout
+        Padding="30"
+        Spacing="20"
+        VerticalOptions="Start">-->
+    <Grid
+        Padding="12"
+        ColumnDefinitions="1*"
+        RowDefinitions="Auto, Auto, Auto, *">
+
+        <Label
+            Grid.Row="0"
+            FontAttributes="Bold"
+            FontSize="22"
+            HorizontalOptions="Center"
+            Text="Select Your Default Currency" />
+
+        <Label
+            Grid.Row="2"
+            Margin="0,12,0,12"
+            FontSize="16"
+            HorizontalOptions="Center">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="Your selected currency is: " />
+                    <Span
+                        FontAttributes="Bold"
+                        Text="{Binding SelectedCurrency.Name}" />
+                    <Span Text=", Symbol: " />
+                    <Span
+                        FontAttributes="Bold"
+                        Text="{Binding SelectedCurrency.Symbol}" />
+                    <Span Text=", Country: " />
+                    <Span
+                        FontAttributes="Bold"
+                        Text="{Binding SelectedCurrency.Entity}" />
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+
+        <CollectionView
+            Grid.Row="3"
+            HorizontalOptions="Fill"
+            ItemsSource="{x:Binding Currencies,
+                                    Mode=Default}"
+            SelectedItem="{x:Binding SelectedCurrency,
+                                     Mode=Default}"
+            SelectionMode="Single">
+            <CollectionView.Header>
+                <Grid
+                    Padding="1"
+                    BackgroundColor="{x:AppThemeBinding Light={x:StaticResource Gray100},
+                                                        Dark={x:StaticResource Gray900}}"
+                    ColumnDefinitions="0.2*, 0.4*,2*,1*,1*,0.5*,0.5*,1*,0.5*"
+                    ColumnSpacing="2">
+                    <Label
+                        Grid.Column="1"
+                        Text="Priority"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="2"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="1"
+                        Text="Entity"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="3"
+                        Text="Name"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="4"
+                        Text="Alphabetic Code"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="5"
+                        HorizontalOptions="End"
+                        Text="Numeric Code"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="6"
+                        Text="Symbol"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="7"
+                        Text="Minor Unit"
+                        VerticalOptions="Center" />
+
+                    <Label
+                        Grid.Column="8"
+                        HorizontalOptions="End"
+                        Text="Number to Basic"
+                        VerticalOptions="Center" />
+                </Grid>
+
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:CurrencyModel">
+                    <Grid
+                        Padding="1"
+                        ColumnDefinitions="0.2*, 0.4*,2*,1*,1*,0.5*,0.5*,1*,0.5*"
+                        ColumnSpacing="2">
+                        <!--  ColumnDefinitions="*,*,Auto,Auto,Auto,Auto,Auto,Auto"  -->
+                        <Label
+                            Grid.Column="0"
+                            FontSize="{x:StaticResource SmallFontSize}"
+                            Text="{x:Binding ItemOrder}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            FontSize="{x:StaticResource SmallFontSize}"
+                            Text="{x:Binding Priority}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="2"
+                            FontAttributes="Bold"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="1"
+                            Text="{x:Binding Entity}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="3"
+                            Text="{x:Binding Name}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="4"
+                            FontAttributes="Bold"
+                            Text="{x:Binding AlphabeticCode}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="5"
+                            FontAttributes="Bold"
+                            HorizontalOptions="End"
+                            Text="{x:Binding NumericCode}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="6"
+                            Text="{x:Binding Symbol}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="7"
+                            Text="{x:Binding MinorUnit}"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Grid.Column="8"
+                            HorizontalOptions="End"
+                            Text="{x:Binding NumberToBasic}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+    <!--</VerticalStackLayout>-->
+</MVVMBaseView:BasePage>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LibraryTen.Samples.View.DynamicResourcesSample"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:LibraryTen.Controls;assembly=LibraryTen"
+    xmlns:controls="clr-namespace:LibraryTen.Samples.Controls"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:local="clr-namespace:LibraryTen.Samples.View"
+    xmlns:resources="clr-namespace:LibraryTen.Samples.Resources"
+    Title="Dynamic Resources Sample">
+    <Grid
+        Padding="12"
+        ColumnDefinitions="1*"
+        RowDefinitions="Auto, 1*">
+        <cc:LabeledContentView
+            Title="Select Theme"
+            Margin="0,0,0,12">
+            <controls:EnumPicker
+                x:Name="ThemePicker"
+                Grid.Row="1"
+                ios:Picker.UpdateMode="WhenFinished"
+                EnumType="{x:Type local:Theme}"
+                SelectedIndexChanged="OnPickerSelectionChanged" />
+        </cc:LabeledContentView>
+        <Border
+            Grid.Row="1"
+            BackgroundColor="{x:DynamicResource PageBackgroundColor}"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill">
+            <Label
+                x:Name="StatusLabel"
+                Grid.Row="2"
+                HorizontalOptions="Center"
+                TextColor="{DynamicResource PrimaryTextColor}"
+                VerticalOptions="Center" />
+        </Border>
+    </Grid>
+</ContentPage>

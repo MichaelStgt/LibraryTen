@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LibraryTen.VisualAssets.View.RadioButtonDemoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="RadioButton Demo">
+    <ContentPage.Resources>
+        <ControlTemplate x:Key="RadioButtonTemplate">
+            <Border
+                HeightRequest="32"
+                HorizontalOptions="Start"
+                Stroke="Transparent"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="2"
+                VerticalOptions="Start"
+                WidthRequest="180">
+                <Grid
+                    Margin="4"
+                    ColumnDefinitions="Auto, *"
+                    WidthRequest="160">
+                    <Grid
+                        Margin="0,0,8,0"
+                        HeightRequest="24"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start"
+                        WidthRequest="24">
+                        <Ellipse
+                            HeightRequest="24"
+                            HorizontalOptions="Center"
+                            Stroke="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                       Dark={x:StaticResource OffWhite}}"
+                            StrokeThickness="1"
+                            VerticalOptions="Center"
+                            WidthRequest="24" />
+
+                        <Ellipse
+                            x:Name="CheckEllipse"
+                            Fill="{x:AppThemeBinding Light={x:StaticResource PrimaryDark},
+                                                     Dark={x:StaticResource PrimaryAccentColor}}"
+                            HeightRequest="16"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="16" />
+                    </Grid>
+                    <ContentPresenter
+                        Grid.Column="1"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center" />
+                </Grid>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CheckedStates">
+                            <VisualState x:Name="Checked">
+                                <VisualState.Setters>
+
+                                    <Setter TargetName="CheckEllipse" Property="Opacity" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Unchecked">
+                                <VisualState.Setters>
+
+                                    <Setter TargetName="CheckEllipse" Property="Opacity" Value="0" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Border>
+        </ControlTemplate>
+    </ContentPage.Resources>
+    <StackLayout
+        Margin="24"
+        Padding="24"
+        HorizontalOptions="Fill"
+        VerticalOptions="Start">
+        <StackLayout
+            HorizontalOptions="Fill"
+            RadioButtonGroup.GroupName="{x:Binding GroupName}"
+            RadioButtonGroup.SelectedValue="{x:Binding SelectedValue}">
+            <!--  RadioButtonGroup.GroupName="colors"  -->
+            <Label
+                HorizontalOptions="Start"
+                Text="This sample is using the Control Template from the Page resources"
+                VerticalOptions="Start" />
+            <Label
+                HorizontalOptions="Start"
+                Text="What's your favorite color?"
+                VerticalOptions="Start" />
+            <RadioButton
+                Content="Red"
+                ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+                Value="Red" />
+            <RadioButton
+                Content="Green"
+                ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+                Value="Green" />
+            <RadioButton
+                Content="Blue"
+                ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+                Value="Blue" />
+            <RadioButton
+                Content="Other"
+                ControlTemplate="{x:StaticResource RadioButtonTemplate}"
+                Value="Other" />
+            <!--<Label x:Name="colorsLabel" Text="You have chosen:" />-->
+            <Label x:Name="xyzSampleLabel">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="You have chosen: " />
+                        <Span
+                            Text="{x:Binding SelectedValue}"
+                            TextColor="AliceBlue" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </StackLayout>
+        <Label Text="What's your favorite color?" />
+        <RadioButton
+            CheckedChanged="OnColorsRadioButtonCheckedChanged"
+            Content="Red"
+            GroupName="colors"
+            TextColor="Red" />
+        <RadioButton
+            CheckedChanged="OnColorsRadioButtonCheckedChanged"
+            Content="Green"
+            GroupName="colors"
+            TextColor="Green" />
+        <RadioButton
+            CheckedChanged="OnColorsRadioButtonCheckedChanged"
+            Content="Blue"
+            GroupName="colors"
+            TextColor="Blue" />
+        <RadioButton
+            CheckedChanged="OnColorsRadioButtonCheckedChanged"
+            Content="Other"
+            GroupName="colors" />
+        <Label
+            x:Name="colorLabel"
+            Text="You have chosen:" />
+        <Label Text="What's your favorite fruit?" />
+        <RadioButton
+            CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+            Content="Apple"
+            GroupName="fruits" />
+        <RadioButton
+            CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+            Content="Banana"
+            GroupName="fruits" />
+        <RadioButton
+            CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+            Content="Pineapple"
+            GroupName="fruits" />
+        <RadioButton
+            CheckedChanged="OnFruitsRadioButtonCheckedChanged"
+            Content="Other"
+            GroupName="fruits" />
+        <Label
+            x:Name="fruitLabel"
+            Text="You have chosen:" />
+    </StackLayout>
+</ContentPage>

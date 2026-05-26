@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+ <defs>
+   <linearGradient id="id0" gradientUnits="userSpaceOnUse" x1="156" y1="48" x2="60" y2="144">
+    <stop offset="0" stop-opacity="1" stop-color="#216638"/>
+    <stop offset="1" stop-opacity="1" stop-color="#44BF55"/>
+   </linearGradient>
+   <linearGradient id="id1" gradientUnits="userSpaceOnUse" x1="254.88" y1="147.84" x2="393.12" y2="332.16">
+    <stop offset="0" stop-opacity="1" stop-color="#44BF55"/>
+    <stop offset="1" stop-opacity="1" stop-color="#216638"/>
+   </linearGradient>
+   <linearGradient id="id2" gradientUnits="userSpaceOnUse" x1="60.81" y1="243.47" x2="199.05" y2="427.79">
+    <stop offset="0" stop-opacity="1" stop-color="#44BF55"/>
+    <stop offset="1" stop-opacity="1" stop-color="#216638"/>
+   </linearGradient>
+ </defs>
+ <g id="Ebene_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <path fill="#216638" fill-opacity="0.901961" d="M60 72l192 0c13.25,0 24,10.75 24,24l0 0c0,13.25 -10.75,24 -24,24l-192 0c-13.25,0 -24,-10.75 -24,-24l0 0c0,-13.25 10.75,-24 24,-24z"/>
+  <circle fill="#00ff00" cx="108" cy="96" r="48"/>
+  <rect fill="url(#id1)" x="228" y="168" width="192" height="144" rx="7.68" ry="7.68"/>
+  <rect fill="#00ff00" x="228" y="168" width="192" height="144" rx="7.68" ry="7.68"/>
+  <rect fill="url(#id2)" x="33.93" y="263.63" width="192" height="144" rx="15.36" ry="15.36"/>
+  <path fill="#cc1212" d="M270 204l108 0c3.31,0 6,2.69 6,6l0 12c0,3.31 -2.69,6 -6,6l-108 0c-3.31,0 -6,-2.69 -6,-6l0 -12c0,-3.31 2.69,-6 6,-6z"/>
+  <path fill="#121212" d="M270 246l60 0c3.31,0 6,2.69 6,6l0 12c0,3.31 -2.69,6 -6,6l-60 0c-3.31,0 -6,-2.69 -6,-6l0 -12c0,-3.31 2.69,-6 6,-6z"/>
+ </g>
+</svg>
