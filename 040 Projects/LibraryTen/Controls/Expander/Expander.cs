@@ -1,4 +1,4 @@
-﻿// <copyright file="Expander.cs" company="Behr, Michael">
+// <copyright file="Expander.cs" company="Behr, Michael">
 // Copyright Behr, Michael.
 // All rights reserved.
 // Use of this code is subject to the terms of our license.
@@ -65,8 +65,8 @@ namespace LibraryTen.Controls
             this.ContentContainer.Add(this.HeaderContainer);
 
             this.ContentBorder.Stroke = this.Stroke;
-            this.ContentBorder.StrokeThickness = 0;
-            this.ContentBorder.StrokeShape = new Microsoft.Maui.Controls.Shapes.Rectangle();
+            this.ContentBorder.StrokeThickness = this.StrokeThickness;
+            this.ContentBorder.StrokeShape = this.StrokeShape ?? new Microsoft.Maui.Controls.Shapes.Rectangle();
 
             this.ContentBorder.Content = this.ContentContainer;
 

@@ -1,4 +1,4 @@
-﻿// <copyright file="LabeledContentView.cs" company="Behr, Michael">
+// <copyright file="LabeledContentView.cs" company="Behr, Michael">
 // Copyright Behr, Michael.
 // All rights reserved.
 // Use of this code is subject to the terms of our license.
@@ -16,8 +16,6 @@ namespace LibraryTen.Controls
     [ContentProperty(nameof(Content))]
     public partial class LabeledContentView : ContentView
     {
-
-
         #region Fields
 
         /// <summary>
@@ -43,6 +41,12 @@ namespace LibraryTen.Controls
         /// </summary>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.NamingRules", "SA1306:Field names should begin with lower-case letter", Justification = "<Pending>")]
         private readonly Label MaxLengthHintLabel = new Label();
+
+        /// <summary>
+        /// Defines the ValidationErrorLabel.
+        /// </summary>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.NamingRules", "SA1306:Field names should begin with lower-case letter", Justification = "<Pending>")]
+        private readonly ValidationErrorLabel ValidationErrorLabel = new ValidationErrorLabel();
 
         /// <summary>
         /// Defines the OriginalContent.
@@ -85,6 +89,7 @@ namespace LibraryTen.Controls
 
             this.ContentContainer.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             this.ContentContainer.RowDefinitions.Add(new RowDefinition { Height = GridLength.Star });
+            this.ContentContainer.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Star });
             this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Star });
 
@@ -117,8 +122,8 @@ namespace LibraryTen.Controls
                     {
                         ie.Focused += (s, e) =>
                         {
-                            // this.ContentBorder.Stroke = this.FocusedStroke;
-                            this.ContentBorder.Stroke = Colors.LimeGreen;
+                            this.ContentBorder.Stroke = this.FocusedStroke;
+                            // this.ContentBorder.Stroke = Colors.FocusedStroke;
                         };
                         ie.Unfocused += (s, e) =>
                         {
@@ -156,6 +161,20 @@ namespace LibraryTen.Controls
             this.TitleLabel.SetValue(Grid.ColumnSpanProperty, 2);
 
             this.ContentContainer.Children.Add(this.TitleLabel);
+
+            this.ValidationErrorLabel.SetValue(Grid.RowProperty, 2);
+            this.ValidationErrorLabel.SetValue(Grid.ColumnProperty, 0);
+            this.ValidationErrorLabel.SetValue(Grid.ColumnSpanProperty, 2);
+
+            // Bind ValidationErrorLabel properties to LabeledContentView properties
+            this.ValidationErrorLabel.SetBinding(ValidationErrorLabel.PropertyNameProperty, new Binding(nameof(this.PropertyName), source: this));
+            this.ValidationErrorLabel.SetBinding(ValidationErrorLabel.ErrorColorProperty, new Binding(nameof(this.ErrorColor), source: this));
+            this.ValidationErrorLabel.SetBinding(Label.TextColorProperty, new Binding(nameof(this.ValidationErrorTextColor), source: this));
+            this.ValidationErrorLabel.SetBinding(Label.FontSizeProperty, new Binding(nameof(this.ValidationErrorFontSize), source: this));
+            this.ValidationErrorLabel.SetBinding(BindableObject.BindingContextProperty, new Binding(nameof(this.BindingContext), source: this));
+            this.ValidationErrorLabel.RelatedView = this.ContentBorder;
+
+            this.ContentContainer.Children.Add(this.ValidationErrorLabel);
 
             base.Content = this.ContentContainer;
         }

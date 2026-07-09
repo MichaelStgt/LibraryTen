@@ -1,4 +1,4 @@
-﻿// <copyright file="ChipSwitch.cs" company="Behr, Michael">
+// <copyright file="ChipSwitch.cs" company="Behr, Michael">
 // Copyright Behr, Michael.
 // All rights reserved.
 // Use of this code is subject to the terms of our license.
@@ -109,25 +109,14 @@ namespace LibraryTen.Controls
         /// </summary>
         private void InitializeComponent()
         {
-            // this.PropertyChanged += this.ChipSwitch_PropertyChanged;
-
-            // this.ContentContainer.BackgroundColor = Colors.Blue;
-            this.ContentContainer.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            this.ContentContainer.RowDefinitions.Add(new RowDefinition { Height = GridLength.Star });
             this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Star });
-            // this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            // this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = 16 });
-            this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = this.CornerRadius / 2 });
-            // this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = this.CornerRadius * 2 /*/ 2*/ });
             this.ContentContainer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Star });
-            // this.SetColumnValues();
-            this.ContentBorder.Stroke = Colors.Transparent;
-            this.ContentBorder.BackgroundColor = Colors.Black;
-
-            this.ContentBorder.StrokeThickness = 0;
-
-            this.ContentBorder.StrokeShape = new RoundRectangle
+            this.ContentBorder.Stroke = this.Stroke;
+            this.ContentBorder.StrokeThickness = this.StrokeThickness;
+            this.ContentBorder.StrokeShape = this.StrokeShape ?? new RoundRectangle
             {
-                // CornerRadius = new CornerRadius(32),
                 CornerRadius = new CornerRadius(this.CornerRadius),
             };
 
@@ -140,7 +129,6 @@ namespace LibraryTen.Controls
             this.ToggleBorder.StrokeThickness = 0;
             this.ToggleBorder.StrokeShape = new RoundRectangle
             {
-                // CornerRadius = new CornerRadius(32),
                 CornerRadius = new CornerRadius(this.CornerRadius),
             };
 
@@ -156,6 +144,10 @@ namespace LibraryTen.Controls
             tgr.Command = new Command(() =>
             {
                 this.IsToggled = !this.IsToggled;
+                if (this.Command.CanExecute(null) /* != null*/)
+                {
+                    this.Command.Execute(this.CommandParameter);
+                }
             });
 
             this.GestureRecognizers.Add(tgr);

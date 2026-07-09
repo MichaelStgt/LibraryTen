@@ -168,7 +168,7 @@ namespace LibraryTen.VisualAssets.View
 
         void RemoveMonkey(Monkey monkey)
         {
-            if (this.ViewModel.Monkeys?.Contains(monkey) == true)
+            if (this.ViewModel?.Monkeys?.Contains(monkey) == true)
             {
                 this.ViewModel.Monkeys?.Remove(monkey);
                 // this.ViewModel.DeleteCommand = new 

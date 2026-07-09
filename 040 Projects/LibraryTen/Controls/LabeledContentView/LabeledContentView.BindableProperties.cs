@@ -1,4 +1,4 @@
-﻿// <copyright file="LabeledContentView.BindableProperties.cs" company="Behr, Michael">
+// <copyright file="LabeledContentView.BindableProperties.cs" company="Behr, Michael">
 // Copyright Behr, Michael.
 // All rights reserved.
 // Use of this code is subject to the terms of our license.
@@ -17,6 +17,123 @@ namespace LibraryTen.Controls
     [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.OrderingRules", "SA1201:Elements should appear in the correct order", Justification = "<Pending>")]
     public partial class LabeledContentView : ContentView
     {
+        #region ValidationProperties
+
+        /// <summary>
+        /// Identifies the PropertyName bindable property.
+        /// </summary>
+        public static readonly BindableProperty PropertyNameProperty =
+            BindableProperty.Create(
+                nameof(PropertyName),
+                typeof(string),
+                typeof(LabeledContentView),
+                default(string),
+                propertyChanged: OnPropertyNamePropertyChanged);
+
+        /// <summary>
+        /// Identifies the ErrorColor bindable property.
+        /// </summary>
+        public static readonly BindableProperty ErrorColorProperty =
+            BindableProperty.Create(
+                nameof(ErrorColor),
+                typeof(Brush),
+                typeof(LabeledContentView),
+                defaultValue: null);
+        // new SolidColorBrush(Color.FromArgb("#FFF2F2")));
+        // new SolidColorBrush(Colors.Transparent));
+
+        /// <summary>
+        /// Gets or sets the PropertyName to validate.
+        /// </summary>
+        public string PropertyName
+        {
+            get => (string)this.GetValue(PropertyNameProperty);
+            set => this.SetValue(PropertyNameProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the ErrorColor brush used for background highlighting.
+        /// </summary>
+        public Brush ErrorColor
+        {
+            get => (Brush)this.GetValue(ErrorColorProperty);
+            set => this.SetValue(ErrorColorProperty, value);
+        }
+
+        /// <summary>
+        /// Identifies the ValidationErrorFontSize bindable property.
+        /// </summary>
+        public static readonly BindableProperty ValidationErrorFontSizeProperty =
+            BindableProperty.Create(
+                nameof(ValidationErrorFontSize),
+                typeof(double),
+                typeof(LabeledContentView),
+                12.0);
+
+        /// <summary>
+        /// Identifies the ValidationErrorTextColor bindable property.
+        /// </summary>
+        public static readonly BindableProperty ValidationErrorTextColorProperty =
+            BindableProperty.Create(
+                nameof(ValidationErrorTextColor),
+                typeof(Color),
+                typeof(LabeledContentView),
+                Colors.Red);
+
+        /// <summary>
+        /// Gets or sets the font size of the validation error label.
+        /// </summary>
+        public double ValidationErrorFontSize
+        {
+            get => (double)this.GetValue(ValidationErrorFontSizeProperty);
+            set => this.SetValue(ValidationErrorFontSizeProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the text color of the validation error label.
+        /// </summary>
+        public Color ValidationErrorTextColor
+        {
+            get => (Color)this.GetValue(ValidationErrorTextColorProperty);
+            set => this.SetValue(ValidationErrorTextColorProperty, value);
+        }
+
+        /// <summary>
+        /// The OnPropertyNamePropertyChanged.
+        /// </summary>
+        /// <param name="bindable">The bindable<see cref="BindableObject"/>.</param>
+        /// <param name="oldValue">The oldValue<see cref="object"/>.</param>
+        /// <param name="newValue">The newValue<see cref="object"/>.</param>
+        private static void OnPropertyNamePropertyChanged(BindableObject bindable, object oldValue, object newValue)
+        {
+            LabeledContentView declaringType = (LabeledContentView)bindable;
+
+            if (declaringType != null)
+            {
+                if (newValue != oldValue)
+                {
+                    declaringType.OnPropertyNamePropertyChanged((string)oldValue, (string)newValue);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The OnPropertyNamePropertyChanged.
+        /// </summary>
+        /// <param name="oldValue">The oldValue<see cref="string"/>.</param>
+        /// <param name="newValue">The newValue<see cref="string"/>.</param>
+        private void OnPropertyNamePropertyChanged(string oldValue, string newValue)
+        {
+            if (string.IsNullOrWhiteSpace(newValue) || newValue == oldValue)
+            {
+                return;
+            }
+
+            // this.ApplyDisplayName();
+        }
+
+        #endregion
+
         #region ContentBackgroundProperty
 
         /// <summary>
@@ -310,8 +427,7 @@ namespace LibraryTen.Controls
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether ResetContentMargin.
-        /// Gets or sets the ResetContentMargin.
+        /// Gets or sets a value indicating whether ResetContentMargin. Gets or sets the ResetContentMargin.
         /// </summary>
         public bool ResetContentMargin
         {
@@ -467,9 +583,8 @@ namespace LibraryTen.Controls
         }
 
         /// <summary>
-        /// The OnResetContentMarginPropertyChanged.
-        /// This is called when the ResetContentMargin property changes.
-        /// Should happen only if changed during runtime.
+        /// The OnResetContentMarginPropertyChanged. This is called when the ResetContentMargin property changes. Should
+        /// happen only if changed during runtime.
         /// </summary>
         /// <param name="oldValue">The oldValue<see cref="bool" />.</param>
         /// <param name="newValue">The newValue<see cref="bool" />.</param>

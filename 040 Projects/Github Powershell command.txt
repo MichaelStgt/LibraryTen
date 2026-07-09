@@ -1,9 +1,10 @@
 cd "C:\Repos\040 MauiNet10\LibraryTen"
-
-# Remove wrongly initialized nested repo
 if (Test-Path ".\040 Projects\.git") { Remove-Item ".\040 Projects\.git" -Recurse -Force }
 
-# Create gitignore at the real repo root
+Test-Path ".\040 Projects\.git"
+// expected result should be false
+
+// paste this into the Powershell terminal to create a .gitignore file:
 @'
 # Build output
 [Bb]in/
@@ -16,23 +17,45 @@ if (Test-Path ".\040 Projects\.git") { Remove-Item ".\040 Projects\.git" -Recurs
 *.user
 *.suo
 
-# Test output
+# Test results
 TestResults/
 '@ | Set-Content ".gitignore"
 
-# Initialize repo at the correct root if needed
-if (-not (Test-Path ".\.git")) { git init }
-
-# If bin/obj were already tracked before, remove them from Git index
-git rm -r --cached . 2>$null
-
-# Re-add using .gitignore rules
-git add .
-git commit -m "Initial commit"
+git init
 git branch -M main
 
-# Reset remote if needed
+git add .
+git status
+git commit -m "Initial commit"
+
+// If Git says your identity is not configured, run:
+git config --global user.name "MichaelStgt"
+git config --global user.email "your-email@example.com"
+
+git commit -m "Initial commit"
+
+/*
+Step 7: Create the GitHub repository in the browser
+Go to GitHub and create a new repository.
+Use:
+•	repository name: LibraryTen
+•	owner: MichaelStgt
+•	public or private: your choice
+Important
+Create it as empty.
+Do not add:
+•	README
+•	.gitignore
+•	license
+
+*/
+
 git remote remove origin 2>$null
 git remote add origin https://github.com/MichaelStgt/LibraryTen.git
+git remote -v
 
 git push -u origin main
+
+
+// Full command list
+

@@ -8,12 +8,136 @@
 namespace LibraryTen.Controls
 {
     using Microsoft.Maui.Controls.Shapes;
+    using System.Windows.Input;
 
     /// <summary>
     /// Defines the <see cref="ChipSwitch" />.
     /// </summary>
     public partial class ChipSwitch : ContentView
     {
+        #region CommandProperty
+
+        /// <summary>
+        /// Defines the CommandProperty.
+        /// </summary>
+        public static readonly BindableProperty CommandProperty =
+            BindableProperty.Create(
+            nameof(Command),
+            typeof(ICommand),
+            typeof(ChipSwitch),
+            defaultValue: default,
+            propertyChanged: OnCommandPropertyChanged);
+
+        /// <summary>
+        /// Gets or sets the Command.
+        /// </summary>
+        public ICommand Command
+        {
+            get
+            {
+                return (ICommand)this.GetValue(CommandProperty);
+            }
+
+            set
+            {
+                this.SetValue(CommandProperty, value);
+            }
+        }
+
+        /// <summary>
+        /// The OnCommandPropertyChanged.
+        /// </summary>
+        /// <param name="bindable">The bindable<see cref="BindableObject" /></param>
+        /// <param name="oldValue">The oldValue<see cref="object" /></param>
+        /// <param name="newValue">The newValue<see cref="object" /></param>
+        private static void OnCommandPropertyChanged(BindableObject bindable, object oldValue, object newValue)
+        {
+            ChipSwitch declaringType = (ChipSwitch)bindable;
+
+            if (declaringType != null)
+            {
+                if (newValue != oldValue)
+                {
+                    declaringType.OnCommandPropertyChanged((ICommand)oldValue, (ICommand)newValue);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The OnCommandPropertyChanged.
+        /// </summary>
+        /// <param name="oldValue">The oldValue<see cref="ICommand" /></param>
+        /// <param name="newValue">The newValue<see cref="ICommand" /></param>
+        private void OnCommandPropertyChanged(ICommand oldValue, ICommand newValue)
+        {
+        }
+
+
+        #region CommandParameterProperty
+
+        /// <summary>
+        /// Defines the CommandParameterProperty.
+        /// </summary>
+        public static readonly BindableProperty CommandParameterProperty =
+            BindableProperty.Create(
+            nameof(CommandParameter),
+            typeof(object),
+            typeof(ChipSwitch),
+            defaultValue: default,
+            propertyChanged: OnCommandParameterPropertyChanged);
+
+        /// <summary>
+        /// Gets or sets the CommandParameter.
+        /// </summary>
+        public object CommandParameter
+        {
+            get
+            {
+                return (object)this.GetValue(CommandParameterProperty);
+            }
+
+            set
+            {
+                this.SetValue(CommandParameterProperty, value);
+            }
+        }
+
+        /// <summary>
+        /// The OnCommandParameterPropertyChanged.
+        /// </summary>
+        /// <param name="bindable">The bindable<see cref="BindableObject" /></param>
+        /// <param name="oldValue">The oldValue<see cref="object" /></param>
+        /// <param name="newValue">The newValue<see cref="object" /></param>
+        private static void OnCommandParameterPropertyChanged(BindableObject bindable, object oldValue, object newValue)
+        {
+            ChipSwitch declaringType = (ChipSwitch)bindable;
+
+            if (declaringType != null)
+            {
+                if (newValue != oldValue)
+                {
+                    declaringType.OnCommandParameterPropertyChanged((object)oldValue, (object)newValue);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The OnCommandParameterPropertyChanged.
+        /// </summary>
+        /// <param name="oldValue">The oldValue<see cref="object" /></param>
+        /// <param name="newValue">The newValue<see cref="object" /></param>
+        private void OnCommandParameterPropertyChanged(object oldValue, object newValue)
+        {
+        }
+
+        #endregion CommandParameter
+
+
+        #endregion Command
+
+
+
+
         #region Fields
 
         /// <summary>
@@ -130,8 +254,7 @@ namespace LibraryTen.Controls
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether IsToggled.
-        /// Gets or sets the IsToggled.
+        /// Gets or sets a value indicating whether IsToggled. Gets or sets the IsToggled.
         /// </summary>
         public bool IsToggled
         {

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repository Setup Guide for LibraryTen-Style Solutions</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --panel: #1e1e1e;
+            --text: #e0e0e0;
+            --accent: #8ab4f8;
+            --accent2: #c58af9;
+            --border: #333;
+            --codebg: #0d1117;
+            --note: #132238;
+            --warn: #3b2d0b;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        h1, h2, h3 {
+            color: var(--accent);
+        }
+
+        h1 {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        h2 {
+            margin-top: 36px;
+            border-left: 5px solid var(--accent2);
+            padding-left: 12px;
+        }
+
+        code {
+            background: #2a2a2a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ffb3d1;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: var(--codebg);
+            color: #dbe2f0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+        }
+
+        .note, .warning {
+            padding: 14px 16px;
+            border-left: 4px solid;
+            border-radius: 6px;
+            margin: 18px 0;
+        }
+
+        .note {
+            background: var(--note);
+            border-left-color: #6cb6ff;
+        }
+
+        .warning {
+            background: var(--warn);
+            border-left-color: #ffd166;
+        }
+
+        ul, ol {
+            margin-top: 8px;
+        }
+
+        .step {
+            display: inline-block;
+            font-weight: 700;
+            background: var(--accent2);
+            color: #111;
+            border-radius: 4px;
+            padding: 2px 8px;
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #242424;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GitHub Repository Setup Guide for LibraryTen-Style Solutions</h1>
+
+        <p>
+            This guide documents how to create a separate GitHub repository for a solution such as
+            <code>LibraryTen</code>, even when that solution references another project that already has its own
+            repository, such as <code>MVVMBaseTen</code>.
+        </p>
+
+        <div class="note">
+            <strong>Scenario:</strong>
+            <ul>
+                <li><code>LibraryTen</code> should become its own GitHub repository.</li>
+                <li><code>LibraryTen</code> still keeps a project reference to <code>MVVMBaseTen</code>.</li>
+                <li><code>MVVMBaseTen</code> remains in its own separate Git repository.</li>
+            </ul>
+        </div>
+
+        <h2>Why Visual Studio showed GitHub info from MVVMBaseTen</h2>
+        <p>
+            Visual Studio detects Git repositories for loaded projects. If a solution contains a project located
+            inside another Git repository, Visual Studio can show that repository in the Git UI.
+        </p>
+        <p>
+            In this case, <code>LibraryTen</code> referenced <code>MVVMBaseTen</code> by a direct
+            <code>&lt;ProjectReference&gt;</code>, so Visual Studio detected the <code>MVVMBaseTen</code> Git repository.
+        </p>
+
+        <h2>Important rule</h2>
+        <div class="warning">
+            A GitHub repository must already exist on GitHub before <code>git push</code> can upload to it.
+            The missing step was creating the empty repository in the browser first.
+        </div>
+
+        <h2>Folder layout example</h2>
+        <pre>C:\Repos\040 MauiNet10\
+├── LibraryTen\
+│   ├── 020 Documents\
+│   └── 040 Projects\
+└── MVVMBaseTen\
+    └── 040 Projects\</pre>
+
+        <h2>Step-by-step instructions</h2>
+
+        <h3><span class="step">Step 1</span>Open PowerShell in the intended repository root</h3>
+        <pre>cd "C:\Repos\040 MauiNet10\LibraryTen"</pre>
+
+        <h3><span class="step">Step 2</span>Remove a wrongly initialized nested Git repository</h3>
+        <p>
+            If Git was accidentally initialized inside <code>040 Projects</code>, remove that nested
+            <code>.git</code> folder.
+        </p>
+        <pre>if (Test-Path ".\040 Projects\.git") { Remove-Item ".\040 Projects\.git" -Recurse -Force }</pre>
+
+        <p>Verify it is gone:</p>
+        <pre>Test-Path ".\040 Projects\.git"</pre>
+        <p>Expected output:</p>
+        <pre>False</pre>
+
+        <h3><span class="step">Step 3</span>Create a root <code>.gitignore</code></h3>
+        <p>
+            This prevents build outputs and Visual Studio temporary files from being committed.
+        </p>
+        <pre>@'
+# Build output
+[Bb]in/
+[Oo]bj/
+**/[Bb]in/
+**/[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Test results
+TestResults/
+'@ | Set-Content ".gitignore"</pre>
+
+        <h3><span class="step">Step 4</span>Initialize Git in the correct root folder</h3>
+        <pre>git init
+git branch -M main</pre>
+
+        <h3><span class="step">Step 5</span>Add files and review the result</h3>
+        <pre>git add .
+git status</pre>
+
+        <p>Check that files under <code>bin</code>, <code>obj</code>, and <code>.vs</code> are not included.</p>
+
+        <h3><span class="step">Step 6</span>Create the first commit</h3>
+        <pre>git commit -m "Initial commit"</pre>
+
+        <p>If Git asks for user identity, run:</p>
+        <pre>git config --global user.name "MichaelStgt"
+git config --global user.email "your-email@example.com"</pre>
+
+        <p>Then run the commit again:</p>
+        <pre>git commit -m "Initial commit"</pre>
+
+        <h3><span class="step">Step 7</span>Create the empty GitHub repository in the browser</h3>
+        <p>Create a new repository on GitHub.</p>
+        <table>
+            <tr>
+                <th>Setting</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Owner</td>
+                <td><code>MichaelStgt</code></td>
+            </tr>
+            <tr>
+                <td>Repository name</td>
+                <td><code>LibraryTen</code></td>
+            </tr>
+            <tr>
+                <td>Visibility</td>
+                <td>Public or Private</td>
+            </tr>
+        </table>
+
+        <div class="warning">
+            Create it as an empty repository.<br>
+            Do <strong>not</strong> add:
+            <ul>
+                <li>README</li>
+                <li><code>.gitignore</code></li>
+                <li>license</li>
+            </ul>
+        </div>
+
+        <h3><span class="step">Step 8</span>Connect the local folder to GitHub</h3>
+        <pre>git remote remove origin 2&gt;$null
+git remote add origin https://github.com/MichaelStgt/LibraryTen.git
+git remote -v</pre>
+
+        <h3><span class="step">Step 9</span>Push to GitHub</h3>
+        <pre>git push -u origin main</pre>
+
+        <h2>Full command list</h2>
+        <pre>cd "C:\Repos\040 MauiNet10\LibraryTen"
+if (Test-Path ".\040 Projects\.git") { Remove-Item ".\040 Projects\.git" -Recurse -Force }
+Test-Path ".\040 Projects\.git"
+
+@'
+# Build output
+[Bb]in/
+[Oo]bj/
+**/[Bb]in/
+**/[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Test results
+TestResults/
+'@ | Set-Content ".gitignore"
+
+git init
+git branch -M main
+git add .
+git status
+git commit -m "Initial commit"
+git remote remove origin 2>$null
+git remote add origin https://github.com/MichaelStgt/LibraryTen.git
+git remote -v
+git push -u origin main</pre>
+
+        <h2>About the MVVMBaseTen reference</h2>
+        <p>
+            Keeping the project reference to <code>MVVMBaseTen</code> is valid. However, GitHub will only upload files
+            that are physically inside the <code>LibraryTen</code> folder.
+        </p>
+        <p>
+            That means:
+        </p>
+        <ul>
+            <li><code>LibraryTen</code> has its own repository.</li>
+            <li><code>MVVMBaseTen</code> keeps its own repository.</li>
+            <li>Visual Studio may still show both repositories because the solution uses both.</li>
+        </ul>
+
+        <h2>Troubleshooting</h2>
+
+        <h3>Problem: <code>Repository not found</code></h3>
+        <p>Possible causes:</p>
+        <ul>
+            <li>The GitHub repository was not created yet.</li>
+            <li>The repository name is wrong.</li>
+            <li>The owner name is wrong.</li>
+            <li>You are signed in with the wrong GitHub account.</li>
+        </ul>
+
+        <h3>Problem: <code>bin</code> or <code>obj</code> files are still tracked</h3>
+        <p>Run:</p>
+        <pre>git rm -r --cached .
+git add .
+git commit -m "Remove tracked build output"</pre>
+
+        <h3>Problem: Visual Studio still shows MVVMBaseTen in Git</h3>
+        <p>
+            This is expected if the solution still references a project located in the
+            <code>MVVMBaseTen</code> repository.
+        </p>
+
+        <h2>Recommended automation</h2>
+        <p>
+            Use a reusable PowerShell script for local setup. If full automation is desired, install GitHub CLI
+            and use <code>gh repo create</code> to create the remote repository from the command line.
+        </p>
+    </div>
+</body>
+</html>

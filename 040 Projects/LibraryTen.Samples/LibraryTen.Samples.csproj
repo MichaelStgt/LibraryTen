@@ -59,12 +59,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <AndroidResource Remove="View\FunctionZero\**" />
-	  <Compile Remove="View\FunctionZero\**" />
-	  <EmbeddedResource Remove="View\FunctionZero\**" />
-	  <MauiCss Remove="View\FunctionZero\**" />
-	  <MauiXaml Remove="View\FunctionZero\**" />
-	  <None Remove="View\FunctionZero\**" />
+		<AndroidResource Remove="View\FunctionZero\**" />
+		<Compile Remove="View\FunctionZero\**" />
+		<EmbeddedResource Remove="View\FunctionZero\**" />
+		<MauiCss Remove="View\FunctionZero\**" />
+		<MauiXaml Remove="View\FunctionZero\**" />
+		<None Remove="View\FunctionZero\**" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -96,11 +96,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommunityToolkit.Datasync.Client" Version="10.0.0" />
+		<PackageReference Include="CommunityToolkit.Datasync.Client" Version="10.1.2" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.70" />
-		<PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.70" />
-		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.80" />
+		<!--<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />-->
+		<PackageReference Include="sqlite-net-base" Version="1.9.172" />
 	</ItemGroup>
 
 	<ItemGroup>

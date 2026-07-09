@@ -60,9 +60,6 @@ namespace LibraryTen.Samples
             // Take care about that if we want to register differnet Views as a DI, we need to do this manually, as the convention based registration only registers ViewModels, not Views. We can do this in a more generic way, but for now we do this manually
             builder.RegisterSingletonServices(typeof(ISingletonDependency));
             builder.RegisterSingletonServices(typeof(ITransientDependency));
-            // RegisterNavigation(builder);
-            // 
-
 
             builder.InitializeServiceHelper();
             builder.Services.AddHybridWebViewDeveloperTools();

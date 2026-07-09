@@ -1,4 +1,4 @@
-﻿// <copyright file="LabeledContentView.IBorderElement.cs" company="Behr, Michael">
+// <copyright file="LabeledContentView.IBorderElement.cs" company="Behr, Michael">
 // Copyright Behr, Michael.
 // All rights reserved.
 // Use of this code is subject to the terms of our license.
@@ -19,17 +19,38 @@ namespace LibraryTen.Controls
         /// <summary>
         /// Defines the StrokeProperty.
         /// </summary>
-        public static readonly BindableProperty StrokeProperty = BorderElement.StrokeProperty;
+        public static readonly BindableProperty StrokeProperty =
+            BindableProperty.Create(
+                nameof(Stroke),
+                typeof(Brush),
+                typeof(LabeledContentView),
+                defaultValue: default,
+                propertyChanged: (bindable, oldValue, newValue) =>
+                    ((IBorderElement)bindable).OnStrokePropertyChanged((Brush?)oldValue, (Brush?)newValue));
 
         /// <summary>
         /// Defines the StrokeShapeProperty.
         /// </summary>
-        public static readonly BindableProperty StrokeShapeProperty = BorderElement.StrokeShapeProperty;
+        public static readonly BindableProperty StrokeShapeProperty =
+            BindableProperty.Create(
+                nameof(StrokeShape),
+                typeof(IShape),
+                typeof(LabeledContentView),
+                defaultValue: default,
+                propertyChanged: (bindable, oldValue, newValue) =>
+                    ((IBorderElement)bindable).OnStrokeShapePropertyChanged((IShape?)oldValue, (IShape?)newValue));
 
         /// <summary>
         /// Defines the StrokeThicknessProperty.
         /// </summary>
-        public static readonly BindableProperty StrokeThicknessProperty = BorderElement.StrokeThicknessProperty;
+        public static readonly BindableProperty StrokeThicknessProperty =
+            BindableProperty.Create(
+                nameof(StrokeThickness),
+                typeof(double),
+                typeof(LabeledContentView),
+                defaultValue: 1.0d,
+                propertyChanged: (bindable, oldValue, newValue) =>
+                    ((IBorderElement)bindable).StrokeThicknessPropertyChanged(oldValue, newValue));
 
         #endregion
 

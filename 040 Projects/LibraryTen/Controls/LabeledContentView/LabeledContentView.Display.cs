@@ -1,4 +1,4 @@
-﻿// <copyright file="LabeledContentView.Display.cs" company="Behr, Michael">
+// <copyright file="LabeledContentView.Display.cs" company="Behr, Michael">
 // Copyright Behr, Michael.
 // All rights reserved.
 // Use of this code is subject to the terms of our license.
@@ -22,9 +22,30 @@ namespace LibraryTen.Controls
             var getContextMethod = typeof(BindableObject).GetMethod("GetContext", PrivateInstanceBindingFlags);
             var bindingContext = getContextMethod?.Invoke(bindable, [property]);
             var bindings = bindingContext?.GetType().GetField("Bindings", PrivateInstanceBindingFlags)?.GetValue(bindingContext);
+            try
+            {
+                BindingBase[]? x = bindings?.GetType().GetField("_values", PrivateInstanceBindingFlags)?.GetValue(bindings) as BindingBase[];
+                if (x == null || x.Length == 0)
+                {
+                    return null;
+                }
 
-            var binding = (bindings?.GetType().GetField("_values", PrivateInstanceBindingFlags)?.GetValue(bindings) as BindingBase[])?[0] as Binding;
-            return binding;
+                Binding? binding2 = x?[0] as Binding;
+
+                if (binding2 != null)
+                {
+                    return binding2;
+                }
+
+                var binding = (bindings?.GetType().GetField("_values", PrivateInstanceBindingFlags)?.GetValue(bindings) as BindingBase[])?[0] as Binding;
+                return binding;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
         }
     }
 
@@ -40,35 +61,36 @@ namespace LibraryTen.Controls
         {
             base.OnBindingContextChanged();
 
-            if (!string.IsNullOrEmpty(this.BoundPropertyName) || !string.IsNullOrEmpty(this.BoundProperty))
+            // if (!string.IsNullOrEmpty(this.PropertyName) || !string.IsNullOrEmpty(this.BoundPropertyName) || !string.IsNullOrEmpty(this.BoundProperty))
+            if (!string.IsNullOrEmpty(this.PropertyName) || !string.IsNullOrEmpty(this.BoundProperty))
             {
                 this.ApplyDisplayName();
-
             }
         }
 
         #region Fields
 
-        /// <summary>
-        /// Defines the BoundPropertyNameProperty.
-        /// </summary>
-        public static readonly BindableProperty BoundPropertyNameProperty =
-            BindableProperty.Create(
-            nameof(BoundPropertyName),
-            typeof(string),
-            typeof(LabeledContentView),
-            defaultValue: default,
-            propertyChanged: OnBoundPropertyNamePropertyChanged);
+        ///// <summary>
+        ///// Defines the BoundPropertyNameProperty.
+        ///// </summary>
+        //[System.Obsolete("Use PropertyNameProperty instead.")]
+        //public static readonly BindableProperty BoundPropertyNameProperty =
+        //    BindableProperty.Create(
+        //    nameof(BoundPropertyName),
+        //    typeof(string),
+        //    typeof(LabeledContentView),
+        //    defaultValue: default,
+        //    propertyChanged: OnBoundPropertyNamePropertyChanged);
 
         /// <summary>
         /// Defines the BoundPropertyProperty.
         /// </summary>
+        // [System.Obsolete("Use PropertyNameProperty instead.")]
         public static readonly BindableProperty BoundPropertyProperty =
             BindableProperty.Create(
             nameof(BoundProperty),
             typeof(string),
             typeof(LabeledContentView),
-            //defaultValue: default,
             defaultValue: default,
             propertyChanged: OnBoundPropertyPropertyChanged);
 
@@ -79,6 +101,7 @@ namespace LibraryTen.Controls
         /// <summary>
         /// Gets or sets the BoundProperty.
         /// </summary>
+        // [System.Obsolete("Use PropertyName instead.")]
         public string BoundProperty
         {
             get
@@ -92,44 +115,45 @@ namespace LibraryTen.Controls
             }
         }
 
-        /// <summary>
-        /// Gets or sets the BoundPropertyName.
-        /// </summary>
-        public string BoundPropertyName
-        {
-            get
-            {
-                return (string)this.GetValue(BoundPropertyNameProperty);
-            }
+        ///// <summary>
+        ///// Gets or sets the BoundPropertyName.
+        ///// </summary>
+        //[System.Obsolete("Use PropertyName instead.")]
+        //public string BoundPropertyName
+        //{
+        //    get
+        //    {
+        //        return (string)this.GetValue(BoundPropertyNameProperty);
+        //    }
 
-            set
-            {
-                this.SetValue(BoundPropertyNameProperty, value);
-            }
-        }
+        //    set
+        //    {
+        //        this.SetValue(BoundPropertyNameProperty, value);
+        //    }
+        //}
 
         #endregion
 
         #region Methods
 
-        /// <summary>
-        /// The OnBoundPropertyNamePropertyChanged.
-        /// </summary>
-        /// <param name="bindable">The bindable<see cref="BindableObject"/>.</param>
-        /// <param name="oldValue">The oldValue<see cref="object"/>.</param>
-        /// <param name="newValue">The newValue<see cref="object"/>.</param>
-        private static void OnBoundPropertyNamePropertyChanged(BindableObject bindable, object oldValue, object newValue)
-        {
-            LabeledContentView declaringType = (LabeledContentView)bindable;
+        ///// <summary>
+        ///// The OnBoundPropertyNamePropertyChanged.
+        ///// </summary>
+        ///// <param name="bindable">The bindable<see cref="BindableObject"/>.</param>
+        ///// <param name="oldValue">The oldValue<see cref="object"/>.</param>
+        ///// <param name="newValue">The newValue<see cref="object"/>.</param>
+        //private static void OnBoundPropertyNamePropertyChanged(BindableObject bindable, object oldValue, object newValue)
+        //{
+        //    LabeledContentView declaringType = (LabeledContentView)bindable;
 
-            if (declaringType != null)
-            {
-                if (newValue != oldValue)
-                {
-                    declaringType.OnBoundPropertyNamePropertyChanged((string)oldValue, (string)newValue);
-                }
-            }
-        }
+        //    if (declaringType != null)
+        //    {
+        //        if (newValue != oldValue)
+        //        {
+        //            declaringType.OnBoundPropertyNamePropertyChanged((string)oldValue, (string)newValue);
+        //        }
+        //    }
+        //}
 
         /// <summary>
         /// The OnBoundPropertyPropertyChanged.
@@ -151,48 +175,147 @@ namespace LibraryTen.Controls
         }
 
         /// <summary>
-        /// The ApplyDisplayName.
-        /// Todo: Important: Add the logic from above to handle if BoundProperty or BoundPropertyName of both are set
+        /// The ApplyDisplayName. Unifies PropertyName, BoundProperty, and BoundPropertyName for automatic Title
+        /// resolution.
         /// </summary>
         private Task ApplyDisplayName()
         {
+            PropertyInfo? GetNestedProperty(Type type, string path)
+            {
+                PropertyInfo? prop = null;
+                Type currentType = type;
+                string[] parts = path.Split('.');
+                foreach (string part in parts)
+                {
+                    prop = currentType.GetProperty(part);
+                    if (prop == null)
+                    {
+                        return null;
+                    }
+                    currentType = prop.PropertyType;
+                }
+                return prop;
+            }
+
+            string? displayText = default;
+
             // 1) Explicit Title wins
             if (!string.IsNullOrWhiteSpace(this.Title))
             {
                 return Task.CompletedTask;
             }
 
-            //if (this.BoundProperty == null && this.BoundPropertyName == default)
-            //{
-            //    return Task.CompletedTask;
-            //}
-
-            // this.ApplyDisplayName2();
-            // 
-            string? displayText = default; // = this.Title;
-
-            if (this.BindingContext != null)
+            // If PropertyName is empty, try to resolve it from BoundProperty or BoundPropertyName
+            if (string.IsNullOrEmpty(this.PropertyName))
             {
-                Type bcType = this.BindingContext.GetType();
-                PropertyInfo? prop = default;
-
-                // 2) Check BoundProperty first and do only check, if not the BoundPropertyName is set
-                if (this.BoundProperty != null && string.IsNullOrEmpty(this.BoundPropertyName))
+                if (this.BoundProperty != null && this.BindingContext != null)
                 {
+                    Type bcType = this.BindingContext.GetType();
                     Binding? b = this.GetBinding(BoundPropertyProperty);
-                    if (b != null)
+                    if (b != null && !string.IsNullOrEmpty(b.Path))
                     {
-                        string path = b.Path;
-                        prop = bcType.GetProperty(path);
+                        var prop = GetNestedProperty(bcType, b.Path);
+                        if (prop != null)
+                        {
+                            displayText = null;
+                            var display = prop.GetCustomAttribute<DisplayAttribute>();
+                            if (display != null)
+                            {
+                                try
+                                {
+                                    displayText = display.GetName();
+                                    if (string.IsNullOrEmpty(displayText))
+                                    {
+                                        displayText = display.GetDescription();
+                                    }
+                                }
+                                catch (System.InvalidOperationException ioe)
+                                {
+                                    displayText = $"{bcType.Name}.{display.Name}{Environment.NewLine}{ioe.Message}";
+                                }
+                            }
+
+                            if (string.IsNullOrWhiteSpace(displayText))
+                            {
+                                var dn = prop.GetCustomAttribute<DisplayNameAttribute>();
+                                if (dn != null)
+                                {
+                                    displayText = dn.DisplayName;
+                                }
+                            }
+
+                            if (string.IsNullOrWhiteSpace(displayText))
+                            {
+                                displayText = "No Attribute found for: " + b.Path;
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(displayText))
+                            {
+                                this.Title = displayText;
+                                LabeledContentView.ApplyDisplayTextToInput(this.Content, displayText);
+                            }
+                        }
+
+                        this.PropertyName = b.Path;
+                        return Task.CompletedTask;
                     }
                 }
-                // 3) Then check BoundPropertyName
-                else if (!string.IsNullOrEmpty(this.BoundPropertyName))
-                {
-                    prop = bcType.GetProperty(this.BoundPropertyName);
-                }
-                // 4) if one of BoundProperty or BoundPropertyName is set, try to get the Display / DisplayName attribute
-                if (prop != default)
+                // else if (!string.IsNullOrEmpty(this.BoundPropertyName) && this.BindingContext != null)
+                // {
+                //    Type bcType = this.BindingContext.GetType();
+                //    var prop = GetNestedProperty(bcType, this.BoundPropertyName);
+                //    if (prop != null)
+                //    {
+                //        displayText = null;
+                //        var display = prop.GetCustomAttribute<DisplayAttribute>();
+                //        if (display != null)
+                //        {
+                //            try
+                //            {
+                //                displayText = display.GetName();
+                //                if (string.IsNullOrEmpty(displayText))
+                //                {
+                //                    displayText = display.GetDescription();
+                //                }
+                //            }
+                //            catch (System.InvalidOperationException ioe)
+                //            {
+                //                displayText = $"{bcType.Name}.{display.Name}{Environment.NewLine}{ioe.Message}";
+                //            }
+                //        }
+
+                //        if (string.IsNullOrWhiteSpace(displayText))
+                //        {
+                //            var dn = prop.GetCustomAttribute<DisplayNameAttribute>();
+                //            if (dn != null)
+                //            {
+                //                displayText = dn.DisplayName;
+                //            }
+                //        }
+
+                //        if (string.IsNullOrWhiteSpace(displayText))
+                //        {
+                //            displayText = "No Attribute found for: " + this.BoundPropertyName;
+                //        }
+
+                //        if (!string.IsNullOrWhiteSpace(displayText))
+                //        {
+                //            this.Title = displayText;
+                //            LabeledContentView.ApplyDisplayTextToInput(this.Content, displayText);
+                //        }
+                //    }
+
+                //    this.PropertyName = this.BoundPropertyName;
+                //    return Task.CompletedTask;
+                // }
+            }
+
+            if (this.BindingContext != null && !string.IsNullOrEmpty(this.PropertyName))
+            {
+                Type bcType = this.BindingContext.GetType();
+                PropertyInfo? prop = GetNestedProperty(bcType, this.PropertyName);
+
+                if (prop != null)
                 {
                     // Always prefer the DisplayAttribute first as it is localizable
                     DisplayAttribute? display = prop.GetCustomAttribute<DisplayAttribute>();
@@ -201,15 +324,15 @@ namespace LibraryTen.Controls
                         try
                         {
                             displayText = display.GetName();
-                            displayText = display.GetDescription();
+                            if (string.IsNullOrEmpty(displayText))
+                            {
+                                displayText = display.GetDescription();
+                            }
                         }
                         catch (System.InvalidOperationException ioe)
                         {
-                            displayText = $"{bcType.Name}.{display.Name}{Environment.NewLine}{ioe.Message}"; // $"Could not find resource for {bcType.Name}.{display.Name}";
-                            // Debug.WriteLine(displayText);
-                            // throw;
+                            displayText = $"{bcType.Name}.{display.Name}{Environment.NewLine}{ioe.Message}";
                         }
-
                     }
 
                     // fallback to DisplayNameAttribute
@@ -221,9 +344,10 @@ namespace LibraryTen.Controls
                             displayText = dn.DisplayName;
                         }
                     }
+
                     if (string.IsNullOrWhiteSpace(displayText))
                     {
-                        displayText = "No Attribute found for: " + this.BoundPropertyName;
+                        displayText = "No Attribute found for: " + this.PropertyName;
                     }
                 }
             }
@@ -231,100 +355,11 @@ namespace LibraryTen.Controls
             if (!string.IsNullOrWhiteSpace(displayText))
             {
                 this.Title = displayText;
-
-                // Only set content properties for input-like controls
-                // if (this.Content != null)
                 LabeledContentView.ApplyDisplayTextToInput(this.Content, displayText);
-                return Task.CompletedTask;
             }
 
             return Task.CompletedTask;
         }
-        /*
-        /// <summary>
-        /// The ApplyDisplayName2.
-        /// </summary>
-        private void ApplyDisplayName2()
-        {
-            string displayText = this.Title;
-
-            // 2) If no explicit Title, use BoundPropertyName -> Display / DisplayName
-            if (string.IsNullOrWhiteSpace(displayText))
-            {
-                if (this.Content != null && this.BindingContext != null && this.BoundProperty != null )
-                {
-                    //if (this.BindingContext == null || string.IsNullOrEmpty(BoundProperty) || string.IsNullOrEmpty(BoundPropertyName) || this.Content == null || this.Content.BindingContext == null)
-                    //{
-                    //    return;
-                    //}
-                    //Debug.WriteLine(this.BindingContext.ToString());
-                    //Debug.WriteLine(this.Content.BindingContext.ToString());
-                    //var property = BindingContext.GetType().GetProperty(BoundPropertyName);
-                    //var property = BindingContext.GetType().GetProperty(BoundProperty);
-                    //var property2 = property.GetType().GetProperty(BoundPropertyName);
-                    Type t = this.BindingContext.GetType();
-                    var path = this.GetBinding(BoundPropertyProperty);
-                    //if (t.GetProperty(this.BoundProperty) == null)
-                    //{
-                    //    // return $"Invalid ItemDisplay Binding {memberPath} to: (" + instance?.GetType().FullName + ")" ?? string.Empty;
-                    //}
-                    PropertyInfo? property = null;
-                    
-                    property =
-                      string.IsNullOrEmpty(this.BoundProperty)
-                      ? t.GetProperty(this.BoundPropertyName)
-                      : t.GetProperty(this.BoundProperty)?.GetValue(this.BindingContext).GetType().GetProperty(this.BoundPropertyName);
-                    property = t.GetProperty(this.BoundProperty);
-                    property = t.GetProperty(path.Path);
-                    object popOver = t.GetProperty(this.BoundProperty)?.GetValue(this.BindingContext);
-
-                    if (!string.IsNullOrEmpty(this.BoundProperty) && this.Content.BindingContext != popOver)
-                    {
-                        // this is just a Text
-                        this.Content.BindingContext = t.GetProperty(this.BoundProperty)?.GetValue(this.BindingContext);
-                    }
-
-                    //else
-                    //{
-                    //    var bp = t.GetProperty(this.BoundProperty);
-                    //    if(bp != null)
-                    //    {
-                    //        var bpValue = bp.GetValue(this.BindingContext);
-                    //        if(bpValue != null)
-                    //        {
-                    //            property = bpValue.GetType().GetProperty(this.BoundPropertyName);
-                    //        }
-                    //    }
-                    //}
-                    //if (false)
-                    //{
-                    //    if (!string.IsNullOrEmpty(this.BoundProperty))
-                    //    {
-                    //        // var xxx = this.BindingContext?.GetType().GetProperty(this.BoundProperty)?.GetValue(this.BindingContext);
-                    //        var xxx = t.GetProperty(this.BoundProperty)?.GetValue(this.BindingContext);
-                    //        property = xxx?.GetType().GetProperty(BoundPropertyName);
-                    //    }
-                    //    else
-                    //    {
-                    //        // var xxx = t.GetProperty(this.BoundProperty)?.GetValue(this.BindingContext);
-                    //        property = t.GetProperty(BoundPropertyName);
-                    //        // property = xxx?.GetType().GetProperty(BoundPropertyName);
-
-                    //    }
-                    //}
-                    if (property != null)
-                    {
-
-                        string labelText = property?.GetCustomAttribute<DisplayAttribute>()?.GetName()
-                                           ?? property?.GetCustomAttribute<DisplayNameAttribute>()?.DisplayName
-                                           ?? BoundPropertyName;
-
-                        this.Title = labelText;
-                    }
-                }
-            }
-        }
-        */
 
         /// <summary>
         /// The ApplyDisplayTextToInput.
@@ -363,23 +398,25 @@ namespace LibraryTen.Controls
             // }
         }
 
-        /// <summary>
-        /// The OnBoundPropertyNamePropertyChanged.
-        /// </summary>
-        /// <param name="oldValue">The oldValue<see cref="string"/>.</param>
-        /// <param name="newValue">The newValue<see cref="string"/>.</param>
-        private void OnBoundPropertyNamePropertyChanged(string oldValue, string newValue)
-        {
-            if (string.IsNullOrWhiteSpace(newValue) || newValue == oldValue)
-            {
-                return;
-            }
+        ///// <summary>
+        ///// The OnBoundPropertyNamePropertyChanged.
+        ///// </summary>
+        ///// <param name="oldValue">The oldValue<see cref="string"/>.</param>
+        ///// <param name="newValue">The newValue<see cref="string"/>.</param>
+        //private void OnBoundPropertyNamePropertyChanged(string oldValue, string newValue)
+        //{
+        //    if (string.IsNullOrWhiteSpace(newValue) || newValue == oldValue)
+        //    {
+        //        return;
+        //    }
 
-            // if (this.ApplyDisplayName() == false)
-            // {
-            //    Debug.WriteLine("No DisplayAttribute set");
-            // }
-        }
+        //    if (string.IsNullOrEmpty(this.PropertyName))
+        //    {
+        //        this.PropertyName = newValue;
+        //    }
+
+        //    this.ApplyDisplayName();
+        //}
 
         /// <summary>
         /// The OnBoundPropertyPropertyChanged.
@@ -393,10 +430,16 @@ namespace LibraryTen.Controls
                 return;
             }
 
-            //if (this.ApplyDisplayName() == false)
+            //if (string.IsNullOrEmpty(this.PropertyName))
             //{
-            //    // Debug.WriteLine("No DisplayAttribute set");
+            //    Binding? b = this.GetBinding(BoundPropertyProperty);
+            //    if (b != null && !string.IsNullOrEmpty(b.Path))
+            //    {
+            //        // this.PropertyName = b.Path;
+            //    }
             //}
+
+            this.ApplyDisplayName();
         }
 
         /// <summary>

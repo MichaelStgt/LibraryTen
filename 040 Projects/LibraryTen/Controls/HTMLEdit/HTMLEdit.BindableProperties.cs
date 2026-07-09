@@ -20,11 +20,11 @@
         /// <summary>
         /// Gets or sets the HTMLText.
         /// </summary>
-        public string HTMLText
+        public string? HTMLText
         {
             get
             {
-                return (string)this.GetValue(HTMLTextProperty);
+                return (string?)this.GetValue(HTMLTextProperty);
             }
 
             set
@@ -46,7 +46,7 @@
             {
                 if (newValue != oldValue)
                 {
-                    declaringType.OnHTMLTextPropertyChanged((string)oldValue, (string)newValue);
+                    declaringType.OnHTMLTextPropertyChanged((string?)oldValue, (string?)newValue);
                 }
             }
         }
@@ -56,7 +56,7 @@
         /// </summary>
         /// <param name="oldValue">The oldValue<see cref="string" />.</param>
         /// <param name="newValue">The newValue<see cref="string" />.</param>
-        private async void OnHTMLTextPropertyChanged(string oldValue, string newValue)
+        private async void OnHTMLTextPropertyChanged(string? oldValue, string? newValue)
         {
         }
 
